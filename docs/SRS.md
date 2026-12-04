@@ -96,7 +96,7 @@ As a user, I want AI to help me find people whose lifestyles are most similar to
 - Given the AI finds matching users, when the recommendations are displayed, then the user can view their profiles and daily routines.
 - Given the user updates their interests or routine, when they use AI matching again, then the recommendations are updated accordingly.
 
-  **US-30. Routine Leaderboard**  
+  **US-11. Routine Leaderboard**  
 As a user, I want to discover the best routines based on likes and ratings so that I can easily find popular and highly rated routines.
 
 - Given users have liked and rated routines, when the system calculates their rankings, then the highest-rated routines are displayed at the top.
@@ -137,14 +137,14 @@ As a user, I want to bookmark routines and posts so that I can come back to them
 - Given the user saves a routine, when they open "Saved", then it appears in the list.
 - Given a saved routine becomes private, when the user opens "Saved", then it is no longer accessible.
 
-**US-28. Community-Based Routine Categorization**  
+**US-10. Community-Based Routine Categorization**  
 As a user, I want to vote for the category that best fits a routine after liking and rating it so that routines are categorized based on the community's opinion.
 
 - Given the user has liked and rated a routine, when they select a category, then their vote is recorded.
 - Given the voting period has ended, when the system counts all votes, then the routine is automatically assigned to the category with the most votes.
 - Given the user has already voted for a routine, when they try to vote again, then the system prevents duplicate voting.
 
-  **US-29. Friend System**  
+  **US-14. Friend System**  
 As a user, I want to send and receive friend requests so that I can connect with other users on the platform.
 
 - Given the user visits another user's profile, when they click "Add Friend", then a friend request is sent.
@@ -271,9 +271,9 @@ As an administrator, I want to create, edit, hide, and remove public profiles, c
 | US-21 | Progress and Streaks | Tracking & Progress | 6 | Should | Done |
 | US-25 | Admin Content Management | Privacy & Moderation | 6 | Should | Done |
 | US-26 | AI-Powered Lifestyle Matching | Discovery | 5 | Should | Done |
-| US-28 | Community-Based Routine Categorization | Social Interaction | 6 | Should | Done |
-| US-29 | Friend System | Social Interaction | 6 | Should | Done |
-| US-30 | Routine Leaderboard | Discovery | 4 | Should | Done |
+| US-10 | Community-Based Routine Categorization | Social Interaction | 6 | Should | Done |
+| US-14 | Friend System | Social Interaction | 6 | Should | Done |
+| US-11 | Routine Leaderboard | Discovery | 4 | Should | Done |
 | US-16 | Save Routines | Social Interaction | 3 | Could | Done |
 | US-12 | Creator Statistics | Content Sharing | 4 | Could | Done |
 | US-22 | Routine Reminders | Tracking & Progress | 6 | Could | Done |
@@ -307,15 +307,15 @@ locally as described in the README. Test classes are under
 | US-05 Search and Filter | Done | `SearchAndFilterRegressionTest`: search by keyword, the author's profession and goal, and the habits in a routine; no-results message and reset. |
 | US-06 Routine Details and Timeline | Done | `GuestRoutineViewRegressionTest`: a visitor sees the timeline; an empty routine shows an empty state. |
 | US-26 AI-Powered Lifestyle Matching | Done | Python AI service (`ai/`, `POST /match`). `LifestyleMatchingRegressionTest`: changed interests or routines change the recommendations; `LifestyleMatchingAiIntegrationTest` runs against the real Python service. Needs the AI service to be running. |
-| US-30 Routine Leaderboard | Done | Top Routines overall, by category and by time of day. `RoutineLeaderboardRegressionTest`. |
+| US-11 Routine Leaderboard | Done | Top Routines overall, by category and by time of day. `RoutineLeaderboardRegressionTest`. |
 | US-08 Create Personal Routine | Done | `RoutineScheduleRegressionTest`: a routine is created with every field and survives a refresh; invalid routines are refused with a reason. |
 | US-09 Manage Habits and Activities | Done | `ManageActivitiesRegressionTest`, `HabitManagementRegressionTest`: edit, reorder, pause and delete; changes survive a refresh. |
 | US-12 Creator Statistics | Done | Follower count and copies per public routine, zero values without errors. `CreatorStatisticsRegressionTest`; `docs/us-12-creator-statistics.md`. |
 | US-13 Follow a Creator | Done | `UserFollowRegressionTest`, `FollowingListRegressionTest`: follow and unfollow update the list and the follower count. |
 | US-15 Like and Comment | Done | Likes and comments on routines and posts. `LikeAndCommentRegressionTest`: a like adds one, pressing Like again removes it (the browser check `like-comment-check.mjs` unlikes both a post and a routine), comments are stored with the author's name, a visitor is asked to sign in. |
 | US-16 Save Routines | Done | Saved routines and saved posts. `SavedPostsRegressionTest`: a saved post made private is no longer accessible. Saved routines are filtered through the same access rule (`SavedRoutineService` uses `RoutineAccessService.canViewRoutine`). `docs/us-16-saved-posts.md`. |
-| US-28 Community-Based Routine Categorization | Done | `CommunityCategoryVotingRegressionTest`: the first vote opens a seven-day period, the category with the most votes is assigned when it ends, one vote per user. |
-| US-29 Friend System | Done | `FriendSystemRegressionTest`: send, accept (both lists), decline (request removed), remove a friend for both. |
+| US-10 Community-Based Routine Categorization | Done | `CommunityCategoryVotingRegressionTest`: the first vote opens a seven-day period, the category with the most votes is assigned when it ends, one vote per user. |
+| US-14 Friend System | Done | `FriendSystemRegressionTest`: send, accept (both lists), decline (request removed), remove a friend for both. |
 | US-17 Copy Full Routine | Done | `RoutineCopyRegressionTest`: a public routine is copied with its habits as the copier's own records; a private or deleted routine cannot be copied. |
 | US-18 Copy a Single Habit | Done | `CopySingleHabitRegressionTest`: only that activity is copied into the chosen routine; Cancel adds nothing. |
 | US-19 Adapt a Copied Routine | Done | `AdaptCopiedRoutineRegressionTest`: adjusted values are saved in the copy, the source never changes, invalid times and durations are refused. |
