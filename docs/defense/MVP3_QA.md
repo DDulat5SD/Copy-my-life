@@ -16,15 +16,15 @@ Everything here is verified against the repository, GitHub and the running servi
 ### Manual results by environment
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| **Production**, Week 13 table (48 cases, first run `1fbd518`; TC-10 retested on `042aefdc`) | 30 (29 + TC-10) | 0 now (TC-10 FAIL at the first run, kept in the table) | 13 (signed-in cases) | 0 |
+| **Production**, Week 13 table (48 cases, first run `1fbd518`; TC-10 and the QA-account run on `042aefdc`) | 38 (29 + TC-10 + 8 unblocked) | 0 now (TC-10 FAIL at the first run, kept in the table) | 5 | 0 |
 | **Production**, 21 read-only guest checks (`042aefdc`) | 21 | 0 | 0 | 0 |
-| **Production**, signed-in Week 14 story cases | 0 | 0 | all (no production QA account) | 0 |
+| **Production**, signed-in QA-account run (36 steps, TC-198 to TC-233, own data only, no optional flags) | 31 | 0 | 5 (not authorized: public toggle, check-in, other members, purchase, mail) | 0 |
 | **Staging**, first signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | **Staging**, Week 14 story checks | 100 | 0 | 0 | 0 |
 | **Staging**, gap-closing checks and Chrome checks (TC-170 to TC-197) | 28 | 0 | 0 | 0 |
 | Original Week 10 table (production, Week 10) | 15 cases, all marked PASS on the PDF | - | - | only the first pages could be transcribed: [week10-original-test-cases.md](../qa/week10-original-test-cases.md) |
 
-Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **staging**, because no unauthenticated write request is sent to production. They are counted as staging passes, not production passes.
+The 5 production cases still BLOCKED are TC-30 follow, TC-32 like and comment on others, TC-34 copy, TC-38 public toggle and TC-41 Rewards and Shop. Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **staging**, because no unauthenticated write request is sent to production. They are counted as staging passes, not production passes.
 
 ### Evidence files
 `docs/qa/evidence/`: `production-api-tests.py` and results, `production-readonly-checks.py` and results (21 checks), `staging-auth-tests.py` (47), `staging-week14-tests.py` and `staging-week14-guest-checks.py` (100), `staging-gap-tests.py` and `staging-status-level.py`, and `production-qa-signed-in.py`, the safe runner for the signed-in production run ([runbook](../qa/production-qa-runbook.md)), validated on staging (36 PASS, 0 FAIL, 3 BLOCKED by design).
@@ -39,6 +39,7 @@ Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **stag
 | Production | production repo PR #1, merge `a69a8e2`; Railway deployment `042aefdc` SUCCESS, 7.2 s start, 0 errors, no data writes |
 | Production retest | TC-10 PASS in Chrome; 94 of 94 static files equal the repository; 21 read-only checks PASS |
 | Honest gaps | the Issue has no severity label yet (repo has none); PRs have no recorded GitHub review |
+| Observation from the production run | deleting a routine is a soft delete, so its activities stay in the habit library and cannot be deleted (409); recorded as a Minor observation, not fixed |
 
 ## 3. Prepared questions and answers
 
@@ -58,14 +59,14 @@ Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **stag
 
 **SRS and acceptance criteria.** 47 stories in the standard format with Given/When/Then criteria; status is Done, Partial or Deferred (45/1/1) and is kept apart from QA status; the traceability matrix links each story to its evidence and tests.
 
-**Known limitations (say them first).** No signed-in production run before this defense unless the runbook is executed; 13 + new signed-in production cases BLOCKED; Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows, admin functions and Rewards purchases not exercised end to end on production; no recorded GitHub reviews; no severity labels yet; Chrome only; the CSP is report-only.
+**Known limitations (say them first).** Signed-in production coverage is partial (a QA-account run passed 31 steps; 5 original cases and the cases needing another member, Rewards, mail or admin are BLOCKED); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows, admin functions and Rewards purchases not exercised end to end on production; no recorded GitHub reviews; no severity labels yet; Chrome only; the CSP is report-only.
 
 **Original Milestone 2 scope.** The original charter and tier were not found in either repository or the local files (searched in detail: [CHARTER.md](../CHARTER.md)). We therefore do not claim a tier or approved scope changes. The SRS's 28 original stories are implemented; the later stories are listed separately and are not presented as agreed requirements.
 
 **Who answers what (suggested).** Backend, security and database: backend developer. Pages, themes and UI checks: frontend developers and designer. Tests, issues, evidence: QA owner. Branches, PRs, freeze, release, README: project manager.
 
 ## 4. What could reduce the Milestone 3 score (be ready)
-1. Production signed-in test coverage is not demonstrated (13 + new cases BLOCKED).
+1. Production signed-in coverage is partial: 31 steps passed with a QA account, but follow, copy, likes and comments on others, the public toggle, Rewards and Shop, mail and admin cases are still BLOCKED.
 2. The Charter page is provisional and its tier is unknown.
 3. PR history shows one account opening and merging everything with no reviews, and no severity labels exist.
 4. Features outside the documented scope do not count towards "Case Delivery vs Charter".

@@ -11,21 +11,21 @@
 | ID | SRS story | Feature | Preconditions | Steps | Expected | Actual | Result |
 |---|---|---|---|---|---|---|---|
 | TC-01 | US-01 | Registration page | Guest | Open `/signin.html` | Form with name, e-mail, password | 200; fields `fullname`, `email`, `password` | PASS |
-| TC-02 | US-01 | Register, normal case | Approved QA account | Submit valid name, e-mail, strong password | Account created | Not run: would create a real production account | BLOCKED |
+| TC-02 | US-01 | Register, normal case | Approved QA account | Submit valid name, e-mail, strong password | Account created | Not run: would create a real production account **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): the QA account `QA Week14 Tester` was registered on production by the project owner (reported); the tester did not run the registration form, but the account exists and signs in (`PQ-01`, 200 and a token).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** (owner-executed registration, corroborated by sign-in) |
 | TC-03 | US-01 | Empty fields | Guest | Submit the empty form (UI); `POST /auth/register` with empty fields | Field messages; API 400 | UI: "Please enter your full name / email address", "Please create a password"; API 400 | PASS |
 | TC-04 | US-01 | Invalid e-mail, weak password | Guest | Name "Q", e-mail "bad-email", password "123" | Messages; API 400 | UI: "Please enter a valid email address", "Your password must meet all 4 requirements"; API 400, nothing created | PASS |
 | TC-05 | US-01 | Very long name (300 chars) | Guest | `POST /auth/register` | Refused | 400 | PASS |
 | TC-06 | US-01 | Duplicate e-mail | Seeded address exists | Register `explore@copymylife.local` | Refused, original untouched | 409 | PASS |
-| TC-07 | US-02 | Sign in, normal case | Approved QA account | Valid e-mail and password | Token, redirect | Not run (needs credentials) | BLOCKED |
+| TC-07 | US-02 | Sign in, normal case | Approved QA account | Valid e-mail and password | Token, redirect | Not run (needs credentials) **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): 200 and a token (`PQ-01`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-08 | US-02 | Wrong password | Guest | Unknown e-mail and wrong password (UI and API) | Generic message that does not say which part is wrong | 401 "Invalid email or password. Please try again."; shown under the form | PASS |
 | TC-09 | US-02 | Empty sign-in fields | Guest | Submit the empty form | "Please enter your email address / password" | Messages shown on a fresh page; API 400 | PASS |
 | TC-10 | US-02 | Earlier error does not persist | Guest | Wrong password, then submit the empty form | Only the new field errors | The old "Invalid email or password" stayed beside the new errors on production (`1fbd518`). **Retest on staging `c927eb8` (deployment `b1a2245f`, 2026-12-05): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message.** Issue #12, PR #13. **Retest on production after the fix was deployed (merge `a69a8e2`, deployment `042aefdc`, 2026-12-05, Chrome): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message; the old message is gone.** (The original run above was on `1fbd518`.) | **FAIL on production at the first run (`1fbd518`); PASS on production after the fix (`042aefdc`, 2026-12-05); PASS on staging** |
 | TC-11 | US-02 | Logged-out access to protected pages | Guest | Open `profile.html`, `todo-lists.html`, `posts.html`, `community.html`, `routine-run.html`, `onboarding.html` | Redirect to sign-in | All redirect to `/login.html` (profile and run keep `?next=`) | PASS |
 | TC-12 | US-02 | Forged or missing token | Guest | `GET /users/me` with no token and with `Bearer not.a.token` | Refused | 403 and 403 | PASS |
-| TC-13 | US-02 | Sign out | Approved QA account | Sign out, reuse the token | Token refused | Not run | BLOCKED |
-| TC-14 | US-03 | Edit profile, normal case | Approved QA account | Change name, bio, photo | Saved, survives refresh | Not run | BLOCKED |
+| TC-13 | US-02 | Sign out | Approved QA account | Sign out, reuse the token | Token refused | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): sign-out 204 and the token is then refused with 403 (`PQ-37`, `PQ-38`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
+| TC-14 | US-03 | Edit profile, normal case | Approved QA account | Change name, bio, photo | Saved, survives refresh | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): profile saved (200) and read back (`PQ-02`, `PQ-03`); an empty name is refused with 400 (`PQ-04`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-15 | US-03 | Guest cannot edit a profile | Guest | `PUT /users/me` | Refused | 403; `profile.html` redirects to sign-in | PASS |
-| TC-16 | US-27 | Weekly calendar | Approved QA account | Add a repeating event | Appears in the week | Not run | BLOCKED |
+| TC-16 | US-27 | Weekly calendar | Approved QA account | Add a repeating event | Appears in the week | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): calendar event added (200) and listed (`PQ-16`, `PQ-17`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-17 | US-27 | Guest calendar access | Guest | `GET /calendar/events` | Refused | 403 on staging with the real path `GET /calendar-events` (the first production run used a wrong path; write and calendar requests are not sent to production) | PASS (staging) |
 | TC-18 | US-04 | Explore lists public routines | Guest | Open Explore; `GET /routines/public` | Public routines only | 200; 4 public routines; page 200 | PASS |
 | TC-19 | US-04 | Search, normal case | Guest | `GET /routines/search?q=morning` | Matching routine ids | 200, 8 ids | PASS |
@@ -35,19 +35,19 @@
 | TC-23 | US-04 | People search without a query | Guest | `GET /users/search` | 400 naming the parameter | 400 "Missing required parameter: query" | PASS |
 | TC-24 | US-06 | Routine details | Guest | Open a public routine (id 34) | Timeline page | 200 | PASS |
 | TC-25 | US-06 | Missing or malformed routine | Guest | `/routines/99999999`, `/routines/abc` | 4xx, no data | 404 and 403 (no data leaked) | PASS |
-| TC-26 | US-08 | Create routine, normal case | Approved QA account | Create a routine with activities | Saved | Not run | BLOCKED |
+| TC-26 | US-08 | Create routine, normal case | Approved QA account | Create a routine with activities | Saved | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): a private routine was created (200); a blank title is refused with 400 (`PQ-05`, `PQ-06`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-27 | US-08 | Guest cannot create | Guest | `POST /routines` | Refused | 403 | PASS |
-| TC-28 | US-09 | Manage activities, normal case | Approved QA account | Add, edit, reorder, delete | Saved | Not run | BLOCKED |
+| TC-28 | US-09 | Manage activities, normal case | Approved QA account | Add, edit, reorder, delete | Saved | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): two activities added, listed, routine edited (`PQ-07` to `PQ-09`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-29 | US-09 | Guest cannot change activities | Guest | `POST` a habit, `DELETE` a routine | Refused | 403 and 403 on staging (`POST /routines/{id}/habits`, `DELETE /routines/{id}/routine-habits/{id}`) | PASS (staging) |
 | TC-30 | US-13 | Follow a creator | Approved QA account | Follow, unfollow | Count changes | Not run | BLOCKED |
 | TC-31 | US-13 | Guest cannot follow | Guest | `POST /users/1/follow` | Refused | 403 | PASS |
-| TC-32 | US-15 | Like and comment | Approved QA account | Like, unlike, comment | Stored | Not run | BLOCKED |
+| TC-32 | US-15 | Like and comment | Approved QA account | Like, unlike, comment | Stored | Not run **Partial production evidence (2026-12-05, QA account): a comment on the QA account's own routine and an empty comment refused passed (`PQ-19`, `PQ-20`); a member cannot like their own routine (400, `PQ-18`). Likes and comments on another member's content were not run (needs a second QA account), so this case stays BLOCKED.** | BLOCKED |
 | TC-33 | US-15 | Guest cannot like or comment | Guest | `POST` like and comment | Refused | 403 and 403 on staging (`POST /liked-routines/{id}`, `POST /routine-comments/{id}`) | PASS (staging) |
 | TC-34 | US-17 | Copy a public routine | Approved QA account | Copy | Own copy created | Not run | BLOCKED |
 | TC-35 | US-17 | Guest cannot copy | Guest | `POST /routines/{id}/copy` | Refused | 403 | PASS |
-| TC-36 | US-20 | Track today's habits | Approved QA account | Start, complete, skip | Stored | Not run | BLOCKED |
+| TC-36 | US-20 | Track today's habits | Approved QA account | Start, complete, skip | Stored | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): run started; completing before the duration refused (400); completed after 63 s (200); second activity skipped; the run shows COMPLETED and SKIPPED (`PQ-11` to `PQ-15`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-37 | US-20 | Guest cannot track | Guest | `POST` run start, `GET /progress` | Refused | 403 and 403 on staging (`POST /routine-runs/{id}/start`, `GET /progress`) | PASS (staging) |
-| TC-38 | US-23 | Privacy setting | Approved QA account | Make a routine private | Hidden from others | Not run | BLOCKED |
+| TC-38 | US-23 | Privacy setting | Approved QA account | Make a routine private | Hidden from others | Not run **Partial production evidence (2026-12-05, QA account): a private routine returns 404 to a visitor (`PQ-10`). Making it public and back was not run (needs `--allow-public`), so this case stays BLOCKED.** | BLOCKED |
 | TC-39 | US-23 | Guest cannot change visibility | Guest | `PUT /routines/{id}/visibility` | Refused | 403 and 403 on staging (`PUT /routines/{id}` with `isPublic=false`, `DELETE /routines/{id}`) | PASS (staging) |
 | TC-40 | Rewards | Rewards and Shop access | Guest | `GET /rewards/shop`, `/rewards/me`, `/rewards/inventory`; `POST` a purchase | Refused | 403 on all four | PASS |
 | TC-41 | Rewards | Purchase, check-in, equip | Approved QA account | Buy an item, equip a theme | Charged once | Not run (would write Rewards data) | BLOCKED |
@@ -246,14 +246,61 @@ Run on **staging** on 2026-12-05 against `main` (application code of `c927eb8`, 
 
 Findings worth knowing: only one routine run can be active at a time (so the status-level test runs ten completions one after another); a member cannot like their own routine; the visitor's empty-routine page has an explicit sentence while the owner's page shows `0 habits` and an `Edit habits` action only.
 
+## Week 14 production signed-in run (QA account, TC-198 to TC-233)
+
+Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester` (registered by the project owner; credentials kept outside the repository and never printed), deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-signed-in.py` **without** `--allow-public` or `--allow-rewards`. Only synthetic data belonging to the QA account was used. **Not done** (not authorized): making anything public, Rewards operations (daily check-in, purchases), account deletion, administrator actions, any interaction with another member. Results: `evidence/production-qa-signed-in-results-2026-12-05.json`, post-run checks: `evidence/production-qa-post-run-checks.json`. Production result is the last column; staging results are in the sections above and are never mixed in.
+
+| ID | Story | Criterion | Script ID | Original case | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|---|
+| TC-198 | US-02 | US-02-AC1 | PQ-01 | TC-07 | sign in with the QA account | 200 and a token | 200 | PASS |
+| TC-199 | US-03 | US-03-AC1 | PQ-02 | TC-14 | edit the QA profile | 200 | 200 | PASS |
+| TC-200 | US-03 | US-03-AC1 | PQ-03 | TC-14 | profile read back after the save | profession QA tester | QA tester | PASS |
+| TC-201 | US-03 | US-03-AC3 | PQ-04 | TC-14 | an empty name is refused | 400 | 400 | PASS |
+| TC-202 | US-08 | US-08-AC1 | PQ-05 | TC-26 | create a private routine | 200 | 200 | PASS |
+| TC-203 | US-08 | US-08-AC2, US-08-AC3 | PQ-06 | TC-27 | a blank title is refused | 400 | 400 | PASS |
+| TC-204 | US-09 | US-09-AC1 | PQ-07.1 | TC-28 | add activity 1 | 200 | 200 | PASS |
+| TC-205 | US-09 | US-09-AC1 | PQ-07.2 | TC-28 | add activity 2 | 200 | 200 | PASS |
+| TC-206 | US-09 | US-09-AC1 | PQ-08 | TC-28 | both activities are listed | 2 | 2 | PASS |
+| TC-207 | US-09 | US-09-AC1 | PQ-09 | TC-28 | edit the routine | 200 | 200 | PASS |
+| TC-208 | US-23 | US-23-AC1 | PQ-10 | TC-38 (partial) | a private routine is hidden from a visitor | 404 | 404 | PASS |
+| TC-209 | US-20 | US-20-AC1 | PQ-11 | TC-36 | start the routine run | 200 | 200 | PASS |
+| TC-210 | US-20 | US-20-AC3 | PQ-12 | TC-36 | completing before the duration is refused | 4xx | 400 | PASS |
+| TC-211 | US-20 | US-20-AC1 | PQ-13 | TC-36 | complete after the duration | 200 | 200 | PASS |
+| TC-212 | US-20 | US-20-AC2 | PQ-14 | TC-36 | skip the second activity | 200 | 200 | PASS |
+| TC-213 | US-20 | US-20-AC2 | PQ-15 | TC-36 | the run shows COMPLETED and SKIPPED | both | {'runId': 17, 'routineId': 83, 'date': '2026-12-05', 'status': 'FINISHED', 'startedAt': '2026-12-05T | PASS |
+| TC-214 | US-27 | US-27-AC1 | PQ-16 | TC-16 | add a calendar event | 200 | 200 | PASS |
+| TC-215 | US-27 | US-27-AC1 | PQ-17 | TC-16 | the event is listed | contains the routine | 200 | PASS |
+| TC-216 | US-15 | - | PQ-18 | TC-32 (partial) | a member cannot like their own routine (product rule; a real like needs a second QA account) | 4xx with a reason | (400, "{'timestamp': '2026-12-05T13:32:39.216957712Z', 'status': 400, 'error'") | PASS |
+| TC-217 | US-15 | US-15-AC2 | PQ-19 | TC-32 (partial) | comment on the QA routine (own content only) | 200 | 200 | PASS |
+| TC-218 | US-15 | US-15-AC2 | PQ-20 | TC-32 (partial) | an empty comment is refused | 400 | 400 | PASS |
+| TC-219 | US-31 | US-31-AC1 | PQ-21 | - | create a private post | 200 | 200 | PASS |
+| TC-220 | US-33 | US-33-AC1 | PQ-22 | - | create a private to-do list | 200 | 200 | PASS |
+| TC-221 | US-36 | US-36-AC1 | PQ-23 | - | create a library habit | 200 | 200 | PASS |
+| TC-222 | US-22 | - | PQ-24 | - | switch reminders on | 200 | 200 | PASS |
+| TC-223 | US-38 | US-38-AC1 | PQ-25 | - | assistant quick fill (word patterns, no paid call) | 200 | 200 | PASS |
+| TC-224 | US-21 | - | PQ-26 | - | progress readable | 200 | 200 | PASS |
+| TC-225 | US-28 | - | PQ-27 | - | Rewards state readable | 200 | (200, "{'enabled': True, 'pointsBalance': 10, 'xpTotal': 0, 'level'") | PASS |
+| TC-226 | US-28 | - | PQ-28 | - | Shop readable | 200 with items | (200, 30) | PASS |
+| TC-227 | - | - | PQ-29 | TC-38, TC-34 | make public, copy, make private again | - | needs --allow-public (a QA routine is public for a few seconds) | BLOCKED |
+| TC-228 | - | - | PQ-32 | TC-41 | daily check-in | - | needs --allow-rewards (changes the QA account's Points) | BLOCKED |
+| TC-229 | - | - | PQ-34 | TC-30, TC-32, TC-34 | follow, copy or comment on ANOTHER member's content | - | would affect a real member; needs a second QA account | BLOCKED |
+| TC-230 | - | - | PQ-35 | TC-41 | buy a Shop item | - | needs Points beyond a new account's; payment-like; needs explicit authorization or an admin grant | BLOCKED |
+| TC-231 | US-29/30 | - | PQ-36 | US-29, US-30 | password reset and e-mail change end to end | - | needs a mailbox controlled by the project owner | BLOCKED |
+| TC-232 | US-02 | US-02-AC3 | PQ-37 | TC-13 | sign out | 200/204 | 204 | PASS |
+| TC-233 | US-02 | US-02-AC3 | PQ-38 | TC-13 | the token is refused after sign-out | 403 | 403 | PASS |
+
+**Post-run checks (read-only, same account):** all routines, posts, to-do lists and calendar events created by the run were removed (routines are soft-deleted by the application: they disappear from every list but their rows remain); reminders were switched back off. **Two library habits (`QA step 1`, `QA step 2`) remain and cannot be deleted** (409 "Remove habit from routines first"): deleting a routine in the application is a soft delete, so its activities stay linked in the library. The same happens on staging. This is recorded as an observation (Minor, see the issue review), not as a fix. The public routine list (4 routines) and the public site statistics were identical before and after the run. The account's only Rewards record is one `CHECK_IN` of 10 Points created at 13:25:23Z, **before** the run started (not created by the tester; the run made no Rewards operation and created no routine reward). Rewards read endpoints showed `enabled: true`.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
 |---|---|
 | PASS on production (first run, `1fbd518`) | 29 |
+| Unblocked and PASS on production on 2026-12-05 (QA run: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36) | 8 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
 | FAIL at the first run, now PASS on production and on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13 here; production repository PR #1, deployment `042aefdc`). The historical FAIL is kept in the row |
-| BLOCKED on production | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41: every normal case that needs a signed-in member) |
+| BLOCKED on production at the Week 13 run | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41) |
+| **Still BLOCKED on production after the QA run** | **5** (TC-30 follow, TC-32 like and comment on others, TC-34 copy, TC-38 public toggle, TC-41 Rewards and Shop; TC-32 and TC-38 have partial evidence) |
 | NOT TESTED | 0 |
 
 ## Staging run of the signed-in cases (2026-12-05, first run commit `c905736` / deployment `fc538d7e`; rerun after the login fix on `c927eb8` / deployment `b1a2245f`: **47 of 47 PASS again**, 94 of 94 static files match, eight themes 200)
@@ -278,15 +325,16 @@ Staging (`https://copymylife-staging-staging.up.railway.app`) is a separate envi
 
 Also on staging: all 94 static files equal the commit; the eight themes (`theme.css` for Original, Autumn and Dark, plus Aurora, Ocean, Sakura, Cyberpunk, Nebula) answer 200; admin API refuses guests (403/401). **Not verified on staging:** a signed-in administrator (no admin account exists there), Rewards 2.0 and the Shop with the flags on, the original production rows TC-02 to TC-41 on production itself.
 
-To close the 13 production rows: provide a dedicated production QA account in a file outside the repository, and a cleanup plan (an account with activity cannot be deleted by its owner; an administrator must remove it).
+To close the 13 production rows: provide a dedicated production QA account in a file outside the repository, and a cleanup plan (an account with activity cannot be deleted by its owner; an administrator must remove it). **Update 2026-12-05:** the account was created and 8 of the 13 rows were run on production; see the section "Week 14 production signed-in run" and the remaining 5 BLOCKED rows.
 
 ## Totals after Week 14
 
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Production (48 cases): first run `1fbd518`, then TC-10 retest `042aefdc` | 30 (29 + TC-10 after the fix; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 13 | 0 |
+| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account run on `042aefdc` | 38 (29 + TC-10 + 8 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 5 | 0 |
 | Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
 | Staging, Week 14 gap-closing checks (28, TC-170 to TC-197, `main`) | 28 | 0 | 0 | 0 |
-| Production, Week 14 signed-in story cases (TC-49 to TC-197 on production) | 0 | 0 | all (no QA account) | 0 |
+| Production, signed-in QA-account run (36 rows, TC-198 to TC-233, no optional flags) | 31 | 0 | 5 (not authorized: public toggle, check-in, other members, purchase, mail) | 0 |
+| Production, the other Week 14 staging story cases (TC-49 to TC-197) | 0 | 0 | not run on production (admin, mail, Rewards flags, other members, or no need to repeat) | most |

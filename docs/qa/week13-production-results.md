@@ -34,3 +34,7 @@ The 48 production cases above are unchanged. The Week 14 audit added 100 staging
 - **Production** now runs `a69a8e2` (deployment `042aefdc`, SUCCESS, started in 7.2 s, 0 errors, no data writes). The deployed `login.html` has the fix; all 94 static files equal this repository's `main`.
 - **TC-10: PASS on production** (Chrome). **21 read-only production checks: 21 of 21 PASS** (TC-149 to TC-169, GET only, no account).
 - **Production status now:** 30 PASS (29 + TC-10), 13 BLOCKED, 5 PASS on staging only, 0 FAIL; plus the 21 read-only checks. The 13 BLOCKED cases and every signed-in Week 14 case still need a dedicated production QA account.
+
+## Update after the production QA-account run (2026-12-05)
+
+A dedicated account (`QA Week14 Tester`, registered by the project owner) was used on production (deployment `042aefdc`). The runner `production-qa-signed-in.py` ran **without** `--allow-public` and `--allow-rewards`: **36 steps: 31 PASS, 0 FAIL, 5 BLOCKED** (TC-198 to TC-233 in [test-cases.md](test-cases.md)). Eight of the 13 BLOCKED cases (TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36) are now PASS on production; **5 stay BLOCKED**: TC-30 follow, TC-32 like and comment on others (partial evidence), TC-34 copy, TC-38 public toggle (partial evidence), TC-41 Rewards and Shop. Production now stands at 38 PASS, 5 PASS on staging only, 5 BLOCKED, 0 FAIL (TC-10 kept as a historical FAIL). Cleanup is documented in the test table; two library habits could not be deleted (an observation, see the issue review).

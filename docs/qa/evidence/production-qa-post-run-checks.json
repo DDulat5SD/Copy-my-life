@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-05",
+ "environment": "production",
+ "deployment": "042aefdc (commit a69a8e2)",
+ "account": "dedicated QA account (credentials not stored here)",
+ "runner": "production-qa-signed-in.py --production (no --allow-public, no --allow-rewards)",
+ "result": {
+  "PASS": 31,
+  "FAIL": 0,
+  "BLOCKED": 5
+ },
+ "after_run_read_only": {
+  "routines_visible_to_the_account": 0,
+  "posts": 0,
+  "todo_lists": 0,
+  "calendar_events": 0,
+  "reminders_enabled": false,
+  "library_habits_left": 2,
+  "library_habits_deletable": false,
+  "library_habit_delete_answer": "409 Remove habit from routines first (routine deletion is a soft delete)",
+  "public_routine_ids_before": [
+   34,
+   42,
+   43,
+   80
+  ],
+  "public_routine_ids_after": [
+   34,
+   42,
+   43,
+   80
+  ],
+  "site_stats_before": {
+   "routines": 48,
+   "rating": 4.75,
+   "creators": 5,
+   "users": 29
+  },
+  "site_stats_after": {
+   "routines": 48,
+   "rating": 4.75,
+   "creators": 5,
+   "users": 29
+  },
+  "rewards_transactions": [
+   {
+    "type": "CHECK_IN",
+    "pointsDelta": 10,
+    "createdAt": "2026-12-05T13:25:23Z",
+    "note": "created before the run started; not created by the tester"
+   }
+  ],
+  "rewards_pointsBalance": 10,
+  "routine_rewards_created_by_run": 0
+ }
+}

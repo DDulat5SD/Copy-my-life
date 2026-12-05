@@ -21,7 +21,7 @@ One page, `docs/CHARTER.md`: the Milestone 2 charter with the **final result of 
 
 ## What can already be stated from evidence (not a substitute for the charter)
 - The team's own acceptance criteria are the 140 numbered criteria `US-nn-ACm` in [SRS.md](SRS.md) (47 stories: 45 Done, 1 Partial, 1 Deferred). Their coverage is in [Traceability_Table.md](Traceability_Table.md): 98 criteria have a manual test case (including staging-only and production read-only evidence), 42 are recorded gaps.
-- **Production** (first run on `1fbd518`, TC-10 and 21 read-only checks on `a69a8e2`, 2026-12-05): 30 PASS (29 + TC-10 after the fix), 0 FAIL now, 13 BLOCKED, 5 PASS on staging only; 21 of 21 read-only checks PASS. Signed-in criteria have **not** been exercised on production.
+- **Production** (first run on `1fbd518`; TC-10, 21 read-only checks and a signed-in QA-account run on `a69a8e2` / deployment `042aefdc`, 2026-12-05): 38 PASS of the 48 cases (29 + TC-10 after the fix + 8 unblocked), 0 FAIL now, 5 BLOCKED (follow, like and comment on others, copy, public toggle, Rewards and Shop), 5 PASS on staging only; 21 of 21 read-only checks PASS; the signed-in run gave 31 PASS and 5 BLOCKED (not authorized). Only the QA account's own data was used.
 - **Staging** (commit `c927eb8`): 47 of 47 signed-in checks and 100 of 100 Week 14 story checks PASS, with Rewards switched off.
 - Unfinished or limited items, stated honestly: video posts not implemented (US-47), Halloween cover images removed (US-41), mail flows and administrator functions untested end to end, Chrome only.
 - Features added after the documented SRS (US-29 to US-46) are marked as outside the documented scope and are not claimed as agreed case scope.
