@@ -41,6 +41,11 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @Query("SELECT u FROM User u WHERE u.email = :email")
     Optional<User> findByEmailForUpdate(@Param("email") String email);
 
+    // The same lock, taken by id: an administrator changing one member's Rewards (AdminRewardService).
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT u FROM User u WHERE u.id = :id")
+    Optional<User> findByIdForUpdate(@Param("id") Long id);
+
     // An exact match wins so that accounts differing only by case, created before
     // the unique index existed, can each still sign in. Ambiguous input matches nobody.
     default Optional<User> findByLoginEmail(String email) {

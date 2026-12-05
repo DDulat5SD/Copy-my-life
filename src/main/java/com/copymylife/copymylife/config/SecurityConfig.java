@@ -9,9 +9,40 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 
 @Configuration
 public class SecurityConfig {
+
+    /**
+     * Report-only for now: the pages still rely on inline scripts and styles, so this policy only
+     * reports what it would block (in the browser console) and blocks nothing. It already allows
+     * everything the site loads today: its own files, Google Fonts, and https images (photos and
+     * avatars). Enforcing it, and then dropping 'unsafe-inline' with nonces, is the follow-up.
+     */
+    static final String CONTENT_SECURITY_POLICY = String.join("; ",
+            "default-src 'self'",
+            "script-src 'self' 'unsafe-inline'",
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+            "font-src 'self' https://fonts.gstatic.com data:",
+            "img-src 'self' data: blob: https:",
+            "connect-src 'self'",
+            "media-src 'self' blob:",
+            "object-src 'none'",
+            "base-uri 'self'",
+            "form-action 'self'",
+            "frame-ancestors 'none'");
+
+    static final String PERMISSIONS_POLICY = "camera=(), microphone=(), geolocation=(), payment=(), usb=()";
+
+    // HTTPS reaches the application through Railway's proxy as plain HTTP with X-Forwarded-Proto;
+    // the header counts only when it comes from a private (proxy) address, never from a client.
+    static boolean arrivedOverHttps(jakarta.servlet.http.HttpServletRequest request) {
+        return request.isSecure()
+                || ("https".equalsIgnoreCase(request.getHeader("X-Forwarded-Proto"))
+                && ClientAddress.isInternal(request.getRemoteAddr()));
+    }
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
@@ -32,12 +63,36 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
+                .headers(headers -> headers
+                        .httpStrictTransportSecurity(hsts -> hsts
+                                .requestMatcher(SecurityConfig::arrivedOverHttps)
+                                .includeSubDomains(false)
+                                .maxAgeInSeconds(31_536_000))
+                        .contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY).reportOnly())
+                        .referrerPolicy(referrer -> referrer
+                                .policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                        .permissionsPolicyHeader(permissions -> permissions.policy(PERMISSIONS_POLICY))
+                )
+                // Signed out: 403 as always, except the Admin Rewards API, which answers 401.
+                .exceptionHandling(handling -> handling.authenticationEntryPoint((request, response, failure) -> {
+                    if (request.getRequestURI().startsWith("/admin-api/rewards/")) {
+                        response.sendError(HttpStatus.UNAUTHORIZED.value(), "Sign in as an administrator");
+                    } else {
+                        response.sendError(HttpStatus.FORBIDDEN.value(), "Access Denied");
+                    }
+                }))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin-api/**").hasRole("ADMIN")
                         .requestMatchers("/reports/**").hasRole("USER")
                         .requestMatchers(HttpMethod.GET, "/users").hasRole("ADMIN")
                         // Post photos may be private: never as files, only through GET /posts/{id}/image.
                         .requestMatchers("/uploads/posts/**").denyAll()
+                        // Any page, stylesheet or script of the site itself, and its icons: a
+                        // missing one is then a plain 404 instead of "access denied". None of the
+                        // API's addresses ends like this.
+                        .requestMatchers(HttpMethod.GET, "/*.html", "/*.css", "/*.js", "/favicon.ico",
+                                "/img/brand/**", "/error/**")
+                        .permitAll()
                         // Visitors may read a routine and its timeline; the service still hides private ones.
                         .requestMatchers(HttpMethod.GET, "/routines/{id:\\d+}", "/routines/{id:\\d+}/routine-habits")
                         .permitAll()
@@ -67,6 +122,9 @@ public class SecurityConfig {
                                 "/admin-profile.html",
                                 "/admin-habit-view.html",
                                 "/admin-routine-view.html",
+                                "/admin-rewards.html",
+                                "/admin-rewards.js",
+                                "/admin-rewards.css",
                                 "/admin-detail.css",
                                 "/admin-simple-detail.css",
                                 "/admin.css",
@@ -77,6 +135,9 @@ public class SecurityConfig {
                                 "/error",
                                 "/login.html",
                                 "/signin.html",
+                                "/onboarding.html",
+                                "/onboarding.css",
+                                "/profile-options.js",
                                 "/login.css",
                                 "/signin.css",
                                 "/main.html",
@@ -100,7 +161,22 @@ public class SecurityConfig {
                                 "/todo-lists.js",
                                 "/posts.html",
                                 "/posts.js",
+                                "/community.html",
+                                "/community.js",
+                                "/community.css",
                                 "/site-header.js",
+                                "/site-header.css",
+                                "/password-field.js",
+                                "/rewards.js",
+                                "/rewards.css",
+                                "/rewards-notices.js",
+                                "/user-cosmetics.js",
+                                "/user-cosmetics.css",
+                                "/aurora.css",
+                                "/ocean.css",
+                                "/sakura.css",
+                                "/cyberpunk.css",
+                                "/nebula.css",
                                 "/my-content.css",
                                 "/report-dialog.js",
                                 "/report-dialog.css",

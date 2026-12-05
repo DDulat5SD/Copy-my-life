@@ -1,6 +1,5 @@
 package com.copymylife.copymylife.service;
 
-import com.copymylife.copymylife.config.HalloweenRoutineCatalog;
 import com.copymylife.copymylife.dto.TopRoutineResponse;
 import com.copymylife.copymylife.model.Routine;
 import com.copymylife.copymylife.repository.LikedRoutineRepository;
@@ -65,6 +64,20 @@ public class TopRoutineService {
         List<TopRoutineResponse> result =
                 new ArrayList<>();
 
+        // PERF-02: the period's likes, saves and ratings of every routine in three queries.
+        Map<Long, Long> likes = new HashMap<>();
+        for (Object[] row : likedRoutineRepository.countRecentLikesByRoutine(from)) {
+            likes.put(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
+        }
+        Map<Long, Long> saves = new HashMap<>();
+        for (Object[] row : savedRoutineRepository.countRecentSavesByRoutine(from)) {
+            saves.put(((Number) row[0]).longValue(), ((Number) row[1]).longValue());
+        }
+        Map<Long, Object[]> ratings = new HashMap<>();
+        for (Object[] row : routineRatingRepository.recentRatingsByRoutine(from)) {
+            ratings.put(((Number) row[0]).longValue(), row);
+        }
+
         for (Routine routine : routines) {
 
             if (!matchesCategory(routine, category)) {
@@ -87,28 +100,19 @@ public class TopRoutineService {
             }
 
             long likeCount =
-                    likedRoutineRepository.countRecentLikes(
-                            routine.getId(),
-                            from
-                    );
+                    likes.getOrDefault(routine.getId(), 0L);
 
             long saveCount =
-                    savedRoutineRepository.countRecentSaves(
-                            routine.getId(),
-                            from
-                    );
+                    saves.getOrDefault(routine.getId(), 0L);
+
+            Object[] rated =
+                    ratings.get(routine.getId());
 
             long ratingCount =
-                    routineRatingRepository.countRecentRatings(
-                            routine.getId(),
-                            from
-                    );
+                    rated == null ? 0 : ((Number) rated[1]).longValue();
 
             Double averageRating =
-                    routineRatingRepository.getRecentAverageRating(
-                            routine.getId(),
-                            from
-                    );
+                    rated == null || rated[2] == null ? null : ((Number) rated[2]).doubleValue();
 
             double rating =
                     averageRating == null
@@ -123,19 +127,10 @@ public class TopRoutineService {
                 continue;
             }
 
-            String authorName = "User";
-
-            if (routine.getUser() != null) {
-                authorName =
-                        routine.getUser().getName();
-            }
-
-            if (routine.isBuiltIn()) {
-                authorName =
-                        HalloweenRoutineCatalog
-                                .findAuthorName(routine.getTitle())
-                                .orElse(authorName);
-            }
+            // BUG-005: the same author name as Explore and the routine page; a built-in routine
+            // (owned by the site's account) is marked as such, so the page can say "Inspired by".
+            String authorName =
+                    RoutineService.resolveAuthorName(routine);
 
             TopRoutineResponse response =
                     new TopRoutineResponse(
@@ -151,6 +146,7 @@ public class TopRoutineService {
                             ratingCount
                     );
 
+            response.setBuiltIn(routine.isBuiltIn());
             response.setTimeOfDay(timeOfDay);
             response.setStartsAt(
                     startsAt == null

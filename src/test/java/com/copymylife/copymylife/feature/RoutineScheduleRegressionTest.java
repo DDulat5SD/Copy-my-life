@@ -835,9 +835,13 @@ class RoutineScheduleRegressionTest {
     }
 
     private long routine(Account owner, int minutes, boolean isPublic, String category) throws Exception {
-        Reply reply = saveRoutine("POST", "/routines", owner, routineFields(category + " schedule", "Schedule check", category, String.valueOf(minutes), isPublic));
+        Reply reply = saveRoutine("POST", "/routines", owner, routineFields(category + " schedule", "Schedule check", "Halloween".equals(category) ? "Morning" : category, String.valueOf(minutes), isPublic));
         assertEquals(200, reply.status(), reply.body());
-        return json.readTree(reply.body()).path("id").asLong();
+        long id = json.readTree(reply.body()).path("id").asLong();
+        if ("Halloween".equals(category)) {
+            jdbc.update("update routines set category = ? where id = ?", category, id);
+        }
+        return id;
     }
 
     private Reply saveRoutine(String method, String path, Account account, Map<String, String> fields) throws Exception {

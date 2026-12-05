@@ -170,6 +170,7 @@ a { text-decoration: none; color: inherit; }
 .ico-reports { background: #fff0f2; color: #dc4c69; }
 .ico-posts { background: #e6f6fb; color: #1f86a6; }
 .ico-categories { background: #fdeee2; color: #c4621e; }
+.ico-rewards { background: #fff6dc; color: #c98a0b; }
 
 .side-arrow {
     justify-self: end;
@@ -710,4 +711,57 @@ textarea.admin-edit-field {
     color: #db3d48;
     font-size: 12px;
     font-weight: 500;
+}
+
+/* R-01: on a phone every table row becomes a card, each value under its column's name; the column
+   headings stay for screen readers. Nothing is hidden or cut off at the right edge. */
+@media (max-width: 600px) {
+    .table-wrap table,
+    .table-wrap tbody,
+    .table-wrap tr,
+    .table-wrap td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-wrap table {
+        min-width: 0;
+    }
+
+    .table-wrap thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .table-wrap tr {
+        margin-bottom: 12px;
+        padding: 10px 12px;
+        border: 1px solid rgba(127, 127, 127, 0.25);
+        border-radius: 12px;
+    }
+
+    .table-wrap td {
+        display: grid;
+        grid-template-columns: minmax(72px, 32%) 1fr;
+        gap: 10px;
+        align-items: start;
+        padding: 6px 0;
+        border: 0;
+        text-align: left;
+    }
+
+    .table-wrap td::before {
+        content: attr(data-label);
+        font-size: 12px;
+        font-weight: 600;
+        opacity: 0.7;
+    }
+
+    .table-wrap td[data-label=""]::before {
+        content: none;
+    }
 }

@@ -38,6 +38,12 @@ public class RoutineCompletion {
     @Column(name = "expires_at")
     private Instant expiresAt;
 
+    // Rewards 1.0: the routine_habits ids the run planned when it started, comma-separated.
+    // Reward progress counts only these steps, so pausing, re-scheduling or adding habits during
+    // the run cannot raise it; null on runs started before Rewards (they earn nothing).
+    @Column(name = "planned_step_ids", length = 4000)
+    private String plannedStepIds;
+
     public Long getId() {
         return id;
     }
@@ -96,5 +102,13 @@ public class RoutineCompletion {
 
     public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
+    }
+
+    public String getPlannedStepIds() {
+        return plannedStepIds;
+    }
+
+    public void setPlannedStepIds(String plannedStepIds) {
+        this.plannedStepIds = plannedStepIds;
     }
 }

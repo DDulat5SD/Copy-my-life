@@ -23,11 +23,12 @@ public class RoutineController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<RoutineResponse> createRoutine(@RequestParam String title, @RequestParam String description, @RequestParam String category, @RequestParam Integer durationMinutes, @RequestParam(defaultValue = "false") boolean isPublic, @RequestParam(required = false) String imageUrl, @RequestPart(value = "image", required = false) MultipartFile image, Authentication authentication) {
+    public ResponseEntity<RoutineResponse> createRoutine(@RequestParam String title, @RequestParam String description, @RequestParam String category, @RequestParam Integer durationMinutes, @RequestParam(defaultValue = "false") boolean isPublic, @RequestParam(required = false) String imageUrl, @RequestPart(value = "image", required = false) MultipartFile image, @RequestHeader(value = "Idempotency-Key", required = false) String requestKey, Authentication authentication) {
 
         String email = authentication.getName();
 
-        RoutineResponse routine = routineService.createRoutine(email, title, description, category, durationMinutes, isPublic, imageUrl, image);
+        // BUG-006: the same Idempotency-Key (a double click or a retried request) creates one routine.
+        RoutineResponse routine = routineService.createRoutine(email, title, description, category, durationMinutes, isPublic, imageUrl, image, requestKey);
 
         return ResponseEntity.ok(routine);
     }

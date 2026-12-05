@@ -1,6 +1,7 @@
 
 package com.copymylife.copymylife.controller;
 
+import com.copymylife.copymylife.service.RewardService;
 import com.copymylife.copymylife.model.Habit;
 import com.copymylife.copymylife.model.RoutineHabit;
 import com.copymylife.copymylife.model.User;
@@ -29,6 +30,7 @@ public class AdminHabitController {
     private final HabitCompletionRepository habitCompletionRepository;
     private final RoutineCompletionRepository routineCompletionRepository;
     private final SavedHabitRepository savedHabitRepository;
+    private final RewardService rewardService;
 
     public AdminHabitController(
             HabitRepository habitRepository,
@@ -36,7 +38,8 @@ public class AdminHabitController {
             RoutineHabitRepository routineHabitRepository,
             HabitCompletionRepository habitCompletionRepository,
             RoutineCompletionRepository routineCompletionRepository,
-            SavedHabitRepository savedHabitRepository
+            SavedHabitRepository savedHabitRepository,
+            RewardService rewardService
     ) {
         this.habitRepository = habitRepository;
         this.userRepository = userRepository;
@@ -44,6 +47,7 @@ public class AdminHabitController {
         this.habitCompletionRepository = habitCompletionRepository;
         this.routineCompletionRepository = routineCompletionRepository;
         this.savedHabitRepository = savedHabitRepository;
+        this.rewardService = rewardService;
     }
 
     public record AdminHabitResponse(
@@ -251,6 +255,10 @@ public class AdminHabitController {
                     "Cannot edit a habit with completion history"
             );
         }
+
+        // Rewards: a new duration can make the owner's routines runnable or not, so the owner's
+        // days that are over are settled with the schedule as it is first.
+        rewardService.settleBeforeChange(habit.getUser().getEmail());
 
         boolean durationChanged = !Objects.equals(
                 habit.getDurationMinutes(),

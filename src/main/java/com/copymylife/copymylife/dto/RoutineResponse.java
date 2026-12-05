@@ -3,6 +3,10 @@ package com.copymylife.copymylife.dto;
 import com.fasterxml.jackson.annotation.JsonInclude;
 
 public class RoutineResponse {
+
+    // Rewards 1.0: the author's equipped cosmetics; left out when there are none.
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private UserCosmetics authorCosmetics;
     private Long id;
     private String title;
     private String description;
@@ -19,6 +23,8 @@ public class RoutineResponse {
     private long likeCount;
     private long saveCount;
     private boolean builtIn;
+    // How many activities the routine page shows (BUG-003); null when not counted.
+    private Integer habitCount;
 
     // US-25: shown to the owner when an administrator has hidden it.
     private boolean hiddenByAdmin;
@@ -155,5 +161,21 @@ public class RoutineResponse {
 
     public void setHiddenByAdmin(boolean hiddenByAdmin) {
         this.hiddenByAdmin = hiddenByAdmin;
+    }
+
+    public UserCosmetics getAuthorCosmetics() {
+        return authorCosmetics;
+    }
+
+    public void setAuthorCosmetics(UserCosmetics authorCosmetics) {
+        this.authorCosmetics = authorCosmetics;
+    }
+
+    public Integer getHabitCount() {
+        return habitCount;
+    }
+
+    public void setHabitCount(Integer habitCount) {
+        this.habitCount = habitCount;
     }
 }

@@ -47,6 +47,43 @@ public class EmailService {
                         "If you did not request this, you can ignore this email.\n\n" +
                         "CopyMyLife";
 
+        send(toEmail, "CopyMyLife - Reset your password", emailText);
+    }
+
+    // SEC-03: sent to the new address; the account keeps its old email until this link is opened.
+    public void sendEmailChangeConfirmation(String toEmail, String token) {
+
+        String confirmLink =
+                appBaseUrl +
+                        "/confirm-email.html?token=" +
+                        URLEncoder.encode(token, StandardCharsets.UTF_8);
+
+        String emailText =
+                "Hello!\n\n" +
+                        "Someone asked to use this address as the sign-in email of a CopyMyLife account.\n\n" +
+                        "To confirm the change, open this link:\n" +
+                        confirmLink + "\n\n" +
+                        "This link expires in 30 minutes. Until it is opened, the account keeps its current email.\n\n" +
+                        "If you did not ask for this, ignore this email; nothing will change.\n\n" +
+                        "CopyMyLife";
+
+        send(toEmail, "CopyMyLife - Confirm your new email", emailText);
+    }
+
+    // Sent to the old address once the change is confirmed, so an unexpected change is noticed.
+    public void sendEmailChangedNotice(String oldEmail) {
+
+        String emailText =
+                "Hello!\n\n" +
+                        "The sign-in email of your CopyMyLife account was just changed, and every device was signed out.\n\n" +
+                        "If you did not do this, reset your password from the sign-in page and contact us.\n\n" +
+                        "CopyMyLife";
+
+        send(oldEmail, "CopyMyLife - Your sign-in email was changed", emailText);
+    }
+
+    private void send(String toEmail, String subject, String emailText) {
+
         String body = """
                 {
                   "Messages": [
@@ -60,7 +97,7 @@ public class EmailService {
                           "Email": "%s"
                         }
                       ],
-                      "Subject": "CopyMyLife - Reset your password",
+                      "Subject": "%s",
                       "TextPart": "%s"
                     }
                   ]
@@ -68,6 +105,7 @@ public class EmailService {
                 """.formatted(
                 escapeJson(senderEmail),
                 escapeJson(toEmail),
+                escapeJson(subject),
                 escapeJson(emailText)
         );
 
@@ -81,6 +119,7 @@ public class EmailService {
                     .uri(URI.create("https://api.mailjet.com/v3.1/send"))
                     .header("Authorization", "Basic " + auth)
                     .header("Content-Type", "application/json")
+                    .timeout(Duration.ofSeconds(20))
                     .POST(HttpRequest.BodyPublishers.ofString(body))
                     .build();
 
@@ -93,20 +132,15 @@ public class EmailService {
             if (response.statusCode() < 200 ||
                     response.statusCode() >= 300) {
 
-                throw new RuntimeException(
-                        "Mailjet error: " +
-                                response.statusCode() +
-                                " - " +
-                                response.body()
-                );
+                // The provider's answer may repeat the address, so only its status is reported.
+                throw new IllegalStateException("Mailjet answered " + response.statusCode());
             }
 
-        } catch (IOException | InterruptedException e) {
+        } catch (IOException e) {
+            throw new IllegalStateException("Mailjet could not be reached (" + e.getClass().getSimpleName() + ")", e);
+        } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            throw new RuntimeException(
-                    "Failed to send reset email",
-                    e
-            );
+            throw new IllegalStateException("Sending was interrupted", e);
         }
     }
 

@@ -222,8 +222,9 @@ class ProgressAndStreaksRegressionTest {
         assertEquals(60, day.path("percentage").asInt(), day.toString());
 
         JsonNode yesterday = item(progress(owner, "day", today.minusDays(1)), "habits", "Completed habits");
-        // h1, h2, h5 and h6 were done; h3 was skipped and does not count.
-        assertEquals(4, yesterday.path("completed").asInt(), yesterday.toString());
+        // h1, h2, h5 and h6 were done; h3 was skipped and does not count. On a Thursday yesterday
+        // is also h4's Wednesday (see createContent), so h4 counts too.
+        assertEquals(wednesday.equals(today.minusDays(1)) ? 5 : 4, yesterday.path("completed").asInt(), yesterday.toString());
     }
 
     @Test

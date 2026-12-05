@@ -339,13 +339,21 @@ function renderRoutine() {
             )
         );
 
-    $("authorName")
-        .textContent =
+    // Rewards 1.0: the author's equipped cosmetics, when the page has user-cosmetics.js.
+    const looks = window.CopyMyLifeCosmetics;
+    const authorName =
         routine.authorUsername
             ? "@"
             + routine.authorUsername
             : routine.authorName
             || "User";
+
+    if (looks) {
+        looks.setName($("authorName"), authorName, routine.authorCosmetics);
+        looks.setFrame($("authorAvatar"), routine.authorCosmetics);
+    } else {
+        $("authorName").textContent = authorName;
+    }
 
     if (SafeDom.safeImageUrl(routine.authorAvatarUrl)) {
 

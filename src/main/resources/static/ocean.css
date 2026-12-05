@@ -1,0 +1,5400 @@
+/* ============================================================
+   OCEAN THEME (Rewards 2.0): a premium colour theme for members who own it and have it
+   equipped. theme.js loads this file only after the server confirms that (activeTheme in
+   GET /rewards/inventory); everyone else never downloads it. The layout, fonts and sizes
+   are those of every other theme: only colours change.
+   Palette: page #071A2E, panels #0B2440, cards #0F2D4D, raised #14385C,
+   text #E8F6FF / #9FC0D6, borders #1E4468, controls aqua-blue #0B7A99 (hover #0E8DB0).
+   The page-by-page colours are in the generated block below
+   (scripts/generate_dark_theme.py, the same rules as Dark with this palette).
+   ============================================================ */
+html[data-theme="ocean"] {
+    color-scheme: dark;
+
+    --theme-body: #071A2E;
+    --theme-surface: #0F2D4D;
+    --theme-surface-soft: #0B2440;
+    --theme-text: #E8F6FF;
+    --theme-muted: #9FC0D6;
+    --theme-border: #1E4468;
+    --theme-primary: #22B8DA;
+    --theme-primary-hover: #4DD0EC;
+    --theme-primary-soft: #0E3B57;
+    --theme-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+    --theme-chip: #14385C;
+    --theme-success: #15392F;
+    --theme-warning: #3A3122;
+}
+
+html[data-theme="ocean"],
+html[data-theme="ocean"] body:not(.halloween-mode) {
+    background-color: #071A2E;
+    color: #E8F6FF;
+}
+
+/* Fallbacks for controls no stylesheet colours (no specificity, so page rules win). */
+:where(html[data-theme="ocean"]) :where(input, select, textarea, button) {
+    background-color: #0B2440;
+    color: #E8F6FF;
+    border-color: #1E4468;
+}
+
+:where(html[data-theme="ocean"]) :where(dialog, table, th, td) {
+    background-color: #0F2D4D;
+    color: #E8F6FF;
+    border-color: #1E4468;
+}
+
+html[data-theme="ocean"] ::placeholder {
+    color: #7FA3BC;
+    opacity: 1;
+}
+
+/* AI Assistant (profile.html#ai-*): headings, body text, helper text and placeholders. */
+html[data-theme="ocean"] #aiAssistantContent .ra-page {
+    --ra-text: #D6ECF8;
+    --ra-muted: #9FC0D6;
+    color: #D6ECF8;
+}
+
+html[data-theme="ocean"] #aiAssistantContent :is(h1, h2, h3, h4, legend) {
+    color: #E8F6FF;
+}
+
+html[data-theme="ocean"] #aiAssistantContent .ra-page :is(label, .ra-field, .ra-plain, .ra-check, .ra-day,
+  .ra-issue p, .ra-example__title, input, select, textarea, option) {
+    color: #D6ECF8;
+}
+
+html[data-theme="ocean"] #aiAssistantContent .ra-page :is(.ra-intro, .ra-note, .ra-muted, .ra-state p,
+  .ra-slot__reason, .ra-kind, small) {
+    color: #9FC0D6;
+}
+
+html[data-theme="ocean"] #aiAssistantContent :is(input, select, textarea)::placeholder {
+    color: #7FA3BC;
+}
+
+html[data-theme="ocean"] ::selection {
+    background: rgba(34, 211, 238, 0.4);
+    color: #FFFFFF;
+}
+
+/* Keyboard focus stays easy to see on the dark surfaces. */
+html[data-theme="ocean"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #67E8F9;
+    outline-offset: 2px;
+}
+
+html[data-theme="ocean"] .theme-option.active {
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.25);
+}
+
+html[data-theme="ocean"] .theme-check {
+    color: #FFFFFF;
+}
+
+/* ==== OCEAN THEME: GENERATED (scripts/generate_dark_theme.py) — do not edit by hand ==== */
+
+/* from assistant.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-page {
+  --ra-surface: #0F2D4D;
+  --ra-soft: #0B2440;
+  --ra-text: #E8F6FF;
+  --ra-muted: #9FC0D6;
+  --ra-border: #1E4468;
+  --ra-accent-bg: #212540;
+  --ra-accent-text: #A2A4E2;
+  --ra-error-bg: #402421;
+  --ra-error-text: #F29891;
+  --ra-warn-bg: #403621;
+  --ra-warn-text: #F6CE8E;
+  --ra-ok-bg: #28392E;
+  --ra-ok-text: #9FE5B8;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-hero,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-card,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-state {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge {
+  background: #212540;
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge--error {
+  background: #402421;
+  color: #F29891;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge--warning {
+  background: #403621;
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge--saved,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge--request {
+  background: #28392E;
+  color: #9FE5B8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-badge--default {
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-intro,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-note,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-muted {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-tab {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-tab--active {
+  background: #0B7A99;
+  color: var(--ra-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-field,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-input {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-input:focus,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-tab:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-btn:focus-visible {
+  outline: 2px solid #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-fieldset {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-fieldset legend {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-day,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-check {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-btn {
+  background: #0B7A99;
+  color: var(--ra-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-btn--ghost {
+  border-color: #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-btn--ghost:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-spinner {
+  border: 3px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-error {
+  background: #402421;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-error p,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-error h2 {
+  color: #F29891;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-message {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-message--ok {
+  background: #28392E;
+  color: #9FE5B8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-message--error {
+  background: #402421;
+  color: #F29891;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-message--warn {
+  background: #403621;
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-plain,
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-warnings {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-warnings li {
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-slot {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-slot--break {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-slot--commitment {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-kind {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-slot__reason {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-details {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-example {
+  border: 1px solid #1E4468;
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-example__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-chip__add {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-issue {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-source {
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-source__label {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-tile {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ra-habit {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page a.ra-btn--ghost,
+html[data-theme="ocean"][data-theme] .ra-page .ra-example__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page :is(h1, h2, h3, legend, .ra-field, .ra-plain, .ra-issue p, .ra-check, .ra-day) {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page :is(.ra-intro, .ra-note, .ra-muted, .ra-state p, .ra-slot__reason, .ra-kind) {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page :is(.ra-error p, .ra-error h2, .ra-message--error) {
+  color: #F29891;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-message--ok {
+  color: #9FE5B8;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-message--warn,
+html[data-theme="ocean"][data-theme] .ra-page .ra-warnings li {
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-badge {
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page :is(.ra-badge--saved, .ra-badge--request) {
+  color: #9FE5B8;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-badge--error {
+  color: #F29891;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-badge--warning {
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"][data-theme] .ra-page .ra-badge--default {
+  color: #9FC0D6;
+}
+
+/* from community.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page {
+  --cp-accent-soft: #212540;
+  --cp-comments-bg: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-hero {
+  border: 1px solid #1E4468;
+  background: linear-gradient(135deg, #212540 0%, #0F2D4D 70%);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-hero h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-hero p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-btn--primary {
+  background: #0B7A99;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-btn--primary:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-btn--ghost {
+  border-color: #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-btn--ghost:hover {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-btn:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filter:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-link:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-author:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__link:focus-visible {
+  outline: 2px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filters {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filter {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filter:hover {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filter[aria-pressed="true"] {
+  color: var(--mc-on-primary);
+  background: var(--mc-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-filter-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-post {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-author {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-author__name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-author__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-avatar {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-chip {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-post__text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-link {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-actions {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action:hover {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action__count {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action--like.is-on {
+  color: #EB99B6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-action--save.is-on {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-post .post-comments {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-comment {
+  border-top-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-comment .post-comment__text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .mc-empty {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-widget {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-widget h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-widget__note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-widget__status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__link::before {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__link:hover {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-rank__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-widget__more {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-tips {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cp-page .cp-tips li::marker {
+  color: #979FED;
+}
+
+/* from creator-stats.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-stat {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-stat__label {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-stat__value {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-stat__hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-heading {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-routine .cs-routine__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-routine__copies {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-metric dt {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-metric dd {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-error {
+  border: 1px solid #1E4468;
+  background: #402421;
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cs-error .mc-btn--ghost {
+  background: #0F2D4D;
+}
+
+/* from Explore_Style.css */
+html[data-theme="ocean"] {
+  --bg: #071A2E;
+  --text: #E8F6FF;
+  --border: #1E4468;
+  --accent-soft: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) a:focus-visible {
+  outline: 3px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-dark {
+  background: #0B7A99;
+  color: var(--white);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-dark:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-light {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-light:hover {
+  background: #0B2440;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link:hover {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .badge {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-card {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-info {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-info-time {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-tag {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-tag svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stats-wrap {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stat-label {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .eyebrow {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .section-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-arrow {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-img {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-role {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn:hover {
+  background: #212540;
+  border-color: #2A336F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cta-box {
+  background: linear-gradient(90deg, #212540 0%, #0B2440 50%, #402B21 100%);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cta-box::before {
+  background: rgba(15, 45, 77, 0.55);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cta-box::after {
+  background: rgba(64, 44, 33, 0.4);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cta-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cta-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .header-white {
+  background: #0F2D4D;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link-active {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user:hover {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user svg {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-avatar {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search svg {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search input {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip:hover {
+  background: #0B2440;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip-active,
+html[data-theme="ocean"] body:not(.halloween-mode) .chip-active:hover {
+  background: #0E8DB0;
+  color: var(--white);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo {
+  background: #402E21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo::before {
+  background: #402E21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-icon {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-note {
+  border-bottom: 1px solid #A35933;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .featured {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .pill {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .featured-role {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .featured-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .featured-img {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-tag {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mini-card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mini-img {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mini-role {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mini-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-small {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-card p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-category {
+  background: #212840;
+  color: #9994F0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-info {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-routine-link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signin-btn {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signin-btn:hover {
+  background: #0B2440;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-trigger {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-trigger:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-avatar {
+  background: #212740;
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logout-item {
+  color: #F68E91;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logout-item:hover {
+  background: #402123;
+}
+
+html[data-theme="ocean"] {
+  --explore-soft: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .badge {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo {
+  background: #402E21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo::before {
+  background: #402E21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-icon {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-tag {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-small,
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-icon {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip:focus-visible {
+  outline: 3px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-results.filtered-mode .featured-btn {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-results.filtered-mode .featured-btn svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip-active,
+html[data-theme="ocean"] body:not(.halloween-mode) .chip-active:hover {
+  background: #212540;
+  border-color: #2A336F;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chip-active svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-tag {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-btn {
+  border: 1px solid #304569;
+  background: #0F2D4D;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-btn:hover {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-card:hover {
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-image {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-placeholder {
+  color: #979FED;
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-role {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-description {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-link {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .community-routine-badge {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-empty {
+  background: #0F2D4D;
+  border: 1px dashed #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-empty-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-empty-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-icon .image-fallback {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .showcase-placeholder {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn {
+  color: #979FED;
+  border-color: #2A336F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn:hover {
+  color: #979FED;
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-small {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .save-routine-btn {
+  background: #0F2D4D;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .save-routine-btn:hover {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .save-routine-btn.is-saved {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .like-routine-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #EC97A4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .like-routine-btn:hover {
+  background: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .like-routine-btn.is-liked {
+  background: #402125;
+  color: #EC97A4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-stars::after {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-value {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-count {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-display {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rating-stars .star.filled {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rating-value,
+html[data-theme="ocean"] body:not(.halloween-mode) .rating-count {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .header {
+  background: #0F2D4D;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link-active {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search-clear {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .search-clear:hover,
+html[data-theme="ocean"] body:not(.halloween-mode) .search-clear:focus-visible {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-search-status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .people-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .person-result {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .person-initial {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .person-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .person-detail {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .people-note {
+  border: 1px dashed #1E4468;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .people-note a {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-empty-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-reset-btn {
+  background: #0B7A99;
+  color: var(--white);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-ai-button {
+  border: 1px solid #2A316F;
+  background: #212540;
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .explore-ai-button:hover {
+  background: #212440;
+}
+
+/* from forgot-password.css */
+html[data-theme="ocean"] {
+  --border: #1E4468;
+  --bg: #071A2E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .auth-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .input {
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-primary {
+  background: #0B7A99;
+  color: var(--white);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-primary:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .back-link {
+  color: #99A8EA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .info-icon {
+  background: #212940;
+  color: #93A6F1;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .info-title {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .info-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-card {
+  background: rgba(15, 45, 77, 0.95);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-icon.orange {
+  background: #402D21;
+  color: #F6B68E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-icon.purple {
+  background: #242140;
+  color: #9A94EF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-icon.green {
+  background: #253C32;
+  color: #98EBCB;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .form-message.success {
+  background: #214031;
+  border: 1px solid #2A6F4F;
+  color: #8EF6D8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .form-message.error {
+  background: #402121;
+  border: 1px solid #6F2A2A;
+  color: #EF9595;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .field-error {
+  color: #EF9595;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .eye-toggle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-field-error {
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-track {
+  background: #282E39;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-rules span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-rules span.passed {
+  color: #93F0B6;
+}
+
+/* from lifestyle-matches.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-page {
+  --lm-surface: #0F2D4D;
+  --lm-soft: #0B2440;
+  --lm-text: #E8F6FF;
+  --lm-muted: #9FC0D6;
+  --lm-border: #1E4468;
+  --lm-accent-bg: #212540;
+  --lm-accent-text: #A2A4E2;
+  --lm-error-bg: #402421;
+  --lm-error-text: #F29891;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-hero,
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-state,
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-how,
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-badge {
+  background: #212540;
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-intro,
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-btn {
+  background: #0B7A99;
+  color: var(--lm-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-btn--ghost {
+  border-color: #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-btn--ghost:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-state {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-state p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-spinner {
+  border: 3px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-error {
+  background: #402421;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-error p {
+  color: #F29891;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-avatar-fallback {
+  background: #212540;
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-username,
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-profession {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-score {
+  background: #212540;
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-reasons {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-parts {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-routines a {
+  border: 1px solid #1E4468;
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-how {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .lm-how summary {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page a.lm-btn--ghost,
+html[data-theme="ocean"][data-theme] .lm-page .lm-routines a {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page .lm-badge,
+html[data-theme="ocean"][data-theme] .lm-page .lm-score {
+  color: #A2A4E2;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page :is(h1, h2, .lm-name, .lm-reasons) {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page :is(.lm-intro, .lm-note, .lm-username, .lm-profession, .lm-parts, .lm-state p) {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page .lm-error p {
+  color: #F29891;
+}
+
+html[data-theme="ocean"][data-theme] .lm-page .lm-title {
+  color: #E8F6FF;
+}
+
+/* from login.css */
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .auth-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .brand-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-placeholder {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .brand-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .divider {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .divider::before,
+html[data-theme="ocean"] body:not(.halloween-mode) .divider::after {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="email"],
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="password"],
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="text"] {
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input:focus {
+  border-color: #2B5A85;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .eye-toggle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .checkbox {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link {
+  color: #9597EF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .primary-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .primary-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .switch-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-strong {
+  color: #9597EF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .footnote {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-panel {
+  background: #282E39;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .password-wrap .eye-toggle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .password-wrap .eye-toggle:hover {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .password-wrap .eye-toggle:focus-visible {
+  outline: 2px solid #9597EF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .login-field-error {
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .login-form-error {
+  color: #EB99A5;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .login-notice {
+  border: 1px solid #2F6A46;
+  background: #0B2440;
+  color: #9FE5BD;
+}
+
+/* from main.css */
+html[data-theme="ocean"] {
+  --bg: #071A2E;
+  --text: #E8F6FF;
+  --border: #1E4468;
+  --accent-soft: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) a:focus-visible {
+  outline: 3px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-dark {
+  background: #0B7A99;
+  color: var(--white);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-dark:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-light {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn-light:hover {
+  background: #0B2440;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link:hover {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link-active {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .badge {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-card {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .image-fallback {
+  background: #0B2440;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .image-fallback--photo {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-info {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-info-time {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-tag {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-tag svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stats-wrap {
+  border-top: 1px solid #2B5A85;
+  border-bottom: 1px solid #2B5A85;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stat-label {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .eyebrow {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .section-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-arrow {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-img {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-role {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn svg {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-btn:hover {
+  background: #212540;
+  border-color: #2A336F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-tag {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card-tag--category {
+  background: #292140;
+  color: #A99AE9;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .create-card {
+  border: 1.5px dashed #392A6F;
+  background: linear-gradient(160deg, #2B2140 0%, #0F2D4D 60%);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .create-card-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signin-btn {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signin-btn:hover {
+  background: #0B2440;
+  border-color: #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-trigger {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-trigger:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-avatar {
+  background: #212740;
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logout-item {
+  color: #F68E91;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logout-item:hover {
+  background: #402123;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .header {
+  background: #0F2D4D;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link-active {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer {
+  border-top: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-logo {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-brand p,
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-column p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-brand .site-footer-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-copy {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-column h4 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-column a {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-footer-column a:hover {
+  color: #96ABED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .footer-rate-btn {
+  border: 1px solid #2B3B6E;
+  background: #0F2D4D;
+  color: #97ABED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .footer-rate-btn:hover {
+  background: #212840;
+}
+
+/* from mobile.css */
+html[data-theme="ocean"] body:not(.halloween-mode) button:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) a:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) input:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) select:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) textarea:focus-visible {
+  outline: 2px solid #979FED;
+}
+
+@media (max-width: 800px) {
+  html[data-theme="ocean"] body:not(.halloween-mode) .header .nav,
+  html[data-theme="ocean"] body:not(.halloween-mode) .topbar .topbar-nav {
+    background: #0F2D4D;
+    border: 1px solid #314368;
+  }
+  html[data-theme="ocean"] body:not(.halloween-mode) .header .nav > a,
+  html[data-theme="ocean"] body:not(.halloween-mode) .topbar .topbar-nav > a {
+    color: #E8F6FF;
+  }
+  html[data-theme="ocean"] body:not(.halloween-mode) .header .nav > a:hover,
+  html[data-theme="ocean"] body:not(.halloween-mode) .topbar .topbar-nav > a:hover,
+  html[data-theme="ocean"] body:not(.halloween-mode) .header .nav > a.nav-link-active {
+    background: #212540;
+    color: #95A2EE;
+  }
+  html[data-theme="ocean"] body:not(.halloween-mode) .header #authArea {
+    border-top: 1px solid #1E4468;
+  }
+  html[data-theme="ocean"] body:not(.halloween-mode) .mobile-nav-toggle {
+    background: #0B2440;
+    color: #E8F6FF;
+    border: 1px solid #314668;
+  }
+}
+
+/* from my-content.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-page {
+  --mc-surface: #0F2D4D;
+  --mc-text: #E8F6FF;
+  --mc-muted: #9FC0D6;
+  --mc-border: #1E4468;
+  --mc-public-bg: #28392F;
+  --mc-public-text: #E8F6FF;
+  --mc-private-bg: #0B2440;
+  --mc-private-text: #E8F6FF;
+  --mc-danger: #F19A93;
+  --mc-error-bg: #402421;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .page-head h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .page-head p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .page-message {
+  background: #402421;
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-input,
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-textarea {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-check {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-field-error {
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-btn {
+  background: #0B7A99;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-btn--ghost {
+  border-color: #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-btn--ghost:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-btn--danger {
+  border-color: #1E4468;
+  background: #0F2D4D;
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .mc-empty {
+  border: 1px dashed #1E4468;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .visibility-badge--public {
+  background: #28392F;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .visibility-badge--private {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-hidden-badge {
+  background: #403321;
+  color: #F6C38E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .confirm {
+  background: #402421;
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .todo-task {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .todo-task--done .todo-task__text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-social {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-like--on {
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-tab[aria-selected="true"] {
+  background: #0B7A99;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-save--on {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-comment {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-comment__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-comments__status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .post-comments__status--error {
+  color: #F19A93;
+}
+
+/* from notice.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-notice__box {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-notice__icon {
+  background: #402127;
+  color: #EA9AA7;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-notice__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-notice__text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-notice__ok:focus-visible {
+  outline: 3px solid #E8F6FF;
+}
+
+/* from onboarding.css */
+html[data-theme="ocean"] {
+  --ob-bg: linear-gradient(135deg, #2A2140 0%, #0B2440 48%, #212C40 100%);
+  --ob-text: #E8F6FF;
+  --ob-border: #382D6C;
+  --ob-purple-soft: #292140;
+  --ob-purple-line: #3A2A6F;
+  --ob-error-soft: #402D21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  background-image: linear-gradient(135deg, #071A2E 0%, #071A2E 48%, #071A2E 100%);
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) :focus-visible {
+  outline: 3px solid #A38EF6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-brand-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-progress-label {
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-step-mark {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .step-dot {
+  border: 2px solid #3A2A6F;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-step-mark.is-current {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-step-mark.is-current .step-dot,
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-step-mark.is-done .step-dot {
+  color: var(--ob-white);
+  background: var(--ob-purple);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-step-line {
+  background: #282140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-bar {
+  background: #292140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-bar span {
+  background: linear-gradient(90deg, #352673, #7C5CFA);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-lead {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .legend-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-card {
+  border: 1.5px solid #382D6C;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-card:hover {
+  border-color: #3A2A6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-card.is-selected {
+  background: #292140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-icon {
+  background: #292140;
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-card.is-selected .option-icon {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-check {
+  border: 1.5px solid #3A2A6F;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .is-selected .option-check {
+  color: var(--ob-white);
+  background: var(--ob-purple);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-pill {
+  border: 1.5px solid #382D6C;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-pill:hover {
+  border-color: #3A2A6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .option-pill.is-selected {
+  background: #292140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .custom-entry input,
+html[data-theme="ocean"] body:not(.halloween-mode) .custom-entry textarea {
+  border: 1.5px solid #382D6C;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .field-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .field-error {
+  color: #F6AC8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .field-error--form {
+  background: #402D21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .custom-chip {
+  background: #292140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .custom-chip-remove {
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .custom-chip-remove:hover {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ob-btn--primary {
+  color: var(--ob-white);
+  background: var(--ob-purple);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ob-btn--ghost {
+  border-color: #382D6C;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ob-btn--ghost:hover:not(:disabled) {
+  border-color: #3A2A6F;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ob-btn--soft {
+  background: #292140;
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ob-btn--soft:hover {
+  border-color: #3A2A6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-actions {
+  border-top: 1px solid #3D2B6E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-status--error {
+  background: #402D21;
+  color: #F6AC8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .spinner {
+  border: 3px solid #3C2A6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-aside {
+  background: radial-gradient(circle at 20% 15%, rgba(64, 33, 46, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(33, 43, 64, 0.95), transparent 50%),
+    linear-gradient(160deg, #2B2140, #212840);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .summary-card {
+  background: rgba(15, 45, 77, 0.88);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .summary-lead {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .summary-card h3 {
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .summary-list li {
+  background: #292140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .summary-list .summary-empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .aside-float {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .aside-float small {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .aside-float-icon {
+  background: #292140;
+  color: #A592F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .aside-float-icon--green {
+  background: #263B2F;
+  color: #96EEB7;
+}
+
+@media (min-width: 961px) {
+  html[data-theme="ocean"] body:not(.halloween-mode) .onboarding-actions {
+    background: #0F2D4D;
+  }
+}
+
+/* from profile.css */
+html[data-theme="ocean"] {
+  --navy-soft: #14385C;
+  --bg: #071A2E;
+  --card-bg: #0F2D4D;
+  --border: #1E4468;
+  --gray-text: #9FC0D6;
+  --blue-link: #929DF2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar {
+  background: #0F2D4D;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-left {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link.active {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .avatar-edit-btn {
+  background: #0B7A99;
+  border: 3px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-handle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-profession {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-bio {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .follow-stat {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .follow-stat strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-profile-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .heading-block h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .heading-block p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-card {
+  background: linear-gradient(135deg, #403021 0%, #403021 100%);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-icon {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-card h3 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .promo-card p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .section-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-all-link {
+  color: #929DF2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-blue {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-peach {
+  background: #402D21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-purple {
+  background: #2A243D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .menu-btn {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .menu-btn:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-menu {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .menu-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .menu-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .menu-item.danger {
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .meta-item {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .view-routine-link {
+  color: #E8F6FF;
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-card-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-card-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-select {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-dropdown {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-option {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-option:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-purple-soft {
+  background: #22223E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-peach-soft {
+  background: #402D21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-yellow-soft {
+  background: #403921;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-green-soft {
+  background: #273A2F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-bar-track {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-fraction {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-percent {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-avatar,
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-avatar {
+  background: #212740;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .avatar-fallback {
+  background: #212740;
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-modal-content {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-modal-content input,
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-modal-content textarea {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #cancelEditBtn {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #saveProfileBtn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .add-routine-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-content {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-close {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-content label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-content input,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-content textarea,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-modal-content select {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-cancel-btn {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-create-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-nav-btn {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-nav-btn:focus-visible {
+  outline: 3px solid #909CF4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-arrow {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-heading h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-heading p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-add-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-add-icon {
+  background: #2F2140;
+  color: #B999EA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-add-title p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-field label {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-field select,
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-field input {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-board {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-week-navigation button {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-view-select {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-grid {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-corner {
+  border-right: 1px solid #1E4468;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day {
+  border-right: 1px solid #1E4468;
+  border-bottom: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day--today strong {
+  color: #99ADEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day--selected {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-time-column {
+  border-right: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-time-column span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-time-column span:nth-child(1) {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-events-area {
+  background-image: linear-gradient(to right,
+          #0B2440 1px,
+          transparent 1px),
+          linear-gradient(to bottom,
+          #0B2440 1px,
+          transparent 1px);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-event {
+  background: #213440;
+  color: #A8C7DC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-edit-event {
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-delete-event {
+  background: #402124;
+  color: #E49FA9;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-page-header h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-page-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-tab {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #96AAEE;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-tab.active {
+  border-color: #2A3D6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-toolbar {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-search {
+  border: 1px solid #1E4468;
+  color: #96AAEE;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-search input {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-search input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-sort {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-pagination button {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .my-routines-pagination span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-card-image {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-stars::after {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-rating-count {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-page-header h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-page-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-tab {
+  border: 1px solid #314168;
+  background: #0F2D4D;
+  color: #94ADEF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-tab.active {
+  border-color: #2A3B6F;
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-toolbar {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-search {
+  border: 1px solid #304269;
+  color: #94ADEF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-search input {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-search input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habits-sort {
+  border: 1px solid #304269;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-card {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-menu-btn {
+  color: #97AAED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-title {
+  color: #97A9ED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-description {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-purple {
+  background: #2E2140;
+  color: #BE98EC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-blue {
+  background: #213140;
+  color: #9FC4E5;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-green {
+  background: #243D2E;
+  color: #A3E1C2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-pink {
+  background: #402130;
+  color: #EA9AC2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-yellow {
+  background: #403621;
+  color: #EDCA96;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .no-habits {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-content {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-close {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-content label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-content input,
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-content textarea,
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-modal-content select {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-cancel-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-duration {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-duration-help {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-routine-name {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-menu {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-menu-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-menu-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-menu-item.danger {
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .delete-confirm-box {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .delete-confirm-icon {
+  background: #402127;
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .delete-confirm-box h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .delete-confirm-box p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .delete-confirm-cancel {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-page-header h1 {
+  color: #96A4EE;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-page-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-period-tabs {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-period-btn {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-date {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-panel {
+  background: #0F2D4D;
+  border: 1px solid #314768;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-panel-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-panel-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-stat-label {
+  color: #A5B0DF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-stat-icon {
+  background: #212840;
+  color: #9BA6E9;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-track {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-stat-count,
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-stat-percent {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-stat-percent {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn {
+  color: #F68E99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn:hover {
+  background: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-page-header h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-page-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-panel {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-count {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-search-box {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-search-box svg {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-search-box input {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-search-box input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-tab {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-tab:hover {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-tab.active {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-card-avatar {
+  background: #212540;
+  color: #96A1ED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-card-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-card-username {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-view-btn {
+  background: #242A3C;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-view-btn:hover {
+  background: #262A3B;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .following-empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-more-btn {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-add-btn,
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-accept-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-reject-btn,
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-cancel-btn,
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-remove-btn,
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-secondary-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friends-empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit-paused-badge {
+  background: #403521;
+  color: #F6CD8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-form-error {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-message {
+  border: 1px solid #2F6A46;
+  background: #0B2440;
+  color: #9FE5BD;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-message--error {
+  border-color: #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-panel {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-panel h3 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item {
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__time {
+  color: #99ADEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__repeat {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__actions a,
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__actions button,
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-actions button {
+  border: 1px solid #2E426B;
+  background: #0F2D4D;
+  color: #98AAEC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-item__actions .calendar-day-item__delete {
+  border-color: #6F2A2A;
+  color: #EC9898;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-day-empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-card h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-card p {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-scope legend {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-scope label {
+  border: 1px solid #2E426B;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-scope label:has(input:checked) {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-scope-hint {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-fields label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-fields input,
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-fields select {
+  border: 1px solid #2E426B;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-error {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C !important;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .calendar-modal-actions .calendar-modal-primary {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-extra div {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-extra-label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-extra-value {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-profile-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .preset-chip {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .preset-chip:hover {
+  border-color: #342A6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .preset-chip:focus-visible {
+  outline: 3px solid #A38EF6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .preset-chip[aria-pressed="true"] {
+  background: #292140;
+  color: #AB9CE7;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .edit-profile-error {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-privacy-badge--public {
+  background: #243D2F;
+  color: #92F2C3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-privacy-badge--private {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-empty h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-empty p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-summary-card {
+  background: #0F2D4D;
+  border: 1px solid #314768;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-summary-label,
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-summary-detail {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-summary-value {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day {
+  background: #0F2D4D;
+  border: 1px solid #314768;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day.today {
+  background: #212840;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day-name {
+  color: #A5B0DF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day-date {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day-bar {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day-count {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-day.future .progress-day-count {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-week-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-streak-row {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-streak-name {
+  color: #A5B0DF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-streak-days {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-streak-none {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-status-level {
+  background: #212840;
+  color: #9EABE6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-status-title h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-status-count strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-status-count span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .progress-status-next {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #calendarNav {
+  --nav-bg: #212440;
+  --nav-border: #2A306F;
+  --nav-border-strong: #2A316F;
+  --nav-accent: #989BEC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #myRoutinesNav {
+  --nav-bg: #403621;
+  --nav-border: #6F5B2A;
+  --nav-accent: #F6D38E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #myHabitsNav {
+  --nav-bg: #2A2140;
+  --nav-border: #3F2A6F;
+  --nav-border-strong: #3F2A6F;
+  --nav-accent: #B999EA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #progressNav {
+  --nav-bg: #213040;
+  --nav-border: #2A4C6F;
+  --nav-border-strong: #2A4C6F;
+  --nav-accent: #9ABCE9;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #aiAssistantNav {
+  --nav-bg: #3C2140;
+  --nav-border: #652A6F;
+  --nav-border-strong: #632A6F;
+  --nav-accent: #D3A2E1;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #friendsNav {
+  --nav-bg: #263B2E;
+  --nav-border: #2A6F45;
+  --nav-border-strong: #4A8D64;
+  --nav-accent: #9AEACF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #creatorStatsNav {
+  --nav-bg: #263B3A;
+  --nav-border: #2A6F69;
+  --nav-border-strong: #4A8D87;
+  --nav-accent: #93F0E7;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #rewardsNav {
+  --nav-bg: #403121;
+  --nav-border: #6F4E2A;
+  --nav-border-strong: #AA702C;
+  --nav-accent: #ECBD97;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #todoListsNav {
+  --nav-bg: #363D24;
+  --nav-border: #5A6F2A;
+  --nav-accent: #CBEA99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #postsNav {
+  --nav-bg: #402127;
+  --nav-border: #6F2A3B;
+  --nav-border-strong: #6F2A3A;
+  --nav-accent: #E79DB2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #settingsNav {
+  --nav-bg: #22393F;
+  --nav-border: #2A606F;
+  --nav-border-strong: #2A5F6F;
+  --nav-accent: #96DAED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-nav-btn .profile-nav-icon {
+  background: rgba(15, 45, 77, 0.78);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-nav-btn.active {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-nav-btn.active .profile-nav-icon {
+  background: #0F2D4D;
+}
+
+/* from reminders.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-when {
+  color: #9196F2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-detail {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-dismiss {
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-switch {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-lead {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-lead select {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-status {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-status.error {
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reminder-today h4 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-row {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-row-time {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-row-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-row-state {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-reminder-none {
+  color: #E8F6FF;
+}
+
+/* from report-dialog.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__close {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__close:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report .cml-report__intro,
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report .cml-report__checking {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__reason {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__reason:has(input:checked) {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__reason input:focus-visible {
+  outline: 3px solid #8E92F6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__reason-text strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__hint {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__details {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__details:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__btn:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__close:focus-visible {
+  outline: 3px solid #8E92F6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__count {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report .cml-report__error {
+  background: #402121;
+  color: #F19396;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__btn--ghost {
+  border-color: #1E4468;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__result-icon {
+  background: #263B2F;
+  color: #98ECC5;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report__result--already .cml-report__result-icon {
+  background: #403421;
+  color: #F6C68E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report .cml-report__result-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report .cml-report__result-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report-trigger {
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report-trigger:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .cml-report-trigger:focus-visible {
+  outline: 3px solid #8E92F6;
+}
+
+/* from rewards.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-app {
+  --rw-fire-soft: #402F21;
+  --rw-frozen-soft: #213040;
+  --rw-missed-soft: #402125;
+  --rw-accent-soft: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-heading {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-level__name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-level__xp {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-bar {
+  background: #212540;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-today dt {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-today dd {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-cal__month {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-cal__weekday {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-app {
+  --rw-day-line: #1E4468;
+  --rw-day-fill: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--completed {
+  --rw-day-fill: #402F21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--frozen {
+  --rw-day-fill: #213040;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--missed {
+  --rw-day-fill: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--missed .rw-day__mark {
+  color: #E0A3A8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--rest,
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--not_tracked,
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-day--unsettled {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-legend {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-item__name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-item__text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-item__meta {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-chip {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-chip--ok {
+  background: #28392F;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-chip--locked {
+  background: #402125;
+  color: #E0A3A8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-preview {
+  background: #212540;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-sample-avatar {
+  background: #212740;
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-facts {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-entry {
+  border-top: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-entry__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-entry__detail {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-plus {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-minus {
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-zero {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-level__max {
+  color: #F6CE8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-level__facts dt {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-level__facts dd {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-pill {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-cat {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-field {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-field:focus-visible {
+  outline: 2px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-shop__status {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-item__kind {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-rarity--common {
+  background: #14385C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-item__hint {
+  color: #E0A3A8;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-chip--buy {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-sample-profile {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rw-preview-note {
+  color: #9FC0D6;
+}
+
+/* from routine-run.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .run-hero__image {
+  background: linear-gradient(
+            145deg,
+            #212840,
+            #212A40
+    );
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-hero__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-author {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-hero__desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-hero__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-meta-pill {
+  background: #282140;
+  color: #AB9AEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-progress-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-progress-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-progress-summary strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-progress-track {
+  background: #242C3C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-progress-extra {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-message {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-stop-btn {
+  border: 1px solid #6F2A2A;
+  background: #0F2D4D;
+  color: #EC9898;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-stop-btn:hover:not(:disabled) {
+  background: #402121;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-stop-confirm {
+  border: 1px solid #6F2A2A;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-stop-confirm p {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-empty {
+  border: 1px dashed #304269;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--completed {
+  border-color: #2A6F48;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--in_progress {
+  border-color: #6F5A2A;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--skipped,
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--not_started,
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--not_finished {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--postponed {
+  border-color: #6F582A;
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit__icon {
+  background: #282140;
+  color: #AA94F0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--completed
+.run-habit__icon {
+  background: #243D2F;
+  color: #93F1C2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--in_progress
+.run-habit__icon {
+  background: #403721;
+  color: #F6D58E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit--skipped
+.run-habit__icon {
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-status-badge {
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-status-badge--completed {
+  background: #243D2F;
+  color: #92F2C3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-status-badge--in_progress {
+  background: #212A40;
+  color: #99ADEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-status-badge--postponed {
+  background: #403521;
+  color: #F6CD8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-status-badge--ready {
+  background: #282140;
+  color: #AF9FE4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit__desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit__time {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-habit__duration {
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-action-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-action-btn:hover:not(:disabled) {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-action-btn--ghost {
+  border: 1px solid #2E426B;
+  background: #0F2D4D;
+  color: #98AAEC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-action-btn--ghost:hover:not(:disabled) {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-action-btn:disabled {
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .run-summary-link {
+  color: #A2A4E2;
+}
+
+/* from routine.css */
+html[data-theme="ocean"] {
+  --bg: #071A2E;
+  --border: #2C426D;
+  --text: #E8F6FF;
+  --muted: #9FC0D6;
+  --blue-soft: #212A40;
+  --red-soft: #402122;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar {
+  background: #0F2D4D;
+  border-bottom: 1px solid #2C426D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-icon .image-fallback {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .nav-link {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .avatar--letter {
+  background: #212A40;
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .back-link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .back-link:hover {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .card {
+  background: #0F2D4D;
+  border: 1px solid #2C426D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero__image {
+  background-image: radial-gradient(circle at 75% 20%, rgba(20, 56, 92, 0.55), transparent 40%),
+    linear-gradient(160deg, #14385C 0%, #3a2618 55%, #1b120c 100%);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .tag {
+  background: #292140;
+  color: #A99AE9;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn--primary {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn--primary:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn--light {
+  background: #212A40;
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn--light:hover {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .author__date {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero__desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .hero__meta {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .meta--pill {
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .meta__divider {
+  background: #282E39;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stat--like {
+  background: #402122;
+  color: #EB999B;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .stat--comments {
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .section-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .section-sub {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit {
+  border: 1px solid #2C426D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__num {
+  background: #0B2440;
+  border: 1px solid #2C426D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__desc {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__time {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__dur {
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__save {
+  color: #9FC0D6;
+  border: 1px solid #2C426D;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__save:hover {
+  color: #90A7F4;
+  background: #212A40;
+  border-color: #2A3F6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__save.is-active {
+  color: #90A7F4;
+  background: #212A40;
+  border-color: #2A3F6F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--blue {
+  background: #212D40;
+  color: #8EB7F6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--orange {
+  background: #402D21;
+  color: #F6B68E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--purple {
+  background: #282140;
+  color: #A797ED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--yellow {
+  background: #403821;
+  color: #F2D492;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--green {
+  background: #253C30;
+  color: #9AEAC0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon--pink {
+  background: #40212D;
+  color: #EE96B5;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .sort-select {
+  border: 1px solid #2C426D;
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-form__input {
+  border: 1px solid #2C426D;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-form__input::placeholder,
+html[data-theme="ocean"] body:not(.halloween-mode) .reply-form input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .btn--post:disabled {
+  background: #212940;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__author {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__date {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__dot {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__meta-action {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__meta-action:hover:not(:disabled) {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-flag:hover {
+  color: #F19394;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment__meta-action:focus-visible,
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-like:focus-visible {
+  outline: 2px solid #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comments__notice {
+  background: #402122;
+  color: #F19394;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .action {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .action--like {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .action--like svg {
+  color: #F19394;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .action:hover {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .replies {
+  border-left: 2px solid #2C426D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reply-form input {
+  border: 1px solid #2C426D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-copy-notice {
+  border: 1px solid #2C426D;
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-copy-notice a {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-copy-notice--error {
+  background: #402121;
+  border-color: #6F2D2A;
+  color: #EC9C98;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-list .empty a {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-unavailable p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .empty {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .detail-rating__mine {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .average-stars__fill {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #ratingAverage {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #ratingCount {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rating-star-btn.active {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rating-star-btn:hover {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn {
+  color: #F68E99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn:hover {
+  background: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-dropdown-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn {
+  color: #F68E99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn:hover {
+  background: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .comment-form.is-writing .comment-form__input {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .reply-form:focus-within input {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-running-badge {
+  background: #403621;
+  color: #F6D28E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #startBtn:disabled {
+  background: #282D39;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-head h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-head button {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal label {
+  color: #A6B3DD;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal input,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal textarea,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal select {
+  border: 1px solid #304269;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .logo-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .nav-link:hover {
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-user:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .user-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) #headerAvatarFallback {
+  background: #212740;
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-dropdown-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-logout-btn {
+  color: #F68E91;
+}
+
+html[data-theme="ocean"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-logout-btn:hover {
+  background: #402123;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habits-subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habits-message {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-item {
+  border: 1px solid #2C406D;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-item--paused {
+  border-color: #6F592A;
+  background: #403621;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-position {
+  background: #242C3C;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-info strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-info small {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-paused-badge,
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__paused {
+  background: #403521;
+  color: #F6CD8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-actions button,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-confirm button,
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-add {
+  border: 1px solid #2E426B;
+  background: #0F2D4D;
+  color: #98AAEC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-actions button:hover:not(:disabled),
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-confirm button:hover:not(:disabled),
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-add:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-actions button:disabled {
+  border-color: #314368;
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-edit-actions .routine-habit-remove {
+  border-color: #6F2A2A;
+  color: #EC9898;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-confirm span {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit--paused {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-views {
+  background: #242C3C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-views button {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-views button.is-active {
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-rule {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__when {
+  background: #212A40;
+  color: #99ADEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__days {
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__notes {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-day {
+  border: 1px solid #2C426D;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-day__name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-day__free {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-item__time {
+  color: #99ADEA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-item__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .week-any-day {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-schedule,
+html[data-theme="ocean"] body:not(.halloween-mode) .new-activity {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-schedule label,
+html[data-theme="ocean"] body:not(.halloween-mode) .new-activity label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .day-chips legend {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-habit-schedule .day-chip,
+html[data-theme="ocean"] body:not(.halloween-mode) .new-activity .day-chip {
+  border: 1px solid #2E426B;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .day-chip span {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .day-chip:has(input:checked) {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-actions button {
+  border: 1px solid #2E426B;
+  background: #0F2D4D;
+  color: #98AAEC;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .schedule-actions .routine-habit-save {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-form-error {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-privacy-badge--public {
+  background: #243D2F;
+  color: #92F2C3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-privacy-badge--private {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-privacy-badge--hidden {
+  background: #403321;
+  color: #F6C38E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .adapt-activity--error {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .adapt-activity-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .adapt-frequency {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .adapt-copy-total {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-head .adapt-copy-close {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-vote {
+  border: 1px solid #2C426D;
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-vote__title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-vote__message {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-vote__results li {
+  background: #212A40;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-vote-options legend {
+  color: #A6B3DD;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal label.category-vote-option {
+  border: 1px solid #304269;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-edit-modal label.category-vote-option:has(input:checked) {
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__copy {
+  border: 1px solid #2C426D;
+  background: #0F2D4D;
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__copy:hover,
+html[data-theme="ocean"] body:not(.halloween-mode) .habit__copy:focus-visible {
+  border-color: #2A3F6F;
+  background: #212A40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-summary {
+  border: 1px solid #304269;
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-facts dt {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-facts dd {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-notes {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-empty {
+  color: #A6B3DD;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .copy-habit-empty a {
+  color: #90A7F4;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .routine-assistant-link {
+  color: #A2A4E2;
+}
+
+/* from signin.css */
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .auth-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .brand-icon {
+  background: linear-gradient(135deg, #402D21, #212740);
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-panel {
+  background: #402F21;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-panel::before {
+  background: #403021;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-panel::after {
+  background: #2F2839;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .photo-frame {
+  background: #14385C;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .float-card {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-purple {
+  background: #262140;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .icon-blue {
+  background: #212E40;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .float-text strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .float-text span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-placeholder {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .brand-name {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .subtitle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .divider {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .divider::before,
+html[data-theme="ocean"] body:not(.halloween-mode) .divider::after {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) label {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="text"],
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="email"],
+html[data-theme="ocean"] body:not(.halloween-mode) input[type="password"] {
+  border: 1px solid #1E4468;
+  color: #E8F6FF;
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input::placeholder {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) input:focus {
+  border-color: #2B5A85;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .eye-toggle {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .primary-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .primary-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .switch-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .link-strong {
+  color: #9597EF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-field-error {
+  color: #EE96A3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-track {
+  background: #282E39;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-rules span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-strength-rules span.passed {
+  color: #93F0B6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .signup-form-error {
+  color: #EE96A3;
+}
+
+/* from site-rating.css */
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-modal {
+  background: #0F2D4D;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-icon {
+  background: #212640;
+  color: #8EA2F6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-star.active {
+  color: #F6DA8E;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .site-rating-summary {
+  color: #9FC0D6;
+}
+
+/* from top-routines.css */
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-badge {
+  background: #212540;
+  color: #A2A8E1;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-section h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-description {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .period-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .period-btn.active {
+  background: #212440;
+  border-color: #2A326F;
+  color: #A0A6E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-filter {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-filter.active {
+  background: #212440;
+  border-color: #2A336F;
+  color: #A0A6E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .category-filter {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-card.top-card {
+  background: #0F2D4D;
+  border-color: #2A316F;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rank-number {
+  background: #0B2440;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .rank-three {
+  background: #734C26;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-image-fallback {
+  background: #23293E;
+  color: #99A4EA;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-info {
+  border-right: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-info h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-author {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-text {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-stat strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-stat span {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-stat small {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-side-card {
+  background: linear-gradient(
+                    145deg,
+                    #402F21 0%,
+                    #402E21 100%
+            );
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .side-star {
+  color: #8F9AF5;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-side-card h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-side-card p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .side-quote {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #authArea .signin-btn {
+  background: #0F2D4D;
+  color: #E8F6FF;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) #authArea .signup-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-empty,
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-empty-state {
+  border: 1px dashed #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-time-note {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-time {
+  color: #A1A7E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-empty-hint {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .ranking-reset {
+  border: 1px solid #2A336F;
+  background: #212440;
+  color: #A1A7E2;
+}
+
+/* from user-profile.css */
+html[data-theme="ocean"] body:not(.halloween-mode) {
+  background: #071A2E;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar {
+  background: #0F2D4D;
+  border-bottom: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .logo-text {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-nav a {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-user {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .header-avatar {
+  background: #212740;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .header-avatar span {
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .back-link {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .back-link:hover {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-profile-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-avatar-large {
+  background: #212740;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-avatar-large span {
+  color: #A1A7E3;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .user-profile-info h1 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-username {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-profession {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-bio {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .follow-stat {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .follow-stat strong {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .follow-error {
+  color: #F19A93;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-primary-btn {
+  background: #0B7A99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-primary-btn:hover {
+  background: #0E8DB0;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-secondary-btn {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-secondary-btn:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .profile-disabled-btn {
+  border: 1px solid #1E4468;
+  background: #0B2440;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routines-header h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routines-header p {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routines-empty {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-card {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-image {
+  background: #272D39;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-title {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-description {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-link {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-placeholder {
+  background: #212540;
+  color: #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-category {
+  background: #212640;
+  color: #A2A9E2;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-duration {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-routine-rating {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .chevron {
+  color: #9FC0D6;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-dropdown-item {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #0B2440;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn {
+  color: #F68E99;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .topbar-logout-btn:hover {
+  background: #402125;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) button.public-routine-link:focus-visible {
+  outline: 2px solid #979FED;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-detail-dialog {
+  background: #0F2D4D;
+  border: 1px solid #1E4468;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-detail-head h2 {
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .public-detail-close {
+  border: 1px solid #1E4468;
+  background: #0F2D4D;
+  color: #E8F6FF;
+}
+
+html[data-theme="ocean"] body:not(.halloween-mode) .friend-action-error {
+  border: 1px solid #6F2A2A;
+  background: #0B2440;
+  color: #E79C9C;
+}
+
+/* ==== OCEAN THEME: END OF GENERATED BLOCK ==== */
+
+/* After the generated block, so it wins over the page backgrounds mapped there: soft aqua and blue light
+   from the top of the page, like sunlight through water. */
+html[data-theme="ocean"] body:not(.halloween-mode) {
+    background-image:
+        radial-gradient(1100px 460px at 15% -12%, rgba(34, 211, 238, 0.12), transparent 70%),
+        radial-gradient(1000px 420px at 88% -10%, rgba(59, 130, 246, 0.14), transparent 70%),
+        linear-gradient(180deg, rgba(14, 116, 144, 0.10), transparent 520px);
+    background-repeat: no-repeat;
+}

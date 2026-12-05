@@ -231,7 +231,11 @@ try {
             await new Promise((done) => setTimeout(done, 1200));
         })()`);
         const leftPage = await view.evaluate(`!location.pathname.endsWith("/routine.html")`);
-        results[name] = {...before, dialogs: dialogs.splice(0), leftPage};
+        // QA2-008: the reason is shown in the site's own notice dialog (an alertdialog), not a native alert.
+        const notices = await view.evaluate(`(() => [...document.querySelectorAll(".cml-notice")]
+            .filter((box) => !box.hidden && box.getAttribute("role") === "alertdialog")
+            .map((box) => box.querySelector(".cml-notice__text").textContent.trim()))()`);
+        results[name] = {...before, dialogs: dialogs.splice(0), notices, leftPage};
         await view.close();
     }
 

@@ -660,7 +660,8 @@ class SearchAndFilterRegressionTest {
         JsonNode results = states.path("results");
         assertTrue(results.path("viewAll").toString().contains("Sunrise Ritual"), "results once answered: " + states);
         assertFalse(results.path("emptyVisible").asBoolean(), results.toString());
-        assertEquals("", results.path("status").asString(), results.toString());
+        // BUG-004: the status line now says how many routines were found.
+        assertTrue(results.path("status").asString().matches("[0-9]+ routines? found"), results.toString());
 
         JsonNode none = states.path("noResults");
         assertEquals("No routines found", none.path("emptyTitle").asString(), none.toString());
@@ -671,7 +672,7 @@ class SearchAndFilterRegressionTest {
 
         JsonNode again = states.path("again");
         assertTrue(again.path("viewAll").toString().contains("Sunrise Ritual"), "a working search after an error: " + again);
-        assertEquals("", again.path("status").asString(), again.toString());
+        assertTrue(again.path("status").asString().matches("[0-9]+ routines? found"), again.toString());
     }
 
     @Test
@@ -882,12 +883,16 @@ class SearchAndFilterRegressionTest {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("title", name);
         fields.put("description", text);
-        fields.put("category", category);
+        // A new routine's category comes from the list (I-03); this class's own categories keep
+        // its routines apart, so they are stored directly, like a routine from before that rule.
+        fields.put("category", "Morning");
         fields.put("durationMinutes", "120");
         fields.put("isPublic", String.valueOf(isPublic));
         Reply reply = form("POST", "/routines", account, fields);
         assertEquals(200, reply.status(), reply.body());
-        return json.readTree(reply.body()).path("id").asLong();
+        long id = json.readTree(reply.body()).path("id").asLong();
+        jdbc.update("update routines set category = ? where id = ?", category, id);
+        return id;
     }
 
     private long habit(Account account, long routineId, String name) throws Exception {

@@ -1,6 +1,7 @@
 package com.copymylife.copymylife.service;
 
 import com.copymylife.copymylife.dto.PostCommentResponse;
+import com.copymylife.copymylife.dto.UserCosmetics;
 import com.copymylife.copymylife.model.Post;
 import com.copymylife.copymylife.model.PostComment;
 import com.copymylife.copymylife.model.User;
@@ -11,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 
 // US-15: comments under a post. Whoever may see a post may read and write its comments; for
 // anyone else a private post answers exactly like a missing one (PostService.viewable).
@@ -22,10 +24,13 @@ public class PostCommentService {
 
     private final PostService postService;
     private final PostCommentRepository postCommentRepository;
+    private final CosmeticsService cosmeticsService;
 
-    public PostCommentService(PostService postService, PostCommentRepository postCommentRepository) {
+    public PostCommentService(PostService postService, PostCommentRepository postCommentRepository,
+                              CosmeticsService cosmeticsService) {
         this.postService = postService;
         this.postCommentRepository = postCommentRepository;
+        this.cosmeticsService = cosmeticsService;
     }
 
     @Transactional(readOnly = true)
@@ -33,8 +38,11 @@ public class PostCommentService {
         User viewer = postService.requireUser(email);
         Post post = postService.viewable(viewer, postId);
 
-        return postCommentRepository.findShownOf(post.getId()).stream()
-                .map(comment -> toResponse(comment, viewer))
+        List<PostComment> comments = postCommentRepository.findShownOf(post.getId());
+        Map<Long, UserCosmetics> looks = cosmeticsService.forUsers(comments.stream().map(comment -> comment.getUser().getId()).toList());
+
+        return comments.stream()
+                .map(comment -> toResponse(comment, viewer, looks.get(comment.getUser().getId())))
                 .toList();
     }
 
@@ -49,7 +57,7 @@ public class PostCommentService {
         comment.setUser(viewer);
         comment.setText(value);
 
-        return toResponse(postCommentRepository.saveAndFlush(comment), viewer);
+        return toResponse(postCommentRepository.saveAndFlush(comment), viewer, cosmeticsService.forUser(viewer.getId()));
     }
 
     @Transactional
@@ -77,7 +85,7 @@ public class PostCommentService {
         return text;
     }
 
-    private PostCommentResponse toResponse(PostComment comment, User viewer) {
+    private PostCommentResponse toResponse(PostComment comment, User viewer, UserCosmetics authorCosmetics) {
         User author = comment.getUser();
 
         return new PostCommentResponse(
@@ -89,7 +97,8 @@ public class PostCommentService {
                 author.getName(),
                 author.getUsername(),
                 ImageUrlPolicy.isSafe(author.getAvatarUrl()) ? author.getAvatarUrl() : null,
-                comment.getCreatedAt()
+                comment.getCreatedAt(),
+                authorCosmetics
         );
     }
 

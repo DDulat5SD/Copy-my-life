@@ -1,5 +1,5 @@
 // The site header of main.html for pages that only need the header: logo, Home, Explore,
-// Top Routines, then Sign in / Sign up for visitors or the user's avatar menu.
+// Top Routines, Posts, then Sign in / Sign up for visitors or the user's avatar menu.
 // Usage: <header class="header" data-site-header></header> followed by this script.
 (function () {
 
@@ -33,14 +33,6 @@
           </svg>
           Profile
         </a>
-        <a href="profile.html#settings" class="dropdown-item profile-item">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-               stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-          </svg>
-          Settings
-        </a>
         <button id="logoutBtn" type="button" class="dropdown-item logout-item">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M10 5H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
@@ -60,13 +52,14 @@
     header.innerHTML = `
       <div class="container header-inner">
         <a href="main.html" class="logo">
-          <span class="logo-icon"><img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife logo"></span>
+          <span class="logo-icon"><img src="img/brand/logo-128.png" alt="CopyMyLife logo"></span>
           <span class="logo-text">CopyMyLife</span>
         </a>
         <nav class="nav">
           ${link("main.html", "Home")}
           ${link("Explore.html", "Explore")}
           ${link("top-routines.html", "Top Routines")}
+          ${link("community.html", "Posts")}
           <div id="authArea">${GUEST}</div>
         </nav>
       </div>`;

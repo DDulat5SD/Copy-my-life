@@ -1,0 +1,5146 @@
+/* ============================================================
+   SAKURA THEME (Rewards 2.0): a premium light colour theme for members who own it and have
+   it equipped. theme.js loads this file only after the server confirms that (activeTheme in
+   GET /rewards/inventory); everyone else never downloads it. The layout, fonts and sizes
+   are those of every other theme: only colours change.
+   Palette: page cream #FFF7F9, panels blush #FDEFF3, cards #FFFCFD, raised #F9E3EA,
+   text deep plum #3D2030 / #8C6574, borders #F2D6DF, controls cherry pink #C2416F
+   (hover #A93460); the site's blue and violet accents turn pink, other colours stay.
+   The page-by-page colours are in the generated block below
+   (scripts/generate_dark_theme.py, its light mode).
+   ============================================================ */
+html[data-theme="sakura"] {
+    color-scheme: light;
+
+    --theme-body: #FFF7F9;
+    --theme-surface: #FFFCFD;
+    --theme-surface-soft: #FDEFF3;
+    --theme-text: #3D2030;
+    --theme-muted: #8C6574;
+    --theme-border: #F2D6DF;
+    --theme-primary: #C2416F;
+    --theme-primary-hover: #A93460;
+    --theme-primary-soft: #FCE4EC;
+    --theme-shadow: 0 18px 45px rgba(122, 41, 77, 0.10);
+    --theme-chip: #F9E3EA;
+    --theme-success: #E3F6EA;
+    --theme-warning: #FFF3D6;
+}
+
+html[data-theme="sakura"],
+html[data-theme="sakura"] body:not(.halloween-mode) {
+    background-color: #FFF7F9;
+    color: #3D2030;
+}
+
+html[data-theme="sakura"] ::selection {
+    background: rgba(236, 72, 153, 0.25);
+    color: #3D2030;
+}
+
+html[data-theme="sakura"] :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #DB2777;
+    outline-offset: 2px;
+}
+
+html[data-theme="sakura"] .theme-option.active {
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.22);
+}
+
+/* ==== SAKURA THEME: GENERATED (scripts/generate_dark_theme.py) — do not edit by hand ==== */
+
+/* from assistant.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-page {
+  --ra-surface: #FFFCFD;
+  --ra-soft: #FDEFF3;
+  --ra-text: #3D2030;
+  --ra-muted: #7B5566;
+  --ra-border: #F2D6DF;
+  --ra-accent-bg: #FEEFF5;
+  --ra-accent-text: #9B315A;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-hero,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-card,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-state {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge {
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge--error {
+  color: var(--ra-error-text);
+  background: var(--ra-error-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge--warning {
+  color: var(--ra-warn-text);
+  background: var(--ra-warn-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge--saved,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge--request {
+  color: var(--ra-ok-text);
+  background: var(--ra-ok-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-badge--default {
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-intro,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-note,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-muted {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-tab {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-tab--active {
+  border-color: #3B1524;
+  background: #C2416F;
+  color: var(--ra-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-field,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-input {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-input:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-tab:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-btn:focus-visible {
+  outline: 2px solid #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-fieldset {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-fieldset legend {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-day,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-check {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-btn {
+  border: 1px solid #3B1524;
+  background: #C2416F;
+  color: var(--ra-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-btn--ghost {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-btn--ghost:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-spinner {
+  border: 3px solid #F2D6DF;
+  border-top-color: #3B1524;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-message {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-message--ok {
+  color: var(--ra-ok-text);
+  background: var(--ra-ok-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-message--error {
+  color: var(--ra-error-text);
+  background: var(--ra-error-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-message--warn {
+  color: var(--ra-warn-text);
+  background: var(--ra-warn-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-plain,
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-warnings {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-slot {
+  border: 1px solid #F2D6DF;
+  border-left: 5px solid #B83A6B;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-slot--break {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-slot--commitment {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-kind {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-slot__reason {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-details {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-example {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-example__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-chip__add {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-issue {
+  border: 1px solid #F2D6DF;
+  border-left: 5px solid #B83A6B;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-source {
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-source__label {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-tile {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ra-habit {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"][data-theme] .ra-page a.ra-btn--ghost,
+html[data-theme="sakura"][data-theme] .ra-page .ra-example__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"][data-theme] .ra-page :is(h1, h2, h3, legend, .ra-field, .ra-plain, .ra-issue p, .ra-check, .ra-day) {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"][data-theme] .ra-page :is(.ra-intro, .ra-note, .ra-muted, .ra-state p, .ra-slot__reason, .ra-kind) {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"][data-theme] .ra-page .ra-badge {
+  color: #9B315A;
+}
+
+html[data-theme="sakura"][data-theme] .ra-page .ra-badge--default {
+  color: #7B5566;
+}
+
+/* from community.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page {
+  --cp-accent-soft: #FEEEF4;
+  --cp-comments-bg: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-hero {
+  border: 1px solid #F2D6DF;
+  background: linear-gradient(135deg, #FEEEF4 0%, #FFFCFD 70%);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-hero h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-hero p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-btn--primary {
+  border-color: #3B1524;
+  background: #C2416F;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-btn--primary:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-btn--ghost {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-btn--ghost:hover {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-btn:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filter:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-action:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-link:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-author:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__link:focus-visible {
+  outline: 2px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filters {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filter {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filter:hover {
+  background: #FEEEF4;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filter[aria-pressed="true"] {
+  color: var(--mc-on-primary);
+  background: var(--mc-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-filter-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-post {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-author {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-author__name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-author__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-avatar {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-chip {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-post__text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-link {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-actions {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-action {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-action:hover {
+  background: #FEEEF4;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-action__count {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-action--save.is-on {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-post .post-comments {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-comment {
+  border-top-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-comment .post-comment__text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .mc-empty {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-widget {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-widget h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-widget__note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-widget__status {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__link::before {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__link:hover {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-rank__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-widget__more {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-tips {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cp-page .cp-tips li::marker {
+  color: #AE1E56;
+}
+
+/* from creator-stats.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-stat {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-stat__label {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-stat__value {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-stat__hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-heading {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-routine .cs-routine__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-routine__copies {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-metric dt {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-metric dd {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-error {
+  border: 1px solid #F2D6DF;
+  color: var(--mc-danger);
+  background: var(--mc-error-bg, #FDECEA);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cs-error .mc-btn--ghost {
+  background: #FFFCFD;
+}
+
+/* from Explore_Style.css */
+html[data-theme="sakura"] {
+  --bg: #FFF7F9;
+  --text: #3D2030;
+  --border: #F2D6DF;
+  --accent-soft: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) a:focus-visible {
+  outline: 3px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-dark {
+  background: #C2416F;
+  color: var(--white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-dark:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-light {
+  background: #FFFCFD;
+  color: #3D2030;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-light:hover {
+  background: #FDEFF3;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link:hover {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .badge {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-card {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-info {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-info-time {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-tag {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-tag svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .stats-wrap {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .stat-label {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .eyebrow {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .section-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-arrow {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-img {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-role {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn:hover {
+  background: #FEEEF4;
+  border-color: #F5D9E4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cta-box {
+  background: linear-gradient(90deg, #FDEEF4 0%, #FDEFF3 50%, #FDF3EE 100%);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cta-box::before {
+  background: rgba(255, 252, 253, 0.55);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cta-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cta-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .header-white {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link-active {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user:hover {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user svg {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-avatar {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search:focus-within {
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search svg {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search input {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip:hover {
+  background: #FDEFF3;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active,
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active:hover {
+  background: #A93460;
+  border-color: #3B1524;
+  color: var(--white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-icon {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .pill {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured-role {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured-img {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-tag {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mini-card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mini-img {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mini-role {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mini-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-small {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-card p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-category {
+  background: #FEEFF5;
+  color: #B31955;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-info {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-routine-link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signin-btn {
+  background: #FFFCFD;
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signin-btn:hover {
+  background: #FDEFF3;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-trigger {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-trigger:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-avatar {
+  background: #FCE0EB;
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] {
+  --explore-soft: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .badge {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active,
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active:hover {
+  background: #C82363;
+  border-color: #E04E87;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-icon {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-note {
+  border-bottom-color: #E04E87;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-tag {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-small,
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-icon {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip:focus-visible {
+  outline: 3px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-results.filtered-mode .featured-btn {
+  background: #FFFCFD;
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-results.filtered-mode .featured-btn svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active,
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active:hover {
+  background: #FEEEF4;
+  border-color: #FBF1F5;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chip-active svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-tag {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-btn {
+  border: 1px solid #EFDCE3;
+  background: #FFFCFD;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-btn:hover {
+  background: #FEEEF4;
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-card:hover {
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-image {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-placeholder {
+  color: #AE1E56;
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-role {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-description {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-link {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .community-routine-badge {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-empty {
+  background: #FFFCFD;
+  border: 1px dashed #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-empty-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-empty-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-icon .image-fallback {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .showcase-placeholder {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured-btn {
+  background: #C82363;
+  border-color: #E04E87;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .featured-btn:hover {
+  background: #C82363;
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn {
+  color: #AE1E56;
+  border-color: #FBF1F5;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn:hover {
+  color: #AE1E56;
+  background: #FEEEF4;
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-small {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .save-routine-btn {
+  border: 1px solid #E04E87;
+  background: #FFFCFD;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .save-routine-btn:hover {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .save-routine-btn.is-saved {
+  background: #FEEEF4;
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .like-routine-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-rating-value {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-rating-count {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-rating-display {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rating-value,
+html[data-theme="sakura"] body:not(.halloween-mode) .rating-count {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .header {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link-active {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search-clear {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .search-clear:hover,
+html[data-theme="sakura"] body:not(.halloween-mode) .search-clear:focus-visible {
+  background: #FEEEF4;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-search-status {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .people-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .person-result {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .person-result:hover,
+html[data-theme="sakura"] body:not(.halloween-mode) .person-result:focus-visible {
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .person-initial {
+  background: #FEEEF4;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .person-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .person-detail {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .people-note {
+  border: 1px dashed #F2D6DF;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .people-note a {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-empty-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-reset-btn {
+  border: 1px solid #3B1524;
+  background: #C2416F;
+  color: var(--white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-ai-button {
+  border: 1px solid #F5D9E4;
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .explore-ai-button:hover {
+  background: #FDE3ED;
+}
+
+/* from forgot-password.css */
+html[data-theme="sakura"] {
+  --border: #F2D6DF;
+  --bg: #FFF7F9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .auth-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .input {
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .input:focus {
+  border-color: #E84F8B;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-primary {
+  background: #C2416F;
+  color: var(--white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-primary:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .back-link {
+  color: #AA2257;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .info-icon {
+  background: #FDEEF4;
+  color: #B41855;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .info-title {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .info-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-card {
+  background: rgba(255, 252, 253, 0.95);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-icon.purple {
+  background: #FEEEF4;
+  color: #B21A55;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .form-message.success {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .form-message.error {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .eye-toggle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-strength-track {
+  background: #F5E3EA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-strength-rules span {
+  color: #7B5566;
+}
+
+/* from lifestyle-matches.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-page {
+  --lm-surface: #FFFCFD;
+  --lm-soft: #FDEFF3;
+  --lm-text: #3D2030;
+  --lm-muted: #7B5566;
+  --lm-border: #F2D6DF;
+  --lm-accent-bg: #FEEFF5;
+  --lm-accent-text: #9B315A;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-hero,
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-state,
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-how,
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-badge {
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-intro,
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-btn {
+  border: 1px solid #3B1524;
+  background: #C2416F;
+  color: var(--lm-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-btn--ghost {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-btn--ghost:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-state {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-state p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-spinner {
+  border: 3px solid #F2D6DF;
+  border-top-color: #3B1524;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-avatar-fallback {
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-username,
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-profession {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-score {
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-reasons {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-parts {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-routines a {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-how {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .lm-how summary {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"][data-theme] .lm-page a.lm-btn--ghost,
+html[data-theme="sakura"][data-theme] .lm-page .lm-routines a {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"][data-theme] .lm-page .lm-badge,
+html[data-theme="sakura"][data-theme] .lm-page .lm-score {
+  color: #9B315A;
+}
+
+html[data-theme="sakura"][data-theme] .lm-page :is(h1, h2, .lm-name, .lm-reasons) {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"][data-theme] .lm-page :is(.lm-intro, .lm-note, .lm-username, .lm-profession, .lm-parts, .lm-state p) {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"][data-theme] .lm-page .lm-title {
+  color: #3D2030;
+}
+
+/* from login.css */
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .auth-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .brand-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-placeholder {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .brand-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .divider {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .divider::before,
+html[data-theme="sakura"] body:not(.halloween-mode) .divider::after {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="email"],
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="password"],
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="text"] {
+  border: 1px solid #F2D6DF;
+  color: #3D2030;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input:focus {
+  border-color: #E3B3C3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .eye-toggle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .checkbox {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link {
+  color: #B11B55;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .primary-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .primary-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .switch-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-strong {
+  color: #B11B55;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .footnote {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-panel {
+  background: #EADFE3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .password-wrap .eye-toggle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .password-wrap .eye-toggle:hover {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .password-wrap .eye-toggle:focus-visible {
+  outline: 2px solid #B11B55;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .login-notice {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+/* from main.css */
+html[data-theme="sakura"] {
+  --bg: #FFF7F9;
+  --text: #3D2030;
+  --border: #F2D6DF;
+  --accent-soft: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) a:focus-visible {
+  outline: 3px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-dark {
+  background: #C2416F;
+  color: var(--white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-dark:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-light {
+  background: #FFFCFD;
+  color: #3D2030;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn-light:hover {
+  background: #FDEFF3;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link:hover {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link-active {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .badge {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-card {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .image-fallback {
+  background: #FDEFF3;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .image-fallback--photo {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-info {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-info-time {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-tag {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-tag svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .stats-wrap {
+  border-top: 1px solid #E3B3C3;
+  border-bottom: 1px solid #E3B3C3;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .stat-label {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .eyebrow {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .section-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-arrow {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-img {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-role {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn svg {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-btn:hover {
+  background: #FEEEF4;
+  border-color: #F5D9E4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-tag {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card-tag--category {
+  background: #FEEDF4;
+  color: #A82457;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-card {
+  border: 1.5px dashed #F2CCDB;
+  background: linear-gradient(160deg, #FEF4F8 0%, #FFFCFD 60%);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-card-icon {
+  background: #DA115F;
+  color: #FFFFFF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-card-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-card-btn {
+  background: #DA115F;
+  color: #FFFFFF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-card-btn:hover {
+  background: #D11A61;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signin-btn {
+  background: #FFFCFD;
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signin-btn:hover {
+  background: #FDEFF3;
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-trigger {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-trigger:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-avatar {
+  background: #FCE0EB;
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .header {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link-active {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer {
+  border-top: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-logo {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-brand p,
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-column p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-brand .site-footer-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-copy {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-column h4 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-column a {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-footer-column a:hover {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .footer-rate-btn {
+  border: 1px solid #F0D8E1;
+  background: #FFFCFD;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .footer-rate-btn:hover {
+  background: #FEF2F7;
+}
+
+/* from mobile.css */
+html[data-theme="sakura"] body:not(.halloween-mode) button:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) a:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) input:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) select:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) textarea:focus-visible {
+  outline: 2px solid #AE1E56;
+}
+
+@media (max-width: 800px) {
+  html[data-theme="sakura"] body:not(.halloween-mode) .header .nav,
+  html[data-theme="sakura"] body:not(.halloween-mode) .topbar .topbar-nav {
+    background: #FFFCFD;
+    border: 1px solid #F2E3E9;
+  }
+  html[data-theme="sakura"] body:not(.halloween-mode) .header .nav > a,
+  html[data-theme="sakura"] body:not(.halloween-mode) .topbar .topbar-nav > a {
+    color: #3D2030;
+  }
+  html[data-theme="sakura"] body:not(.halloween-mode) .header .nav > a:hover,
+  html[data-theme="sakura"] body:not(.halloween-mode) .topbar .topbar-nav > a:hover,
+  html[data-theme="sakura"] body:not(.halloween-mode) .header .nav > a.nav-link-active {
+    background: #FEEEF4;
+    color: #B01C56;
+  }
+  html[data-theme="sakura"] body:not(.halloween-mode) .header #authArea {
+    border-top: 1px solid #F2D6DF;
+  }
+  html[data-theme="sakura"] body:not(.halloween-mode) .mobile-nav-toggle {
+    background: #FDEFF3;
+    color: #3D2030;
+    border: 1px solid #F1E1E7;
+  }
+}
+
+/* from my-content.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-page {
+  --mc-surface: #FFFCFD;
+  --mc-text: #3D2030;
+  --mc-muted: #7B5566;
+  --mc-border: #F2D6DF;
+  --mc-public-text: #3D2030;
+  --mc-private-bg: #FDEFF3;
+  --mc-private-text: #3D2030;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-status {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .page-head h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .page-head p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .page-message {
+  color: var(--mc-danger);
+  background: var(--mc-error-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-input,
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-textarea {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-check {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn {
+  border: 1px solid #3B1524;
+  background: #C2416F;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn--ghost {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn--ghost:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn--danger {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+  color: var(--mc-danger);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-btn--danger-solid {
+  color: #FFFFFF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .mc-empty {
+  border: 1px dashed #F2D6DF;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .visibility-badge--public {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .visibility-badge--private {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .confirm {
+  color: var(--mc-danger);
+  background: var(--mc-error-bg);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .todo-task {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .todo-task--done .todo-task__text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-social {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-tab[aria-selected="true"] {
+  border-color: #3B1524;
+  background: #C2416F;
+  color: var(--mc-on-primary);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-save--on {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-comment {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-comment__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .post-comments__status {
+  color: #7B5566;
+}
+
+/* from notice.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-notice__box {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-notice__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-notice__text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-notice__ok {
+  background: #C82363;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-notice__ok:focus-visible {
+  outline: 3px solid #3D2030;
+}
+
+/* from onboarding.css */
+html[data-theme="sakura"] {
+  --ob-bg: linear-gradient(135deg, #FEF2F7 0%, #FDEFF3 48%, #FEEFF5 100%);
+  --ob-text: #3D2030;
+  --ob-border: #F3E2E9;
+  --ob-purple-soft: #FEEDF4;
+  --ob-purple-line: #F5D7E3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  background-image: linear-gradient(135deg, #FFF7F9 0%, #FFF7F9 48%, #FFF7F9 100%);
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) :focus-visible {
+  outline: 3px solid #C60651;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-brand-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-progress-label {
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-step-mark {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .step-dot {
+  border: 2px solid #F5D7E3;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-step-mark.is-current {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-step-mark.is-current .step-dot,
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-step-mark.is-done .step-dot {
+  border-color: #FA5C9A;
+  background: #E4075D;
+  color: var(--ob-white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-step-line {
+  background: #FBD1E1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-bar {
+  background: #FEEDF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-bar span {
+  background: linear-gradient(90deg, #FF83B3, #E4075D);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-lead {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .legend-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-card {
+  border: 1.5px solid #F3E2E9;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-card:hover {
+  border-color: #F5D7E3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-card.is-selected {
+  border-color: #FA5C9A;
+  background: #FEEDF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-icon {
+  background: #FEEDF4;
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-card.is-selected .option-icon {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-check {
+  border: 1.5px solid #F5D7E3;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .is-selected .option-check {
+  border-color: #FA5C9A;
+  background: #E4075D;
+  color: var(--ob-white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-pill {
+  border: 1.5px solid #F3E2E9;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-pill:hover {
+  border-color: #F5D7E3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .option-pill.is-selected {
+  border-color: #FA5C9A;
+  background: #FEEDF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-entry input,
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-entry textarea {
+  border: 1.5px solid #F3E2E9;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-entry input:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-entry textarea:focus {
+  border-color: #FA5C9A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .field-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-chip {
+  border: 1.5px solid #FA5C9A;
+  background: #FEEDF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-chip-remove {
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .custom-chip-remove:hover {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--primary {
+  background: #E4075D;
+  color: var(--ob-white);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--primary:hover:not(:disabled) {
+  background: #D11A61;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--ghost {
+  border-color: #F3E2E9;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--ghost:hover:not(:disabled) {
+  border-color: #F5D7E3;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--soft {
+  background: #FEEDF4;
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ob-btn--soft:hover {
+  border-color: #F5D7E3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-actions {
+  border-top: 1px solid #F8EDF1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-status {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-status--error {
+  color: var(--ob-error);
+  background: var(--ob-error-soft);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .spinner {
+  border: 3px solid #FBF0F4;
+  border-top-color: #FA5C9A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-aside {
+  background: radial-gradient(circle at 20% 15%, rgba(255, 214, 231, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(251, 209, 225, 0.95), transparent 50%),
+    linear-gradient(160deg, #FEEEF4, #FEEFF5);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .summary-card {
+  background: rgba(255, 252, 253, 0.88);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .summary-lead {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .summary-card h3 {
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .summary-list li {
+  background: #FEEDF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .summary-list .summary-empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .aside-float {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .aside-float small {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .aside-float-icon {
+  background: #FEEDF4;
+  color: #B61654;
+}
+
+@media (min-width: 961px) {
+  html[data-theme="sakura"] body:not(.halloween-mode) .onboarding-actions {
+    background: #FFFCFD;
+  }
+}
+
+/* from profile.css */
+html[data-theme="sakura"] {
+  --bg: #FFF7F9;
+  --card-bg: #FFFCFD;
+  --border: #F2D6DF;
+  --gray-text: #7B5566;
+  --blue-link: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-left {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link.active {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .avatar-edit-btn {
+  background: #C2416F;
+  border: 3px solid #F2D6DF;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-handle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-profession {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-bio {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .follow-stat {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .follow-stat strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-profile-btn {
+  background: #C2416F;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .heading-block h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .heading-block p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-icon {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-card h3 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .promo-card p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .section-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-all-link {
+  color: #B61654;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon-blue {
+  background: #FBDFEA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon-purple {
+  background: #F9E1EA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .menu-btn {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .menu-btn:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-menu {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .menu-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .menu-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .meta-item {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .view-routine-link {
+  color: #3D2030;
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-card-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-card-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-select {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-dropdown {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-option {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-option:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon-purple-soft {
+  background: #FBE6EE;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-bar-track {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .fill-indigo {
+  background: #C52564;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-fraction {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-percent {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-avatar,
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-avatar {
+  background: #FCE0EB;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .avatar-fallback {
+  background: #FCE0EB;
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-modal-content {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-modal-content input,
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-modal-content textarea {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #cancelEditBtn {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #saveProfileBtn {
+  background: #C2416F;
+  color: white;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .add-routine-btn {
+  background: #C2416F;
+  color: white;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-close {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content input,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content textarea,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content select {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content input:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content textarea:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-modal-content select:focus {
+  border-color: #E05B8F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-cancel-btn {
+  background: #FFFCFD;
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-create-btn {
+  background: #C2416F;
+  color: white;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-nav-btn {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-nav-btn:focus-visible {
+  outline: 3px solid #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-arrow {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-heading h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-heading p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-add-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-add-icon {
+  background: #FDEBF2;
+  color: #AA2257;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-add-title p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-field label {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-field select,
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-field input {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-field select:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-field input:focus {
+  border-color: #E86A9B;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-add-btn {
+  background: #821B43;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-board {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-week-navigation button {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-view-select {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-grid {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-corner {
+  border-right: 1px solid #F2D6DF;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day {
+  border-right: 1px solid #F2D6DF;
+  border-bottom: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day--today strong {
+  color: #991F4F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day--selected {
+  background: #FDE9F1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-time-column {
+  border-right: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-time-column span {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-time-column span:nth-child(1) {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-events-area {
+  background-image: linear-gradient(to right,
+          #FDEFF3 1px,
+          transparent 1px),
+          linear-gradient(to bottom,
+          #FDEFF3 1px,
+          transparent 1px);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-event {
+  background: #FBDEE9;
+  color: #923A5C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-edit-event {
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-page-header h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-page-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-create-btn {
+  background: #8E1745;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-tab {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #8E1745;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-tab.active {
+  border-color: #F2D5E0;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-toolbar {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-search {
+  border: 1px solid #F2D6DF;
+  color: #8E1745;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-search input {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-search input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-sort {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-pagination button {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-pagination button.active {
+  background: #D41760;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .my-routines-pagination span {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-card-image {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-rating-count {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-page-header h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-page-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .create-habit-btn {
+  background: #9C174B;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-tab {
+  border: 1px solid #F0DFE6;
+  background: #FFFCFD;
+  color: #9C174B;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-tab.active {
+  border-color: #F0C3D5;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-toolbar {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-search {
+  border: 1px solid #EFDCE3;
+  color: #9C174B;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-search input {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-search input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habits-sort {
+  border: 1px solid #EFDCE3;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-card {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-menu-btn {
+  color: #AD1F56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-title {
+  color: #5D102E;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-description {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-purple {
+  background: #FDE7F0;
+  color: #AC2057;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-blue {
+  background: #FDE3ED;
+  color: #A12B59;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .no-habits {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-close {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content input,
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content textarea,
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content select {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content input:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content textarea:focus,
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-modal-content select:focus {
+  border-color: #E05B8F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-cancel-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-create-btn {
+  background: #9C174B;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-duration {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-duration-help {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-routine-name {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-menu {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-menu-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit-menu-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .delete-confirm-box {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .delete-confirm-box h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .delete-confirm-box p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .delete-confirm-cancel {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .delete-confirm-delete {
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-page-header h1 {
+  color: #671133;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-page-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-period-tabs {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-period-btn {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-period-btn.active {
+  background: #9C174B;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-date {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-panel {
+  background: #FFFCFD;
+  border: 1px solid #F2E3E9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-panel-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-panel-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-stat-label {
+  color: #67253F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-stat-icon {
+  background: #FEEEF4;
+  color: #A72558;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-track {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-fill {
+  background: #CF1C62;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-stat-count,
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-stat-percent {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-stat-percent {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-page-header h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-page-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-panel {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-count {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-search-box {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-search-box svg {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-search-box input {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-search-box input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-tab {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-tab:hover {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-tab.active {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-card-avatar {
+  background: #FDE9F1;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-card-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-card-username {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-view-btn {
+  background: #FBEEF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-view-btn:hover {
+  background: #F7E4EB;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .following-empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-more-btn {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-add-btn,
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-accept-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-reject-btn,
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-cancel-btn,
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-remove-btn,
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-secondary-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friends-empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-form-error {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-message {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-message--error {
+  border-color: #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-panel {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-panel h3 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item {
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__time {
+  color: #991F4F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__repeat {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__actions a,
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__actions button,
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-actions button {
+  border: 1px solid #ECD3DD;
+  background: #FFFCFD;
+  color: #78163C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-item__actions .calendar-day-item__delete {
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-day-empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-card h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-card p {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-scope legend {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-scope label {
+  border: 1px solid #ECD3DD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-scope label:has(input:checked) {
+  border-color: #991F4F;
+  background: #FDE9F1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-scope-hint {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-fields label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-fields input,
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-fields select {
+  border: 1px solid #ECD3DD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-error {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-actions .calendar-modal-primary {
+  border-color: #78163C;
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .calendar-modal-actions .calendar-modal-danger {
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-extra div {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-extra-label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-extra-value {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-profile-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .preset-chip {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .preset-chip:hover {
+  border-color: #EDB9CD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .preset-chip:focus-visible {
+  outline: 3px solid #C60651;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .preset-chip[aria-pressed="true"] {
+  border-color: #FA5C9A;
+  background: #FEEDF4;
+  color: #A52758;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .edit-profile-error {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-privacy-badge--private {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-empty h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-empty p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-summary-card {
+  background: #FFFCFD;
+  border: 1px solid #F2E3E9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-summary-label,
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-summary-detail {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-summary-value {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day {
+  background: #FFFCFD;
+  border: 1px solid #F2E3E9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day.today {
+  background: #FEEFF5;
+  border-color: #E8528C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day-name {
+  color: #67253F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day-date {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day-bar {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day-bar span {
+  background: #CF1C62;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day-count {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-day.future .progress-day-count {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-week-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-streak-row {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-streak-name {
+  color: #67253F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-streak-days {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-streak-none {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-status-level {
+  background: #FEEFF5;
+  color: #A22A59;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-status-title h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-status-count strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-status-count span {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .progress-status-next {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #calendarNav {
+  --nav-bg: #FEEDF4;
+  --nav-border: #F7DEE8;
+  --nav-border-strong: #F1C8D8;
+  --nav-accent: #AC2057;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #myRoutinesNav {
+  --nav-border: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #myHabitsNav {
+  --nav-bg: #FDECF3;
+  --nav-border: #F6D9E4;
+  --nav-border-strong: #EFC1D3;
+  --nav-accent: #AA2257;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #progressNav {
+  --nav-bg: #FDEBF2;
+  --nav-border: #F5D7E3;
+  --nav-border-strong: #EEBCCF;
+  --nav-accent: #A82457;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #aiAssistantNav {
+  --nav-bg: #FDECF3;
+  --nav-border: #F4D5E1;
+  --nav-border-strong: #EEB9CE;
+  --nav-accent: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #friendsNav {
+  --nav-border: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #creatorStatsNav {
+  --nav-border: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #rewardsNav {
+  --nav-border: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #todoListsNav {
+  --nav-border: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #postsNav {
+  --nav-border: #F2D6DF;
+  --nav-border-strong: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #settingsNav {
+  --nav-bg: #FCE9F0;
+  --nav-border: #F3D0DE;
+  --nav-border-strong: #EBB1C8;
+  --nav-accent: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-nav-btn .profile-nav-icon {
+  background: rgba(255, 252, 253, 0.78);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-nav-btn.active {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-nav-btn.active .profile-nav-icon {
+  background: #FFFCFD;
+}
+
+/* from reminders.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+  border-left: 4px solid #FF5E9D;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-when {
+  color: #B71554;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-detail {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-open {
+  background: #D21861;
+  border: 1px solid #EA4A88;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-dismiss {
+  border: 1px solid #F2D6DF;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reminder-switch {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reminder-lead {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reminder-lead select {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reminder-status {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reminder-today h4 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-row {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-row-time {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-row-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-row-state {
+  background: #FEEFF5;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-reminder-none {
+  color: #3D2030;
+}
+
+/* from report-dialog.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__close {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__close:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report .cml-report__intro,
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report .cml-report__checking {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__reason {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__reason:has(input:checked) {
+  border-color: #FF5E9D;
+  background: #FEEFF5;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__reason input:focus-visible {
+  outline: 3px solid #CC0050;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__reason-text strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__hint {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__details {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__details:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__btn:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__close:focus-visible {
+  outline: 3px solid #CC0050;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__count {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__btn--primary {
+  background: #D21861;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report__btn--ghost {
+  border-color: #F2D6DF;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report .cml-report__result-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report .cml-report__result-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report-trigger {
+  border: 1px solid #F2D6DF;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report-trigger:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .cml-report-trigger:focus-visible {
+  outline: 3px solid #CC0050;
+}
+
+/* from rewards.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-app {
+  --rw-frozen-soft: #FDE8F0;
+  --rw-accent-soft: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-heading {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level__name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level__xp {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-bar {
+  background: #FEEEF4;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-bar__fill {
+  background: #C82363;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-today dt {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-today dd {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-cal__month {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-cal__weekday {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-app {
+  --rw-day-line: #F2D6DF;
+  --rw-day-fill: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day--frozen {
+  --rw-day-line: #D12C6C;
+  --rw-day-fill: #FDE8F0;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day--rest,
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day--not_tracked,
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day--unsettled {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-day--today {
+  --rw-day-line: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-legend {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-item__name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-item__text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-item__meta {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-chip {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-chip--ok {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-chip--locked {
+  color: var(--rw-missed);
+  background: var(--rw-missed-soft);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-preview {
+  background: #FEEEF4;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-sample-avatar {
+  background: #FCE0EB;
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-facts {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-entry {
+  border-top: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-entry__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-entry__detail {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-plus {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-zero {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level__badge {
+  background: linear-gradient(135deg, #DD0E5E, #BE2D65);
+  color: #FFFFFF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level--max .rw-level__badge {
+  background: linear-gradient(135deg, #B7791F, #F6C453 55%, #D71460);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level .rw-bar__fill {
+  background: linear-gradient(90deg, #DD0E5E, #BE2D65);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level__facts dt {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-level__facts dd {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-pill {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-cat {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-cat:hover {
+  border-color: #E04E87;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-cat[aria-pressed="true"] {
+  border-color: #E04E87;
+  background: #C82363;
+  color: #FFFFFF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-field {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-field:focus-visible {
+  outline: 2px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-shop__status {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-app .rw-item--rare {
+  border-top-color: #EB2572;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-app .rw-item--epic {
+  border-top-color: #ED3A80;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-item__kind {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-rarity--rare {
+  background: #D71460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-rarity--epic {
+  background: #D71460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-chip--buy {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-sample-profile {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rw-preview-note {
+  color: #7B5566;
+}
+
+/* from routine-run.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .run-hero__image {
+  background: linear-gradient(
+            145deg,
+            #FEEFF5,
+            #FCDFEA
+    );
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-hero__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-author {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-hero__desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-hero__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-meta-pill {
+  background: #FDEBF2;
+  color: #A82457;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-progress-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-progress-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-progress-summary strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-progress-track {
+  background: #FBEEF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-progress-extra {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-message {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-stop-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-stop-confirm {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-stop-confirm p {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-empty {
+  border: 1px dashed #E6C9D4;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--completed {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--in_progress {
+  border-color: #F2D6DF;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--skipped,
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--not_started,
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--not_finished {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--postponed {
+  border-color: #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit__icon {
+  background: #FDEBF2;
+  color: #B21A55;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit--skipped
+.run-habit__icon {
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-status-badge {
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-status-badge--in_progress {
+  background: #FDE9F1;
+  color: #991F4F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-status-badge--ready {
+  background: #FDEBF2;
+  color: #A02C59;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit__desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit__time {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-habit__duration {
+  background: #FEEFF5;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-action-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-action-btn:hover:not(:disabled) {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-action-btn--ghost {
+  border: 1px solid #ECD3DD;
+  background: #FFFCFD;
+  color: #78163C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-action-btn--ghost:hover:not(:disabled) {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-action-btn:disabled {
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .run-summary-link {
+  color: #9B315A;
+}
+
+/* from routine.css */
+html[data-theme="sakura"] {
+  --bg: #FFF7F9;
+  --border: #F5E6EC;
+  --text: #3D2030;
+  --muted: #7B5566;
+  --blue-soft: #FDEAF1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-icon .image-fallback {
+  background: #FEEEF4;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .nav-link {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #headerAvatarFallback {
+  background: #CB2063;
+  color: white;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .avatar {
+  background: linear-gradient(135deg, #E4075D, #D51660);
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .avatar--letter {
+  background: #FDEAF1;
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .back-link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .back-link:hover {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .card {
+  background: #FFFCFD;
+  border: 1px solid #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero__clock {
+  color: #e9eef6;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .tag {
+  background: #FDEBF2;
+  color: #A82457;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--primary {
+  background: #C2416F;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--primary:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--light {
+  background: #FDEAF1;
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--light:hover {
+  background: #FCDEEA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--light.is-active {
+  background: #D51660;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .author__date {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero__desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .hero__meta {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .meta--pill {
+  background: #FDEAF1;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .meta__divider {
+  background: #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .stat--comments {
+  background: #FDEAF1;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .section-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .section-sub {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit {
+  border: 1px solid #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__num {
+  background: #FDEFF3;
+  border: 1px solid #F5E6EC;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__desc {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__time {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__dur {
+  background: #FEEFF5;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__save {
+  color: #7B5566;
+  border: 1px solid #F5E6EC;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__save:hover {
+  color: #B91354;
+  background: #FDEAF1;
+  border-color: #FAEDF2;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__save.is-active {
+  color: #B91354;
+  background: #FDEAF1;
+  border-color: #FAEDF2;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon--blue {
+  background: #FDE8F0;
+  color: #BE0E53;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon--purple {
+  background: #FDECF3;
+  color: #AD1F56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .sort-select {
+  border: 1px solid #F5E6EC;
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-form__input {
+  border: 1px solid #F5E6EC;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-form__input::placeholder,
+html[data-theme="sakura"] body:not(.halloween-mode) .reply-form input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-form__input:focus {
+  border-color: #EA2F78;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--post {
+  background: #D51660;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .btn--post:disabled {
+  background: #FBB8D2;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__author {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__date {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__dot {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__meta-action {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__meta-action:hover:not(:disabled) {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment__meta-action:focus-visible,
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-like:focus-visible {
+  outline: 2px solid #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comments__notice {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .action {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .action--like {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .action:hover {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .replies {
+  border-left: 2px solid #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reply-form input {
+  border: 1px solid #F5E6EC;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reply-form input:focus {
+  border-color: #EA2F78;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reply-form button {
+  background: #D51660;
+  color: #fff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-copy-notice {
+  border: 1px solid #F5E6EC;
+  background: #FDEAF1;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-copy-notice a {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-copy-notice--error {
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-list .empty a {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-unavailable p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .empty {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .detail-rating__mine {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #ratingAverage {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #ratingCount {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-dropdown-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .comment-form.is-writing .comment-form__input {
+  border-color: #EA2F78;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .reply-form:focus-within input {
+  border-color: #EA2F78;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #startBtn:disabled {
+  background: #F4E2E9;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-head h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-head button {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal label {
+  color: #662740;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal input,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal textarea,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal select {
+  border: 1px solid #EFDCE3;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .logo-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .logo-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .nav-link:hover {
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-user:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .user-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) #headerAvatarFallback {
+  background: #FCE0EB;
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-dropdown-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body[data-mobile-page="routine"]:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habits-subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habits-message {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-item {
+  border: 1px solid #F4E4EA;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-item--paused {
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-position {
+  background: #FBEEF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-info strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-info small {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-actions button,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-confirm button,
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-add {
+  border: 1px solid #ECD3DD;
+  background: #FFFCFD;
+  color: #78163C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-actions button:hover:not(:disabled),
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-confirm button:hover:not(:disabled),
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-add:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-actions button:disabled {
+  border-color: #F4E8ED;
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-edit-actions .routine-habit-remove {
+  border-color: #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-confirm span {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-confirm .routine-habit-remove {
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit--paused {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-views {
+  background: #FBEEF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-views button {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-views button.is-active {
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-rule {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__when {
+  background: #FDE9F1;
+  color: #991F4F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__days {
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__notes {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-day {
+  border: 1px solid #F5E6EC;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-day--today {
+  border-color: #E88AAF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-day__name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-day__free {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-item {
+  border-left: 3px solid #E88AAF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-item__time {
+  color: #991F4F;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-item__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .week-any-day {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-schedule,
+html[data-theme="sakura"] body:not(.halloween-mode) .new-activity {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-schedule label,
+html[data-theme="sakura"] body:not(.halloween-mode) .new-activity label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .day-chips legend {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-habit-schedule .day-chip,
+html[data-theme="sakura"] body:not(.halloween-mode) .new-activity .day-chip {
+  border: 1px solid #ECD3DD;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .day-chip span {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .day-chip:has(input:checked) {
+  border-color: #991F4F;
+  background: #FDE9F1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-actions button {
+  border: 1px solid #ECD3DD;
+  background: #FFFCFD;
+  color: #78163C;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .schedule-actions .routine-habit-save {
+  border-color: #78163C;
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-form-error {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-privacy-badge--private {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .adapt-activity--error {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .adapt-activity-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .adapt-frequency {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .adapt-copy-total {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-head .adapt-copy-close {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-vote {
+  border: 1px solid #F5E6EC;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-vote__title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-vote__message {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-vote__results li {
+  background: #FDEAF1;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-vote-options legend {
+  color: #662740;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal label.category-vote-option {
+  border: 1px solid #EFDCE3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-edit-modal label.category-vote-option:has(input:checked) {
+  border-color: #EA2F78;
+  background: #FDEAF1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__copy {
+  border: 1px solid #F5E6EC;
+  background: #FFFCFD;
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__copy:hover,
+html[data-theme="sakura"] body:not(.halloween-mode) .habit__copy:focus-visible {
+  border-color: #FAEDF2;
+  background: #FDEAF1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-summary {
+  border: 1px solid #EFDCE3;
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-facts dt {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-facts dd {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-notes {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-empty {
+  color: #662740;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .copy-habit-empty a {
+  color: #B91354;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .routine-assistant-link {
+  color: #9B315A;
+}
+
+/* from signin.css */
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .auth-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .brand-icon {
+  background: linear-gradient(135deg, #FCE7DA, #FCDCE8);
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-panel::after {
+  background: #ECD3DD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .photo-frame {
+  background: #F9E3EA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .float-card {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon-purple {
+  background: #FBDBE7;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .icon-blue {
+  background: #FCD7E5;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .float-text strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .float-text span {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .overlay-text {
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-placeholder {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .brand-name {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .subtitle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .divider {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .divider::before,
+html[data-theme="sakura"] body:not(.halloween-mode) .divider::after {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) label {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="text"],
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="email"],
+html[data-theme="sakura"] body:not(.halloween-mode) input[type="password"] {
+  border: 1px solid #F2D6DF;
+  color: #3D2030;
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input::placeholder {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) input:focus {
+  border-color: #E3B3C3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .eye-toggle {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .primary-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .primary-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .switch-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .link-strong {
+  color: #B11B55;
+}
+
+@media (max-width: 600px) {
+  html[data-theme="sakura"] body:not(.halloween-mode) .overlay-text {
+    color: #ffffff;
+  }
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-strength-track {
+  background: #F5E3EA;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .signup-strength-rules span {
+  color: #7B5566;
+}
+
+/* from site-rating.css */
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-modal {
+  background: #FFFCFD;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-icon {
+  background: #FEEFF5;
+  color: #BF0D53;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-btn-primary {
+  border-color: #C72262;
+  background: #C72262;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .site-rating-summary {
+  color: #7B5566;
+}
+
+/* from top-routines.css */
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-badge {
+  background: #FEEFF5;
+  color: #9B315A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-badge span {
+  background: #CC1E62;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-section h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-description {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .period-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .period-btn.active {
+  background: #FDEBF2;
+  border-color: #F6DCE6;
+  color: #9E2E5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-filter {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-filter.active {
+  background: #FDEAF1;
+  border-color: #F7DFE8;
+  color: #9E2E5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .category-filter {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-card.top-card {
+  background: #FFFCFD;
+  border-color: #EFBED1;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .rank-number {
+  background: #FDEFF3;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-image-fallback {
+  background: #FBE8EF;
+  color: #AA2257;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-info {
+  border-right: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-info h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-author {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-text {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-stat strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-stat span {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-stat small {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .side-star {
+  color: #BB1153;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-side-card h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-side-card p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .side-quote {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #authArea .signin-btn {
+  background: #FFFCFD;
+  color: #3D2030;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) #authArea .signup-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-empty,
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-empty-state {
+  border: 1px dashed #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-time-note {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-time {
+  color: #9C305A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-empty-hint {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .ranking-reset {
+  border: 1px solid #F7DFE8;
+  background: #FDEAF1;
+  color: #9C305A;
+}
+
+/* from user-profile.css */
+html[data-theme="sakura"] body:not(.halloween-mode) {
+  background: #FFF7F9;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar {
+  background: #FFFCFD;
+  border-bottom: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .logo-text {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-nav a {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-user {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .header-avatar {
+  background: #FCE0EB;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .header-avatar span {
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .back-link {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .back-link:hover {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-profile-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-avatar-large {
+  background: #FCE0EB;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-avatar-large span {
+  color: #9D2F5A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .user-profile-info h1 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-username {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-profession {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-bio {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .follow-stat {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .follow-stat strong {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-primary-btn {
+  background: #C2416F;
+  color: #ffffff;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-primary-btn:hover {
+  background: #A93460;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-secondary-btn {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-secondary-btn:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .profile-disabled-btn {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routines-header h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routines-header p {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routines-empty {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-card {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-image {
+  background: #F7E9EE;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-title {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-description {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-link {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-placeholder {
+  background: #FDE9F1;
+  color: #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-category {
+  background: #FEEFF5;
+  color: #9C305A;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-duration {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-routine-rating {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .chevron {
+  color: #7B5566;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-user-dropdown {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-dropdown-item {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .topbar-dropdown-item:hover {
+  background: #FDEFF3;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) button.public-routine-link:focus-visible {
+  outline: 2px solid #AE1E56;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-detail-dialog {
+  background: #FFFCFD;
+  border: 1px solid #F2D6DF;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-detail-head h2 {
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .public-detail-close {
+  border: 1px solid #F2D6DF;
+  background: #FFFCFD;
+  color: #3D2030;
+}
+
+html[data-theme="sakura"] body:not(.halloween-mode) .friend-action-error {
+  border: 1px solid #F2D6DF;
+  background: #FDEFF3;
+}
+
+/* ==== SAKURA THEME: END OF GENERATED BLOCK ==== */
+
+/* After the generated block, so it wins over the page backgrounds mapped there: a soft pink
+   glow at the top of the page and a few small blossoms in its corner. */
+html[data-theme="sakura"] body:not(.halloween-mode) {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 120'%3E%3Cdefs%3E%3Cg id='f'%3E%3Ccircle cx='0' cy='-6' r='5.4'/%3E%3Ccircle cx='5.7' cy='-1.9' r='5.4'/%3E%3Ccircle cx='3.5' cy='4.9' r='5.4'/%3E%3Ccircle cx='-3.5' cy='4.9' r='5.4'/%3E%3Ccircle cx='-5.7' cy='-1.9' r='5.4'/%3E%3Ccircle r='2.2' fill='%23FCD34D'/%3E%3C/g%3E%3C/defs%3E%3Cg opacity='.55'%3E%3Cuse href='%23f' x='150' y='20' fill='%23F9A8D4'/%3E%3Cuse href='%23f' x='120' y='46' fill='%23FBCFE8'/%3E%3Cuse href='%23f' x='160' y='76' fill='%23F472B6'/%3E%3C/g%3E%3Cg fill='%23F9A8D4' opacity='.5'%3E%3Cellipse cx='70' cy='30' rx='3.2' ry='1.8' transform='rotate(25 70 30)'/%3E%3Cellipse cx='96' cy='92' rx='3.2' ry='1.8' transform='rotate(-35 96 92)'/%3E%3Cellipse cx='40' cy='70' rx='3' ry='1.7' transform='rotate(50 40 70)'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(1000px 420px at 12% -10%, rgba(249, 168, 212, 0.30), transparent 70%),
+        radial-gradient(900px 400px at 92% -12%, rgba(251, 207, 232, 0.45), transparent 70%);
+    background-repeat: no-repeat;
+    background-position: right 24px top 84px, 0 0, 0 0;
+    background-size: 180px auto, auto, auto;
+}

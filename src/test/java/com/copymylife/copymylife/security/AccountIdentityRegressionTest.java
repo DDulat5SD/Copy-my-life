@@ -38,6 +38,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.timeout;
 
 /**
  * Runs only when TEST_DB_URL points at a local database whose name ends in _test,
@@ -290,8 +291,10 @@ class AccountIdentityRegressionTest {
         Reply exact = put("/users/" + attacker.id(), attacker.token(), body("name", "Attacker", "email", victim.email()));
         Reply otherCase = put("/users/" + attacker.id(), attacker.token(), body("name", "Attacker", "email", victim.email().toUpperCase()));
 
-        assertEquals(409, exact.status());
-        assertEquals(409, otherCase.status());
+        // SEC-03: a new email needs the current password; without it nothing changes and nothing
+        // is said about whose address it is.
+        assertEquals(400, exact.status());
+        assertEquals(400, otherCase.status());
         assertEquals(attackerBefore, row(attacker.id()));
         assertEquals(victimBefore, row(victim.id()));
         assertEquals(200, login(victim.email(), PASSWORD).status());
@@ -311,17 +314,24 @@ class AccountIdentityRegressionTest {
     }
 
     @Test
-    void userCanStillChangeOwnEmailAndKeepsSession() throws Exception {
+    void userCanStillChangeOwnEmailOnceTheNewAddressConfirmsIt() throws Exception {
         Account account = newAccount();
         String newEmail = email();
 
-        Reply reply = put("/users/" + account.id(), account.token(), body("name", "Renamed", "email", newEmail.toUpperCase()));
+        // SEC-03: the current password is needed, and nothing changes until the new address confirms.
+        Reply reply = put("/users/" + account.id(), account.token(),
+                body("name", "Renamed", "email", newEmail.toUpperCase(), "currentPassword", PASSWORD));
 
-        assertEquals(200, reply.status());
-        assertEquals(newEmail, json.readTree(reply.body()).path("email").asString());
-        assertEquals(200, get("/users/me", account.token()).status());
+        assertEquals(202, reply.status(), reply.body());
+        assertEquals(200, login(account.email(), PASSWORD).status());
+        org.mockito.ArgumentCaptor<String> token = org.mockito.ArgumentCaptor.forClass(String.class);
+        verify(emailService, timeout(5000)).sendEmailChangeConfirmation(eq(newEmail), token.capture());
+
+        assertEquals(200, post("/auth/confirm-email-change", body("token", token.getValue())).status());
         assertEquals(200, login(newEmail, PASSWORD).status());
         assertEquals(401, login(account.email(), PASSWORD).status());
+        // Every session ends with the change, so a stolen token stops working as well.
+        assertEquals(403, get("/users/me", account.token()).status());
     }
 
     @Test
@@ -379,7 +389,8 @@ class AccountIdentityRegressionTest {
         Reply reply = post("/auth/forgot-password", body("email", account.email().toUpperCase()));
 
         assertEquals(200, reply.status());
-        verify(emailService).sendPasswordResetEmail(eq(account.email()), anyString());
+        // BUG-009: the email goes out in the background, after the answer.
+        verify(emailService, timeout(5000)).sendPasswordResetEmail(eq(account.email()), anyString());
     }
 
     // ---- helpers ----

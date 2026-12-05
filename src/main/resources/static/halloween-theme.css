@@ -69,6 +69,14 @@ linear-gradient(155deg,var(--page-bg-1),var(--page-bg-2) 58%,var(--page-bg-3)) !
 .halloween-detail-page .halloween-web-left{transform:none !important;}
 .halloween-detail-page .halloween-web-right{transform:scaleX(-1) !important;}
 
+/* D-04: the community category card and the Copy habit buttons take the character theme too,
+   instead of staying white on the dark page in every site theme. */
+.halloween-detail-page .category-vote{background:rgba(255,255,255,.04) !important;border-color:var(--habit-border) !important;color:#f9eee8 !important;}
+.halloween-detail-page .category-vote__title{color:#f9eee8 !important;}
+.halloween-detail-page .category-vote__message,.halloween-detail-page .category-vote__results{color:#d9c8d3 !important;}
+.halloween-detail-page .habit__copy{background:rgba(255,255,255,.06) !important;border-color:var(--habit-border) !important;color:var(--accent-2) !important;}
+.halloween-detail-page .habit__copy:hover{background:rgba(255,255,255,.12) !important;}
+
 /* The header follows the site theme; the page below keeps the character theme. */
 .halloween-detail-page .topbar {
   --primary: #0f1b4d;

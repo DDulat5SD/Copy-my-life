@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sign in to CopyMyLife to plan your routines, track your habits and earn Rewards.">
 <title>Login — CopyMyLife</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,13 +14,13 @@
   <link rel="stylesheet" href="theme.css?v=20261106">
 </head>
 <body data-mobile-page="login">
-  <div class="page">
+  <main class="page">
     <div class="auth-card">
 
       <div class="form-panel">
           <a href="main.html" class="brand">
               <span class="brand-icon">
-                  <img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife logo">
+                  <img src="img/brand/logo-128.png" alt="CopyMyLife logo">
               </span>
               <span class="brand-name">CopyMyLife</span>
           </a>
@@ -84,7 +86,7 @@
       </div>
 
     </div>
-  </div>
+  </main>
   <script>
     (function () {
       const params = new URLSearchParams(location.search);
@@ -98,6 +100,13 @@
       notice.textContent = text;
       notice.hidden = !text;
     })();
+
+    // A page that sent the visitor here (?next=profile.html%23create-routine) is opened after
+    // signing in. Only a page of this site by its plain name is accepted, never another address.
+    function nextPage() {
+      const next = new URLSearchParams(location.search).get("next") || "";
+      return /^[A-Za-z0-9_-]+\.html(?:#[A-Za-z0-9_-]+)?$/.test(next) ? next : "main.html";
+    }
 
     const loginForm = document.getElementById("loginForm");
     const loginError = document.getElementById("loginError");
@@ -182,6 +191,10 @@
             }
           } else if (response.status === 400) {
             message = "Please enter a valid email and password.";
+          } else if (response.status === 429) {
+            // SEC-01: too many tries; the server says how long to wait.
+            const errorData = await response.json().catch(() => ({}));
+            message = errorData.message || "Too many attempts. Please wait a few minutes and try again.";
           } else if (response.status >= 500) {
             message = "Server error. Please try again later.";
           }
@@ -196,7 +209,7 @@
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        window.location.href = "main.html";
+        window.location.href = nextPage();
 
       } catch (error) {
         loginError.textContent = "Connection failed. Please check your internet and try again.";

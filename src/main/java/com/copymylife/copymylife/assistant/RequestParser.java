@@ -11,7 +11,8 @@ import java.util.regex.Pattern;
 // Fills the generator form from a sentence such as "I wake up at 07:00, study Java, go to the gym,
 // need lunch at 13:00 and prefer frequent breaks". It is a short list of patterns, not a language
 // model: it only recognises the phrases below and lists exactly what it took from the text, so
-// the user can check and correct the form before anything is planned.
+// the user can check and correct the form before anything is planned. A time the sentence does
+// not give stays out of the result, so the form keeps showing where that value really comes from.
 public final class RequestParser {
 
     public record Habit(String title, int minutes, ActivityKind kind, Integer preferredTime) {
@@ -25,9 +26,19 @@ public final class RequestParser {
     }
 
     private static final String TIME = "(\\d{1,2})(?:[:.](\\d{2}))?\\s*(am|pm)?";
-    private static final Pattern WAKE = Pattern.compile("(?:wake(?:s)? up|get up|wake|rise|просыпаюсь|встаю|оянамын|тұрамын)\\D{0,12}?" + TIME);
-    private static final Pattern SLEEP = Pattern.compile("(?:go to (?:bed|sleep)|sleep|bed|bedtime|ложусь спать|сплю|ұйықтаймын)\\D{0,12}?" + TIME);
-    private static final Pattern MEAL = Pattern.compile("(breakfast|lunch|dinner|завтрак|обед|ужин)\\D{0,12}?" + TIME);
+    // "10:00-11:00", "10 to 11": a second time right after the first; the first is used.
+    private static final String OR_LATER = "(?:\\s*(?:-|–|—|to|or|until|till|до)\\s*" + TIME + ")?";
+    // The words between a keyword and its time ("on average at", "usually around"). They stop at
+    // punctuation and at another time's keyword, so "wake up and go to bed at 23:00" is no wake-up.
+    private static final String GAP = "(?:(?!sleep|bed|wake|get up|breakfast|lunch|dinner|meal|ложусь|сплю|завтрак|обед|ужин)"
+            + "[^\\d,;.!?\\n]){0,24}?";
+    private static final Pattern WAKE = Pattern.compile("(?:wake(?:s)? up|get up|wake|rise|просыпаюсь|встаю|оянамын|тұрамын)" + GAP + TIME + OR_LATER);
+    private static final Pattern SLEEP = Pattern.compile("(?:go to (?:bed|sleep)|sleep|bed|bedtime|ложусь спать|сплю|ұйықтаймын)" + GAP + TIME + OR_LATER);
+    private static final Pattern MEAL = Pattern.compile("(breakfast|lunch|dinner|завтрак|обед|ужин)" + GAP + TIME + OR_LATER);
+    // "I don't have a certain time for meals": said, but it gives no time, so nothing is filled in.
+    private static final Pattern NO_MEAL_TIMES = Pattern.compile(
+            "(?:no|not|n't|without)(?: have)?(?: a| any)? (?:certain|fixed|set|specific|regular|exact) (?:time|times|schedule)"
+                    + " (?:for )?(?:meals|eating|food|breakfast|lunch|dinner)|eat whenever");
     private static final Pattern RANGE = Pattern.compile(
             "(work|job|school|university|uni|classes|lectures|college|office|работа|учеба|университет|жұмыс|университет|сабақ)"
                     + "\\D{0,16}?" + TIME + "\\s*(?:-|–|to|until|till|до)\\s*" + TIME);
@@ -61,8 +72,11 @@ public final class RequestParser {
             Integer minute = toMinutes(meal, 2);
             if (minute != null && !preferences.containsKey(name)) {
                 preferences.put(name, Clock.format(minute));
-                recognised.add(capitalise(name) + " at " + Clock.format(minute));
+                recognised.add(capitalise(name) + " at " + Clock.format(minute) + range(meal, 5, minute));
             }
+        }
+        if (NO_MEAL_TIMES.matcher(lower).find()) {
+            recognised.add("No fixed meal times (meals keep your saved, usual or default times)");
         }
 
         if (lower.matches("(?s).*(frequent|many|lots of|regular|short) breaks.*|.*break(s)? often.*|.*частые перерывы.*|.*жиі үзіліс.*")) {
@@ -141,9 +155,19 @@ public final class RequestParser {
             Integer minute = toMinutes(matcher, 1);
             if (minute != null) {
                 preferences.put(key, Clock.format(minute));
-                recognised.add(label + " " + Clock.format(minute));
+                recognised.add(label + " " + Clock.format(minute) + range(matcher, 4, minute));
             }
         }
+    }
+
+    // " (you wrote 10:00–11:00; …)" when a range was given, so the user sees which end was taken.
+    private static String range(Matcher matcher, int group, int first) {
+        if (matcher.group(group) == null) {
+            return "";
+        }
+        Integer second = toMinutes(matcher, group);
+        return second == null || second == first ? ""
+                : " (you wrote " + Clock.format(first) + "–" + Clock.format(second) + "; the first time is used)";
     }
 
     // A length written right after the activity ("study Java for 2 hours", "gym 45 min").

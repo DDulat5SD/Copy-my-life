@@ -27,7 +27,7 @@
 
             if (error) {
                 input.value = "";
-                alert(error);
+                (window.cmlNotice || window.alert)(error);
             }
         });
     }

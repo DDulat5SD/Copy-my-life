@@ -1,10 +1,16 @@
 package com.copymylife.copymylife.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import com.copymylife.copymylife.model.FriendStatus;
 
 import java.time.LocalDateTime;
 
 public class FriendRequestResponse {
+
+    // Rewards 1.0: the member's equipped cosmetics; left out when there are none.
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private UserCosmetics cosmetics;
 
     private Long requestId;
     private Long userId;
@@ -68,5 +74,13 @@ public class FriendRequestResponse {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public UserCosmetics getCosmetics() {
+        return cosmetics;
+    }
+
+    public void setCosmetics(UserCosmetics cosmetics) {
+        this.cosmetics = cosmetics;
     }
 }

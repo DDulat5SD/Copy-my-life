@@ -1,6 +1,8 @@
 package com.copymylife.copymylife.service;
 
+import com.copymylife.copymylife.dto.PostFeedResponse;
 import com.copymylife.copymylife.dto.PostResponse;
+import com.copymylife.copymylife.dto.UserCosmetics;
 import com.copymylife.copymylife.model.Post;
 import com.copymylife.copymylife.model.User;
 import com.copymylife.copymylife.repository.PostCommentRepository;
@@ -8,6 +10,9 @@ import com.copymylife.copymylife.repository.PostLikeRepository;
 import com.copymylife.copymylife.repository.PostRepository;
 import com.copymylife.copymylife.repository.SavedPostRepository;
 import com.copymylife.copymylife.repository.UserRepository;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +22,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 // Posts: a caption, a photo, or both. Photos go through the same checks as every other upload
 // (FileUploadService); video is not supported. Only the owner changes a post or its visibility,
@@ -25,6 +32,7 @@ import java.util.List;
 public class PostService {
 
     static final int MAX_TEXT_LENGTH = 2000;
+    static final int MAX_FEED_PAGE = 20;
 
     private final PostRepository postRepository;
     private final UserRepository userRepository;
@@ -33,6 +41,7 @@ public class PostService {
     private final PostLikeRepository postLikeRepository;
     private final PostCommentRepository postCommentRepository;
     private final SavedPostRepository savedPostRepository;
+    private final CosmeticsService cosmeticsService;
 
     public PostService(
             PostRepository postRepository,
@@ -41,7 +50,8 @@ public class PostService {
             FileUploadService fileUploadService,
             PostLikeRepository postLikeRepository,
             PostCommentRepository postCommentRepository,
-            SavedPostRepository savedPostRepository
+            SavedPostRepository savedPostRepository,
+            CosmeticsService cosmeticsService
     ) {
         this.postRepository = postRepository;
         this.userRepository = userRepository;
@@ -50,12 +60,13 @@ public class PostService {
         this.postLikeRepository = postLikeRepository;
         this.postCommentRepository = postCommentRepository;
         this.savedPostRepository = savedPostRepository;
+        this.cosmeticsService = cosmeticsService;
     }
 
     @Transactional(readOnly = true)
     public List<PostResponse> getMine(String email) {
         User viewer = requireUser(email);
-        return postRepository.findAllOf(viewer.getId()).stream().map(post -> toResponse(post, viewer)).toList();
+        return toResponses(postRepository.findAllOf(viewer.getId()), viewer);
     }
 
     // Another user's public posts; a banned or unknown user has none to show.
@@ -67,7 +78,25 @@ public class PostService {
             throw notFound("User not found");
         }
 
-        return postRepository.findPublicOf(userId).stream().map(post -> toResponse(post, viewer)).toList();
+        return toResponses(postRepository.findPublicOf(userId), viewer);
+    }
+
+    // The community feed: every post canView lets anyone see, newest ("latest"), most liked and
+    // commented ("popular"), or only by members the viewer follows ("following"), a page at a time.
+    @Transactional(readOnly = true)
+    public PostFeedResponse getFeed(String email, String sort, int page, int size) {
+        User viewer = requireUser(email);
+        Pageable window = PageRequest.of(Math.max(0, page), Math.min(Math.max(1, size), MAX_FEED_PAGE));
+
+        Slice<Post> found = switch (sort == null ? "latest" : sort.strip().toLowerCase(Locale.ROOT)) {
+            case "latest" -> postRepository.findFeedLatest(window);
+            case "popular" -> postRepository.findFeedPopular(window);
+            case "following" -> postRepository.findFeedFollowing(viewer.getId(), window);
+            default -> throw invalid("Choose latest, popular or following");
+        };
+
+        return new PostFeedResponse(toResponses(found.getContent(), viewer),
+                window.getPageNumber(), found.hasNext());
     }
 
     @Transactional(readOnly = true)
@@ -176,6 +205,16 @@ public class PostService {
     }
 
     PostResponse toResponse(Post post, User viewer) {
+        return toResponse(post, viewer, cosmeticsService.forUser(post.getUser().getId()));
+    }
+
+    // A list of posts looks up its authors' cosmetics once for all of them.
+    List<PostResponse> toResponses(List<Post> posts, User viewer) {
+        Map<Long, UserCosmetics> looks = cosmeticsService.forUsers(posts.stream().map(post -> post.getUser().getId()).toList());
+        return posts.stream().map(post -> toResponse(post, viewer, looks.get(post.getUser().getId()))).toList();
+    }
+
+    private PostResponse toResponse(Post post, User viewer, UserCosmetics authorCosmetics) {
         User author = post.getUser();
 
         // Where the photo is stored never leaves the server; clients ask the post for it.
@@ -195,7 +234,8 @@ public class PostService {
                 postLikeRepository.existsByPostIdAndUserId(post.getId(), viewer.getId()),
                 postCommentRepository.countShownOf(post.getId()),
                 post.isHiddenByAdmin(),
-                savedPostRepository.existsByUserIdAndPostId(viewer.getId(), post.getId())
+                savedPostRepository.existsByUserIdAndPostId(viewer.getId(), post.getId()),
+                authorCosmetics
         );
     }
 

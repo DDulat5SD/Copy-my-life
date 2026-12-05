@@ -1,38 +1,47 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your CopyMyLife account: routines, calendar, habits, progress, Rewards and settings.">
   <title>My Account — CopyMyLife</title>
   <script src="safe-dom.js"></script>
   <script src="session.js"></script>
   <script src="upload-check.js"></script>
+  <script src="profile-options.js"></script>
   <script src="todo-lists.js"></script>
+  <script src="user-cosmetics.js"></script>
   <script src="posts.js"></script>
   <script src="report-dialog.js"></script>
   <script src="lifestyle-matches.js"></script>
   <script src="assistant.js"></script>
   <script src="creator-stats.js"></script>
+  <script src="rewards.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="site-rating.css">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="notice.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="profile.css">
   <link rel="stylesheet" href="my-content.css">
   <link rel="stylesheet" href="assistant.css">
   <link rel="stylesheet" href="lifestyle-matches.css">
+  <link rel="stylesheet" href="site-header.css">
   <link rel="stylesheet" href="mobile.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="report-dialog.css">
   <link rel="stylesheet" href="creator-stats.css">
+  <link rel="stylesheet" href="user-cosmetics.css">
+  <link rel="stylesheet" href="rewards.css">
 </head>
 <body data-mobile-page="profile">
 
 <header class="topbar">
   <a href="main.html" class="topbar-left">
     <div class="logo-icon">
-      <img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife logo">
+      <img src="img/brand/logo-128.png" alt="CopyMyLife logo">
     </div>
     <span class="logo-text">CopyMyLife</span>
   </a>
@@ -40,6 +49,7 @@
     <a href="main.html" class="nav-link active">Home</a>
     <a href="Explore.html" class="nav-link">Explore</a>
     <a href="top-routines.html" class="nav-link">Top Routines</a>
+    <a href="community.html" class="nav-link">Posts</a>
 
   </nav>
   <div class="topbar-user-wrap">
@@ -347,35 +357,50 @@
 
       </button>
       <a class="profile-nav-btn" id="creatorStatsNav" href="#creator-stats">
-        <div class="profile-nav-icon">
+        <div class="profile-nav-icon creator-stats-nav-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round"
                stroke-linejoin="round" aria-hidden="true">
-            <rect x="8" y="8" width="12" height="12" rx="2"/>
-            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>
+            <path d="M4 20h16"/>
+            <rect x="5.5" y="12" width="3.5" height="5" rx="1"/>
+            <rect x="10.25" y="8" width="3.5" height="9" rx="1"/>
+            <rect x="15" y="4" width="3.5" height="13" rx="1"/>
           </svg>
         </div>
         <span>Creator Statistics</span>
         <span class="nav-arrow">›</span>
       </a>
-      <a class="profile-nav-btn" id="todoListsNav" href="#todo-lists">
-        <div class="profile-nav-icon">
+      <a class="profile-nav-btn" id="rewardsNav" href="#rewards">
+        <div class="profile-nav-icon rewards-nav-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <path d="M9 6h11M9 12h11M9 18h11"/>
-            <path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 21h8M12 17v4"/>
+            <path d="M7 4h10v5a5 5 0 0 1-10 0V4z"/>
+            <path d="M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/>
+          </svg>
+        </div>
+        <span>Rewards</span>
+        <span class="nav-arrow">›</span>
+      </a>
+      <a class="profile-nav-btn" id="todoListsNav" href="#todo-lists">
+        <div class="profile-nav-icon todo-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 6h10M10 12h10M10 18h10"/>
+            <path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/>
           </svg>
         </div>
         <span>To-do Lists</span>
         <span class="nav-arrow">›</span>
       </a>
       <a class="profile-nav-btn" id="postsNav" href="#posts">
-        <div class="profile-nav-icon">
+        <div class="profile-nav-icon posts-nav-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="16" rx="2"/>
+               stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
             <circle cx="9" cy="10" r="2"/>
             <path d="M21 16l-5-5-8 8"/>
           </svg>
@@ -384,11 +409,11 @@
         <span class="nav-arrow">›</span>
       </a>
       <button class="profile-nav-btn" id="settingsNav" type="button">
-        <div class="profile-nav-icon">
+        <div class="profile-nav-icon settings-nav-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                stroke="currentColor" stroke-width="2" stroke-linecap="round"
-               stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
+               stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
           </svg>
         </div>
@@ -400,11 +425,11 @@
 
   </div>
 
-  <div id="editProfileModal" class="edit-modal">
+  <div id="editProfileModal" class="edit-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="editProfileHeading">
 
     <div class="edit-modal-content">
 
-      <h2>Edit profile</h2>
+      <h2 id="editProfileHeading">Edit profile</h2>
 
       <label for="editName">Name</label>
       <input type="text" id="editName" maxlength="60" autocomplete="name">
@@ -413,7 +438,8 @@
       <input type="text" id="editUsername" maxlength="31" autocomplete="username" placeholder="e.g. ada.lovelace">
       <p class="edit-profile-hint">3–30 letters, numbers, dots, dashes or underscores. Leave empty for none.</p>
 
-      <label>Profession</label>
+      <label for="editProfession">Profession</label>
+      <div class="preset-chips" id="editProfessionPresets" role="group" aria-label="Suggested professions"></div>
       <input
               type="text"
               id="editProfession"
@@ -424,10 +450,13 @@
       <textarea id="editBio" maxlength="500"></textarea>
 
       <label for="editInterests">Interests</label>
+      <div class="preset-chips" id="editInterestsPresets" role="group" aria-label="Suggested interests"></div>
       <textarea id="editInterests" maxlength="500" placeholder="e.g. reading, running, design"></textarea>
 
       <label for="editGoals">Goals</label>
+      <div class="preset-chips" id="editGoalsPresets" role="group" aria-label="Suggested goals"></div>
       <textarea id="editGoals" maxlength="500" placeholder="e.g. wake up at 6:00 every day"></textarea>
+      <p class="edit-profile-hint">Tap a suggestion to add or remove it, or type your own, separated by commas.</p>
 
       <label for="editAvatarFile">Profile photo</label>
       <input type="file" id="editAvatarFile" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -438,21 +467,21 @@
       <p class="edit-profile-error" id="editProfileError" role="alert" hidden></p>
 
       <div class="edit-actions">
-        <button type="button" id="cancelEditBtn">Cancel</button>
+        <button type="button" id="cancelEditBtn" data-dialog-close>Cancel</button>
         <button type="button" id="saveProfileBtn">Save changes</button>
       </div>
 
     </div>
 
   </div>
-  <div id="addRoutineModal" class="routine-modal">
+  <div id="addRoutineModal" class="routine-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="routineModalTitle">
 
     <div class="routine-modal-content">
 
       <div class="routine-modal-header">
         <h2 id="routineModalTitle">Create routine</h2>
 
-        <button id="closeRoutineModal"
+        <button id="closeRoutineModal" data-dialog-close
                 class="routine-modal-close"
                 type="button">
           ×
@@ -528,7 +557,7 @@
 
   </div>
 
-  <div id="habitModal" class="habit-modal">
+  <div id="habitModal" class="habit-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="habitModalTitle">
 
     <div class="habit-modal-content">
 
@@ -537,7 +566,7 @@
         <h2 id="habitModalTitle">Create habit</h2>
 
         <button
-                id="closeHabitModal"
+                id="closeHabitModal" data-dialog-close
                 class="habit-modal-close"
                 type="button">
           ×
@@ -596,7 +625,7 @@
 
   </div>
 
-  <div id="deleteConfirmModal" class="delete-confirm-modal">
+  <div id="deleteConfirmModal" class="delete-confirm-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="deleteConfirmTitle">
     <div class="delete-confirm-box">
 
       <div class="delete-confirm-icon">!</div>
@@ -606,7 +635,7 @@
       <p id="deleteConfirmText">Are you sure?</p>
 
       <div class="delete-confirm-actions">
-        <button id="cancelDeleteConfirm" class="delete-confirm-cancel" type="button">
+        <button id="cancelDeleteConfirm" class="delete-confirm-cancel" type="button" data-dialog-close>
           Cancel
         </button>
 
@@ -658,28 +687,28 @@
 
         <div class="calendar-field">
           <label>Routine</label>
-          <select id="calendarRoutineSelect">
+          <select id="calendarRoutineSelect" aria-label="Routine">
             <option value="">Choose routine</option>
           </select>
         </div>
 
         <div class="calendar-field">
           <label>Day</label>
-          <input id="calendarDay" type="date">
+          <input id="calendarDay" aria-label="Day" type="date">
         </div>
 
 
         <div class="calendar-field">
           <label>Time</label>
           <input
-                  id="calendarTime"
+                  id="calendarTime" aria-label="Start time"
                   type="time"
                   step="60">
         </div>
 
         <div class="calendar-field">
           <label>Repeat</label>
-          <select id="calendarRepeat">
+          <select id="calendarRepeat" aria-label="Repeat">
             <option value="none">Doesn't repeat</option>
             <option value="daily">Every day</option>
             <option value="weekly">Every week</option>
@@ -942,7 +971,7 @@
         </svg>
 
         <input
-                id="habitsSearch"
+                id="habitsSearch" aria-label="Search my habits"
                 type="text"
                 placeholder="Search your habits...">
 
@@ -950,7 +979,7 @@
 
 
       <select
-              id="habitsSort"
+              id="habitsSort" aria-label="Sort my habits"
               class="habits-sort">
 
         <option value="newest">
@@ -1005,7 +1034,7 @@
           <button class="progress-period-btn" data-period="year" type="button">Year</button>
         </div>
 
-        <input id="progressDate" class="progress-date" type="date">
+        <input id="progressDate" aria-label="Day to show" class="progress-date" type="date">
 
       </div>
 
@@ -1171,7 +1200,7 @@
           </svg>
 
           <input
-                  id="friendsSearchInput"
+                  id="friendsSearchInput" aria-label="Search friends"
                   type="text"
                   placeholder="Search friends...">
         </div>
@@ -1263,6 +1292,20 @@
     </div>
 
     <div class="friends-panel mc-page mc-page--embedded" id="creatorStatsApp"></div>
+
+  </section>
+
+  <!-- Rewards 1.0: Points, XP, Rewards level, Smart Streak, shop, inventory and history, drawn by rewards.js. -->
+  <section class="friends-content" id="rewardsContent" style="display: none;">
+
+    <div class="friends-page-header">
+      <div>
+        <h1>Rewards</h1>
+        <p>Earn Points and XP from your routines, keep your Smart Streak and spend Points in the shop.</p>
+      </div>
+    </div>
+
+    <div class="friends-panel mc-page mc-page--embedded" id="rewardsApp"></div>
 
   </section>
 
@@ -1370,7 +1413,278 @@
         <small>Warm autumn colors and decorative leaves.</small>
       </button>
 
+      <button type="button" class="theme-option"
+              data-theme-select="dark">
+        <span class="theme-check">✓</span>
+
+        <div class="theme-preview theme-preview-dark">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          </span>
+        </div>
+
+        <strong><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark</strong>
+        <small>Deep navy surfaces with soft purple accents.</small>
+      </button>
+
+      <!-- Rewards: the premium themes (Aurora since 1.0, the next four since 2.0). theme.js asks
+           the server which are the member's and applies one only then; otherwise the note
+           below says how to get them. -->
+      <button type="button" class="theme-option locked"
+              data-theme-select="aurora" aria-disabled="true" aria-describedby="auroraThemeNote">
+        <span class="theme-check">✓</span>
+        <span class="theme-lock" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+
+        <div class="theme-preview theme-preview-aurora">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+          </span>
+        </div>
+
+        <strong>Aurora<span class="theme-premium-chip" data-aurora-chip data-premium-chip>Premium</span></strong>
+        <small>Night-blue surfaces with teal and violet light. A Rewards Shop item.</small>
+      </button>
+
+      <button type="button" class="theme-option locked"
+              data-theme-select="ocean" aria-disabled="true" aria-describedby="auroraThemeNote">
+        <span class="theme-check">✓</span>
+        <span class="theme-lock" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+
+        <div class="theme-preview theme-preview-ocean">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2v2c-2.5 0-2.5-2-5-2s-2.5 2-5 2-2.5-2-5-2-2.5 2-5 2z"/><path d="M2 10c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2v2c-2.5 0-2.5-2-5-2s-2.5 2-5 2-2.5-2-5-2-2.5 2-5 2z"/></svg>
+          </span>
+        </div>
+
+        <strong>Ocean<span class="theme-premium-chip" data-premium-chip>Premium</span></strong>
+        <small>Deep navy surfaces with aqua highlights. A Rewards Shop item.</small>
+      </button>
+
+      <button type="button" class="theme-option locked"
+              data-theme-select="sakura" aria-disabled="true" aria-describedby="auroraThemeNote">
+        <span class="theme-check">✓</span>
+        <span class="theme-lock" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+
+        <div class="theme-preview theme-preview-sakura">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="6" r="3.4"/><circle cx="17.7" cy="10.1" r="3.4"/><circle cx="15.5" cy="16.9" r="3.4"/><circle cx="8.5" cy="16.9" r="3.4"/><circle cx="6.3" cy="10.1" r="3.4"/></svg>
+          </span>
+        </div>
+
+        <strong>Sakura<span class="theme-premium-chip" data-premium-chip>Premium</span></strong>
+        <small>Soft pink and cream with blossom accents. A Rewards Shop item.</small>
+      </button>
+
+      <button type="button" class="theme-option locked"
+              data-theme-select="cyberpunk" aria-disabled="true" aria-describedby="auroraThemeNote">
+        <span class="theme-check">✓</span>
+        <span class="theme-lock" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+
+        <div class="theme-preview theme-preview-cyberpunk">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+          </span>
+        </div>
+
+        <strong>Cyberpunk<span class="theme-premium-chip" data-premium-chip>Premium</span></strong>
+        <small>Near-black with electric purple and cyan neon. A Rewards Shop item.</small>
+      </button>
+
+      <button type="button" class="theme-option locked"
+              data-theme-select="nebula" aria-disabled="true" aria-describedby="auroraThemeNote">
+        <span class="theme-check">✓</span>
+        <span class="theme-lock" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        </span>
+
+        <div class="theme-preview theme-preview-nebula">
+          <div class="theme-preview-topbar">
+            <div class="theme-preview-brand"></div>
+            <div class="theme-preview-actions">
+              <span></span><span></span>
+            </div>
+          </div>
+          <div class="theme-preview-layout">
+            <div class="theme-preview-sidebar">
+              <div class="theme-preview-avatar"></div>
+              <div class="theme-preview-side-line"></div>
+              <div class="theme-preview-side-line"></div>
+            </div>
+            <div class="theme-preview-main">
+              <div class="theme-preview-title"></div>
+              <div class="theme-preview-row">
+                <div class="theme-preview-pill"></div>
+                <div class="theme-preview-pill"></div>
+              </div>
+              <div class="theme-preview-grid">
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell"></div>
+                <div class="theme-preview-cell theme-preview-accent-cell"></div>
+              </div>
+            </div>
+          </div>
+          <span class="theme-preview-moon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </span>
+        </div>
+
+        <strong>Nebula<span class="theme-premium-chip" data-premium-chip>Premium</span></strong>
+        <small>Deep space with purple, blue and gold light. A Rewards Shop item.</small>
+      </button>
+
     </div>
+
+    <p class="theme-premium-note" id="auroraThemeNote" role="status" aria-live="polite"></p>
   </div>
 
   <!-- US-22: reminders for the activities and calendar routines with a time; reminders.js. -->
@@ -1537,13 +1851,13 @@
         </svg>
 
         <input
-                id="myRoutinesSearch"
+                id="myRoutinesSearch" aria-label="Search my routines"
                 type="text"
                 placeholder="Search your routines...">
 
       </div>
 
-      <select id="myRoutinesSort" class="my-routines-sort">
+      <select id="myRoutinesSort" aria-label="Sort my routines" class="my-routines-sort">
         <option value="newest">Sort by: Newest</option>
         <option value="oldest">Sort by: Oldest</option>
         <option value="az">Sort by: A–Z</option>
@@ -1635,8 +1949,29 @@
 
   });
 
+  // Rewards 1.0: the card's name and avatar with the cosmetics the member equipped.
+  function showProfileLook(user) {
+    CopyMyLifeCosmetics.setName(document.getElementById("profileName"), user.name, user.cosmetics);
+    CopyMyLifeCosmetics.setFrame(document.querySelector(".profile-card .profile-avatar"), user.cosmetics);
+    // Rewards 2.0: the profile background across the top of the card.
+    CopyMyLifeCosmetics.setBackground(document.querySelector(".profile-card"), user.cosmetics);
+  }
+
+  // Equipping or taking off a cosmetic in Rewards redraws the card from the server's answer.
+  window.addEventListener("copymylife:cosmetics-changed", async function () {
+    try {
+      const response = await fetch("/users/me", {headers: {"Authorization": "Bearer " + token}, cache: "no-store"});
+      if (response.ok) {
+        showProfileLook(await response.json());
+      }
+    } catch (error) {
+      // The card keeps its look until the page is opened again.
+    }
+  });
+
   if (!token) {
-    window.location.href = "login.html";
+    // After signing in the visitor comes back to the same section, e.g. #create-routine.
+    window.location.href = "login.html?next=" + encodeURIComponent("profile.html" + location.hash);
   } else {
 
     fetch("/users/me", {
@@ -1669,7 +2004,7 @@
                       user.followingCount;
 
               document.getElementById("headerUserName").textContent = user.name;
-              document.getElementById("profileName").textContent = user.name;
+              showProfileLook(user);
 
 
               document.getElementById("profileProfession").textContent =
@@ -1754,7 +2089,8 @@
             Math.min(5, Number(rating) || 0)
     );
 
-    const percent = (value / 5) * 100;
+    // Whole stars only: the rounded rating fills that many; the number keeps its decimal.
+    const percent = Math.round(value) * 20;
 
     return `
     <div class="routine-rating-display">
@@ -2087,7 +2423,7 @@
 
               console.error(error);
 
-              alert("Failed to load saved routines");
+              cmlNotice("Failed to load saved routines");
 
             });
   }
@@ -2121,7 +2457,7 @@
 
               console.error(error);
 
-              alert("Failed to load liked routines");
+              cmlNotice("Failed to load liked routines");
 
             });
   }
@@ -2155,7 +2491,7 @@
 
               console.error(error);
 
-              alert("Failed to load commented routines");
+              cmlNotice("Failed to load commented routines");
 
             });
   }
@@ -2335,10 +2671,19 @@
     document.getElementById("editGoals").value = profile.goals || "";
     document.getElementById("editAvatarUrl").value = profile.avatarUrl || "";
     document.getElementById("editAvatarFile").value = "";
+    profilePresets.forEach(presets => presets.refresh());
 
     showEditProfileError("");
     editProfileModal.classList.add("show");
   });
+
+  // The same suggestions as at sign-up; the text fields keep whatever else was written.
+  const profilePresets = [
+    ["editProfession", "editProfessionPresets", CopyMyLifeProfileOptions.presets.professions],
+    ["editInterests", "editInterestsPresets", CopyMyLifeProfileOptions.presets.interests],
+    ["editGoals", "editGoalsPresets", CopyMyLifeProfileOptions.presets.goals]
+  ].map(([field, container, presets]) => CopyMyLifeProfileOptions.linkPresets(
+          document.getElementById(field), document.getElementById(container), presets, showEditProfileError));
 
   // Cancel keeps the saved profile; the form is filled again from it next time.
   cancelEditBtn.addEventListener("click", function () {
@@ -2421,7 +2766,7 @@
       showProfileDetails(user);
 
       document.getElementById("headerUserName").textContent = user.name;
-      document.getElementById("profileName").textContent = user.name;
+      showProfileLook(user);
 
       document.getElementById("profileProfession").textContent =
               user.profession
@@ -2674,7 +3019,7 @@
 
               console.error(error);
 
-              alert("Failed to remove saved routine");
+              cmlNotice("Failed to remove saved routine");
 
             });
   }
@@ -2705,7 +3050,7 @@
 
               console.error(error);
 
-              alert("Failed to remove liked routine");
+              cmlNotice("Failed to remove liked routine");
 
             });
   }
@@ -2853,7 +3198,15 @@
     error.hidden = !text;
   }
 
+  // BUG-006: the Idempotency-Key of the new routine being saved, until it is saved.
+  let pendingRoutineKey = null;
+
   createRoutineBtn.addEventListener("click", function () {
+
+    // BUG-006: one save at a time; a second click while it is on its way does nothing.
+    if (createRoutineBtn.disabled) {
+      return;
+    }
 
     const title =
             document.getElementById("routineTitle")
@@ -2912,14 +3265,28 @@
 
     const method = isEditing ? "PUT" : "POST";
 
+    createRoutineBtn.disabled = true;
+    createRoutineBtn.setAttribute("aria-busy", "true");
+
+    const headers = {
+      "Authorization": "Bearer " + token
+    };
+
+    // A retry of the same new routine reuses its key, so the server creates it only once.
+    if (!isEditing) {
+      if (!pendingRoutineKey) {
+        pendingRoutineKey = window.crypto && crypto.randomUUID
+                ? crypto.randomUUID()
+                : String(Date.now()) + Math.random().toString(16).slice(2);
+      }
+      headers["Idempotency-Key"] = pendingRoutineKey;
+    }
 
     fetch(url, {
 
       method: method,
 
-      headers: {
-        "Authorization": "Bearer " + token
-      },
+      headers: headers,
 
       body: formData
 
@@ -2948,6 +3315,7 @@
               }
 
               editingRoutineId = null;
+              pendingRoutineKey = null;
 
               addRoutineModal.classList.remove("show");
 
@@ -2961,6 +3329,10 @@
 
               showRoutineFormError(error.message || "Failed to save routine");
 
+            })
+            .finally(() => {
+              createRoutineBtn.disabled = false;
+              createRoutineBtn.removeAttribute("aria-busy");
             });
 
   });
@@ -3282,6 +3654,11 @@
 
 
   function loadCalendarEvents() {
+
+    // BUG-014: a visitor is on the way to the sign-in page; nothing is asked for without a token.
+    if (!token) {
+      return;
+    }
 
     // One day before Monday as well, so a late Sunday event can run on into Monday.
     const from =
@@ -4237,14 +4614,14 @@
       friendsList.innerHTML += `
       <div class="friend-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(user.cosmetics)}">
           ${avatar}
         </div>
 
         <div class="friend-card-info">
 
           <h3 class="friend-card-name">
-            ${SafeDom.escapeHtml(user.name)}
+            ${CopyMyLifeCosmetics.nameHtml(SafeDom.escapeHtml(user.name), user.cosmetics)}
           </h3>
 
           <p class="friend-card-username">
@@ -4347,7 +4724,7 @@
                       addButton.textContent =
                               "Add Friend";
 
-                      alert(
+                      cmlNotice(
                               "Failed to send friend request"
                       );
 
@@ -4571,13 +4948,13 @@
       return `
       <div class="friend-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(creator.cosmetics)}">
           ${avatar}
         </div>
 
         <div class="friend-card-info">
 
-          <h3 class="friend-card-name">${SafeDom.escapeHtml(creator.name)}</h3>
+          <h3 class="friend-card-name">${CopyMyLifeCosmetics.nameHtml(SafeDom.escapeHtml(creator.name), creator.cosmetics)}</h3>
 
           <p class="friend-card-username">
             ${creator.username ? "@" + SafeDom.escapeHtml(creator.username) : "No username"}
@@ -4746,13 +5123,13 @@
       return `
       <div class="friend-card follower-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(follower.cosmetics)}">
           ${avatar}
         </div>
 
         <div class="friend-card-info">
 
-          <h3 class="friend-card-name">${name}</h3>
+          <h3 class="friend-card-name">${CopyMyLifeCosmetics.nameHtml(name, follower.cosmetics)}</h3>
 
           <p class="friend-card-username">
             ${follower.username ? "@" + SafeDom.escapeHtml(follower.username) : "No username"}
@@ -4995,7 +5372,7 @@
       friendsList.innerHTML += `
       <div class="friend-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(request.cosmetics)}">
           ${avatar}
         </div>
 
@@ -5003,7 +5380,7 @@
         <div class="friend-card-info">
 
           <h3 class="friend-card-name">
-            ${SafeDom.escapeHtml(request.name)}
+            ${CopyMyLifeCosmetics.nameHtml(SafeDom.escapeHtml(request.name), request.cosmetics)}
           </h3>
 
           <p class="friend-card-username">
@@ -5264,14 +5641,14 @@
       friendsList.innerHTML += `
       <div class="friend-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(request.cosmetics)}">
           ${avatar}
         </div>
 
         <div class="friend-card-info">
 
           <h3 class="friend-card-name">
-            ${SafeDom.escapeHtml(request.name)}
+            ${CopyMyLifeCosmetics.nameHtml(SafeDom.escapeHtml(request.name), request.cosmetics)}
           </h3>
 
           <p class="friend-card-username">
@@ -5353,7 +5730,7 @@
       friendsList.innerHTML += `
       <div class="friend-card">
 
-        <div class="friend-card-avatar">
+        <div class="friend-card-avatar${CopyMyLifeCosmetics.avatarClass(friend.cosmetics)}">
           ${avatar}
         </div>
 
@@ -5361,7 +5738,7 @@
         <div class="friend-card-info">
 
           <h3 class="friend-card-name">
-            ${SafeDom.escapeHtml(friend.name)}
+            ${CopyMyLifeCosmetics.nameHtml(SafeDom.escapeHtml(friend.name), friend.cosmetics)}
           </h3>
 
           <p class="friend-card-username">
@@ -5482,7 +5859,7 @@
                       removeButton.disabled = false;
                       removeButton.textContent = "Remove";
 
-                      alert(
+                      cmlNotice(
                               "Failed to remove friend"
                       );
 
@@ -6103,7 +6480,7 @@
 
                 renderHabits();
               } catch (error) {
-                alert(error.message);
+                cmlNotice(error.message);
               }
             }
     );
@@ -6502,10 +6879,13 @@
   const todoListsContent = document.getElementById("todoListsContent");
   const postsContent = document.getElementById("postsContent");
   const creatorStatsContent = document.getElementById("creatorStatsContent");
+  const rewardsNav = document.getElementById("rewardsNav");
+  const rewardsContent = document.getElementById("rewardsContent");
   const embeddedSections = [
     {nav: todoListsNav, content: todoListsContent, root: "profileTodoApp", module: CopyMyLifeTodoLists, prefix: "profileTodo-"},
     {nav: postsNav, content: postsContent, root: "profilePostsApp", module: CopyMyLifePosts, prefix: "profilePosts-"},
-    {nav: creatorStatsNav, content: creatorStatsContent, root: "creatorStatsApp", module: CopyMyLifeCreatorStats, prefix: "profileStats-"}
+    {nav: creatorStatsNav, content: creatorStatsContent, root: "creatorStatsApp", module: CopyMyLifeCreatorStats, prefix: "profileStats-"},
+    {nav: rewardsNav, content: rewardsContent, root: "rewardsApp", module: CopyMyLifeRewards, prefix: "profileRewards-"}
   ];
 
   embeddedSections.forEach(function (section) {
@@ -6514,7 +6894,7 @@
       setActiveProfileNav(section.nav);
 
       [calendarContent, accountContent, habitsContent, progressContent, friendsContent,
-        todoListsContent, postsContent, creatorStatsContent, document.getElementById("aiAssistantContent")].forEach(function (content) {
+        todoListsContent, postsContent, creatorStatsContent, rewardsContent, document.getElementById("aiAssistantContent")].forEach(function (content) {
         content.style.display = content === section.content ? "block" : "none";
       });
 
@@ -6536,7 +6916,7 @@
     setActiveProfileNav(aiAssistantNav);
 
     [calendarContent, accountContent, habitsContent, progressContent, friendsContent,
-      todoListsContent, postsContent, creatorStatsContent].forEach(function (content) {
+      todoListsContent, postsContent, creatorStatsContent, rewardsContent].forEach(function (content) {
       content.style.display = "none";
     });
     aiAssistantContent.style.display = "block";
@@ -6574,12 +6954,13 @@
 
   // On a phone the menu sits above the sections, so the chosen one is brought into view.
   document.querySelector(".profile-navigation").addEventListener("click", function (event) {
-    if (!event.target.closest(".profile-nav-btn") || !window.matchMedia("(max-width: 800px)").matches) {
+    // The layout stacks the menu above the sections up to 900px wide (profile.css), so up to there.
+    if (!event.target.closest(".profile-nav-btn") || !window.matchMedia("(max-width: 900px)").matches) {
       return;
     }
     setTimeout(function () {
       const shown = ["calendarContent", "accountContent", "habitsContent", "progressContent", "friendsContent",
-        "todoListsContent", "postsContent", "creatorStatsContent", "aiAssistantContent", "themeSettingsContent"]
+        "todoListsContent", "postsContent", "creatorStatsContent", "rewardsContent", "aiAssistantContent", "themeSettingsContent"]
           .map(id => document.getElementById(id))
           .find(section => section && getComputedStyle(section).display !== "none");
       if (shown) {
@@ -6604,6 +6985,8 @@
     "#todo-lists": [todoListsNav],
     "#posts": [postsNav],
     "#creator-stats": [creatorStatsNav],
+    "#rewards": [rewardsNav],
+    "#rewards-shop": [rewardsNav],
     "#settings": [settingsNav]
   };
 
@@ -6617,7 +7000,8 @@
 
   [[calendarNav, "#calendar"], [myRoutinesNav, "#my-routines"], [myHabitsNav, "#habits"],
     [progressNav, "#progress"], [friendsNav, "#friends"], [todoListsNav, "#todo-lists"],
-    [postsNav, "#posts"], [creatorStatsNav, "#creator-stats"], [settingsNav, "#settings"]].forEach(function ([button, hash]) {
+    [postsNav, "#posts"], [creatorStatsNav, "#creator-stats"], [rewardsNav, "#rewards"],
+    [settingsNav, "#settings"]].forEach(function ([button, hash]) {
     button.addEventListener("click", function () {
       rememberSection(hash);
     });
@@ -6629,12 +7013,39 @@
     });
   });
 
+  // Rewards opens from its address only once the server has said Rewards is on (theme.js);
+  // otherwise the address leads to the first section, as on a site without Rewards.
+  function openRewardsAddress() {
+    const asked = location.hash;
+    const answer = window.CopyMyLifeTheme ? CopyMyLifeTheme.rewardsAnswer : Promise.resolve(false);
+    answer.then(function (on) {
+      if (location.hash !== asked) {
+        return;   // the member went elsewhere meanwhile
+      }
+      followingAddress = true;
+      try {
+        if (on) {
+          rewardsNav.click();
+        } else {
+          history.replaceState(null, "", location.pathname + location.search);
+          calendarNav.click();
+        }
+      } finally {
+        followingAddress = false;
+      }
+    });
+  }
+
   function openLinkedSection() {
     followingAddress = true;
     try {
       const aiAddress = /^#ai(?:-([a-z]+))?$/.exec(location.hash);
       if (aiAddress) {
         openAssistant(CopyMyLifeAssistant.tabs.includes(aiAddress[1]) ? aiAddress[1] : "generate");
+        return;
+      }
+      if (location.hash === "#rewards" || location.hash === "#rewards-shop") {
+        openRewardsAddress();
         return;
       }
       (linkedSections[location.hash] || (location.hash ? [] : [calendarNav])).forEach(button => button.click());
@@ -6656,9 +7067,12 @@
   }
 </script>
 <script src="site-rating.js"></script>
+<script src="notice.js"></script>
+<script src="dialogs.js"></script>
 
 <script defer src="mobile.js"></script>
 <script defer src="reminders.js"></script>
+<script defer src="rewards-notices.js"></script>
 <script src="theme.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -6674,6 +7088,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "todoListsContent",
         "postsContent",
         "creatorStatsContent",
+        "rewardsContent",
         "aiAssistantContent"
     ];
 

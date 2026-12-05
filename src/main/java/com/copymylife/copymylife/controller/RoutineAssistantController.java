@@ -5,6 +5,7 @@ import com.copymylife.copymylife.dto.AssistantChangesRequest;
 import com.copymylife.copymylife.dto.AssistantPlanRequest;
 import com.copymylife.copymylife.dto.AssistantPreferencesRequest;
 import com.copymylife.copymylife.dto.AssistantSaveRequest;
+import com.copymylife.copymylife.service.AuthAttemptLimits;
 import com.copymylife.copymylife.service.RoutineAssistantService;
 import com.copymylife.copymylife.service.UserTimeZone;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -24,10 +25,12 @@ public class RoutineAssistantController {
 
     private final RoutineAssistantService assistant;
     private final UserTimeZone userTimeZone;
+    private final AuthAttemptLimits attemptLimits;
 
-    public RoutineAssistantController(RoutineAssistantService assistant, UserTimeZone userTimeZone) {
+    public RoutineAssistantController(RoutineAssistantService assistant, UserTimeZone userTimeZone, AuthAttemptLimits attemptLimits) {
         this.assistant = assistant;
         this.userTimeZone = userTimeZone;
+        this.attemptLimits = attemptLimits;
     }
 
     @GetMapping("/preferences")
@@ -50,6 +53,8 @@ public class RoutineAssistantController {
     @PostMapping("/parse")
     public ResponseEntity<Map<String, Object>> parse(@RequestBody(required = false) Map<String, String> body,
                                                      Authentication authentication) {
+        // SEC-08: the AI-backed features are limited per member.
+        attemptLimits.beforeAiRequest(authentication.getName());
         return ResponseEntity.ok(assistant.parse(authentication.getName(), body == null ? null : body.get("text")));
     }
 
@@ -59,6 +64,7 @@ public class RoutineAssistantController {
             @RequestHeader(value = UserTimeZone.HEADER, required = false) String timeZone,
             Authentication authentication
     ) {
+        attemptLimits.beforeAiRequest(authentication.getName());
         return ResponseEntity.ok(assistant.generate(authentication.getName(), request, userTimeZone.resolve(timeZone)));
     }
 

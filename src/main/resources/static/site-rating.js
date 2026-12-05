@@ -7,11 +7,11 @@
     document.body.insertAdjacentHTML(
         "beforeend",
         `
-    <div class="site-rating-overlay" id="siteRatingAskModal">
+    <div class="site-rating-overlay" id="siteRatingAskModal" role="dialog" aria-modal="true" data-dialog aria-labelledby="siteRatingAskTitle">
       <div class="site-rating-modal">
         <div class="site-rating-icon">★</div>
 
-        <h2 class="site-rating-title">
+        <h2 class="site-rating-title" id="siteRatingAskTitle">
           Enjoying CopyMyLife?
         </h2>
 
@@ -23,7 +23,7 @@
         <div class="site-rating-actions">
           <button type="button"
                   class="site-rating-btn"
-                  id="siteRatingLaterBtn">
+                  id="siteRatingLaterBtn" data-dialog-close>
             Later
           </button>
 
@@ -36,11 +36,11 @@
       </div>
     </div>
 
-    <div class="site-rating-overlay" id="siteRatingModal">
+    <div class="site-rating-overlay" id="siteRatingModal" role="dialog" aria-modal="true" data-dialog aria-labelledby="siteRatingTitle">
       <div class="site-rating-modal">
         <div class="site-rating-icon">★</div>
 
-        <h2 class="site-rating-title">
+        <h2 class="site-rating-title" id="siteRatingTitle">
           Rate CopyMyLife
         </h2>
 
@@ -49,17 +49,17 @@
         </p>
 
         <div class="site-rating-stars" id="siteRatingStars">
-          <button type="button" class="site-rating-star" data-value="1">★</button>
-          <button type="button" class="site-rating-star" data-value="2">★</button>
-          <button type="button" class="site-rating-star" data-value="3">★</button>
-          <button type="button" class="site-rating-star" data-value="4">★</button>
-          <button type="button" class="site-rating-star" data-value="5">★</button>
+          <button type="button" class="site-rating-star" data-value="1" aria-label="1 star">★</button>
+          <button type="button" class="site-rating-star" data-value="2" aria-label="2 stars">★</button>
+          <button type="button" class="site-rating-star" data-value="3" aria-label="3 stars">★</button>
+          <button type="button" class="site-rating-star" data-value="4" aria-label="4 stars">★</button>
+          <button type="button" class="site-rating-star" data-value="5" aria-label="5 stars">★</button>
         </div>
 
         <div class="site-rating-actions">
           <button type="button"
                   class="site-rating-btn"
-                  id="siteRatingCancelBtn">
+                  id="siteRatingCancelBtn" data-dialog-close>
             Cancel
           </button>
 

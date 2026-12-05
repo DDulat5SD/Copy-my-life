@@ -7,7 +7,8 @@ const adminPages = {
     "admin-habits.html": ["habits", "Habits", "Manage users' habit libraries"],
     "admin-posts.html": ["posts", "Posts", "Edit, hide and remove posts"],
     "admin-comments.html": ["comments", "Comments", "Review and remove comments"],
-    "admin-reports.html": ["reports", "Reports", "Review community reports"]
+    "admin-reports.html": ["reports", "Reports", "Review community reports"],
+    "admin-rewards.html": ["rewards", "Rewards", "Rewards activity, members' Rewards and administrator grants"]
 };
 
 const currentFile = location.pathname.split("/").pop();
@@ -436,7 +437,8 @@ const icons = {
     comments: '<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A9 9 0 1 1 21 11.5Z"/>',
     posts: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
     categories: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><path d="M7.5 7.5h.01"/>',
-    reports: '<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 18h.01"/>'
+    reports: '<path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5M12 18h.01"/>',
+    rewards: '<path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7Z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7Z"/>'
 };
 
 const icon = name => `
@@ -465,7 +467,7 @@ function renderShell() {
     $("adminApp").innerHTML = `
         <header class="topbar">
             <a class="brand" href="admin-dashboard.html">
-                <img src="https://i.ibb.co/chRY80xC/image.png"
+                <img src="img/brand/logo-128.png"
                      alt="CopyMyLife">
                 <span>CopyMyLife</span>
             </a>
@@ -559,10 +561,16 @@ function table(headers, rows) {
                         ${headers.map(h => `<th>${h}</th>`).join("")}
                     </tr>
                 </thead>
-                <tbody>${rows.join("")}</tbody>
+                <tbody>${rows.map(row => labelCells(row, headers)).join("")}</tbody>
             </table>
         </div>
     `;
+}
+
+// R-01: each cell names its column, so a phone can show every row as a card (admin.css).
+function labelCells(row, headers) {
+    let column = 0;
+    return row.replace(/<td(?=[\s>])/g, () => `<td data-label="${safe(headers[column++] ?? "")}"`);
 }
 
 function status(value) {
@@ -580,6 +588,7 @@ function searchInput(placeholder) {
             <input class="field search"
                    id="searchInput"
                    type="search"
+                   aria-label="${safe(placeholder)}"
                    placeholder="${safe(placeholder)}">
         </div>
     `;
@@ -1092,20 +1101,20 @@ async function habitsPage() {
             <form id="createForm" class="form-row" novalidate>
                 <div class="form-group">
                     <label>User ID</label>
-                    <input id="userId" type="number" min="1"
+                    <input id="userId" aria-label="Owner user ID" type="number" min="1"
                            required class="field">
                 </div>
                 <div class="form-group">
                     <label>Title</label>
-                    <input id="title" required class="field">
+                    <input id="title" aria-label="Habit title" required class="field">
                 </div>
                 <div class="form-group">
                     <label>Description</label>
-                    <input id="description" class="field">
+                    <input id="description" aria-label="Habit description" class="field">
                 </div>
                 <div class="form-group">
                     <label>Minutes</label>
-                    <input id="duration" type="number" min="1"
+                    <input id="duration" aria-label="Duration in minutes" type="number" min="1"
                            required class="field">
                 </div>
                 <button class="action">Create habit</button>
@@ -1327,10 +1336,17 @@ function reportExcerpt(value) {
     return text.length > 140 ? text.slice(0, 140) + "…" : text;
 }
 
+// QA2-018: a member without a username has no "@name"; the report then names them "User #id" instead of
+// printing a bare "@".
+function reportUserLabel(username, id) {
+    const name = String(username ?? "").trim();
+    return name ? "@" + name : "User #" + Number(id);
+}
+
 function reportTarget(r) {
     const gone = `<span class="tag bad">Deleted</span>`;
     const hidden = r.targetHidden ? ` <span class="tag bad">${r.type === "COMMENT" ? "Removed" : "Hidden"}</span>` : "";
-    const user = `<a href="admin-profile.html?id=${Number(r.reportedUserId)}" class="admin-user-link">@${safe(r.reportedUsername)}</a>`;
+    const user = `<a href="admin-profile.html?id=${Number(r.reportedUserId)}" class="admin-user-link">${safe(reportUserLabel(r.reportedUsername, r.reportedUserId))}</a>`;
     const by = `<div class="muted">by ${user}</div>`;
 
     switch (r.type) {
@@ -1395,7 +1411,7 @@ function reportContentActions(r) {
 
 function reportDate(value) {
     const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
+    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString("en-US");
 }
 
 const REPORT_ACTIONS = {
@@ -1511,7 +1527,7 @@ async function reportsPage() {
                     <td>${safe(REPORT_TYPES[r.type] || r.type)}</td>
                     <td class="report-target">${reportTarget(r)}</td>
                     <td>
-                        <a href="admin-profile.html?id=${Number(r.reporterId)}" class="admin-user-link">@${safe(r.reporterUsername)}</a>
+                        <a href="admin-profile.html?id=${Number(r.reporterId)}" class="admin-user-link">${safe(reportUserLabel(r.reporterUsername, r.reporterId))}</a>
                     </td>
                     <td>
                         <strong>${safe(REPORT_REASONS[r.reason] || r.reason)}</strong>
@@ -1849,7 +1865,9 @@ async function boot() {
             habits: habitsPage,
             posts: postsPage,
             comments: commentsPage,
-            reports: reportsPage
+            reports: reportsPage,
+            // admin-rewards.js, loaded only by admin-rewards.html.
+            rewards: () => window.adminRewardsPage()
         };
 
         await pages[currentPage[0]]();

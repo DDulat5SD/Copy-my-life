@@ -1,0 +1,950 @@
+:root {
+  --ob-bg: linear-gradient(135deg, #F5F1FF 0%, #FDF4F9 48%, #EEF4FF 100%);
+  --ob-white: #FFFFFF;
+  --ob-navy: #15213B;
+  --ob-text: #334155;
+  --ob-gray: #617187;
+  --ob-border: #E5E2F3;
+  --ob-purple: #7C5CFA;
+  --ob-purple-dark: #6544E8;
+  --ob-purple-soft: #F1ECFF;
+  --ob-purple-line: #D9CEFE;
+  --ob-error: #C2410C;
+  --ob-error-soft: #FFF4ED;
+
+  --ob-font-head: "Manrope", system-ui, sans-serif;
+  --ob-font-body: "Inter", system-ui, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--ob-font-body);
+  background: #F7F4FF;
+  background-image: var(--ob-bg);
+  background-attachment: fixed;
+  color: var(--ob-navy);
+  line-height: 1.45;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ob-purple);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Frame ----------
+   Sized so that either step fits a 1366×768 or 1536×864 desktop window without scrolling;
+   smaller or zoomed windows simply scroll. */
+.onboarding-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px 16px;
+}
+
+.onboarding-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 12px;
+}
+
+.onboarding-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 10px;
+}
+
+.onboarding-brand-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FCE7DA, #DCE2FC);
+}
+
+.onboarding-brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.onboarding-brand-name {
+  font-family: var(--ob-font-head);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Progress: label and steps on one line, a thin bar below ---------- */
+.onboarding-progress {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 6px;
+}
+
+.onboarding-progress-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ob-purple-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.onboarding-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.onboarding-step-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ob-gray);
+}
+
+.step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ob-purple-line);
+  background: var(--ob-white);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ob-gray);
+}
+
+.onboarding-step-mark.is-current {
+  color: var(--ob-navy);
+  font-weight: 600;
+}
+
+.onboarding-step-mark.is-current .step-dot,
+.onboarding-step-mark.is-done .step-dot {
+  border-color: var(--ob-purple);
+  background: var(--ob-purple);
+  color: var(--ob-white);
+}
+
+.onboarding-step-line {
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ob-purple-line);
+}
+
+.onboarding-bar {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--ob-purple-soft);
+  overflow: hidden;
+}
+
+.onboarding-bar span {
+  display: block;
+  width: 50%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9B83FF, var(--ob-purple));
+  transition: width 0.3s ease;
+}
+
+/* ---------- Card ---------- */
+.onboarding-card {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  border-radius: 24px;
+  background: var(--ob-white);
+  box-shadow: 0 20px 50px rgba(80, 60, 160, 0.12);
+  overflow: hidden;
+}
+
+.onboarding-main {
+  padding: 22px 32px 18px;
+}
+
+.onboarding-step h1 {
+  margin-bottom: 2px;
+  font-family: var(--ob-font-head);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.onboarding-step h1:focus {
+  outline: none;
+}
+
+.onboarding-lead {
+  max-width: 620px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: var(--ob-gray);
+}
+
+/* ---------- Options ---------- */
+.option-group {
+  border: 0;
+  margin-bottom: 10px;
+}
+
+.option-group legend {
+  margin-bottom: 6px;
+  font-family: var(--ob-font-head);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.legend-note {
+  font-family: var(--ob-font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ob-gray);
+}
+
+.option-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.option-grid--wide {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1.5px solid var(--ob-border);
+  border-radius: 14px;
+  background: var(--ob-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.option-grid--wide .option-card {
+  min-height: 60px;
+  padding: 8px 12px;
+}
+
+.option-card:hover {
+  border-color: var(--ob-purple-line);
+  box-shadow: 0 6px 18px rgba(124, 92, 250, 0.1);
+}
+
+.option-card:active,
+.option-pill:active {
+  transform: scale(0.98);
+}
+
+.option-card.is-selected {
+  border-color: var(--ob-purple);
+  background: var(--ob-purple-soft);
+}
+
+.option-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ob-purple-soft);
+  color: var(--ob-purple-dark);
+}
+
+.option-grid--wide .option-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+}
+
+.option-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.option-card.is-selected .option-icon {
+  background: var(--ob-white);
+}
+
+.option-text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.option-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.option-grid--wide .option-title {
+  font-size: 15px;
+}
+
+.option-note {
+  font-size: 12.5px;
+  color: var(--ob-gray);
+  line-height: 1.3;
+}
+
+.option-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--ob-purple-line);
+  border-radius: 50%;
+  background: var(--ob-white);
+  color: transparent;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.option-card .option-check {
+  flex-shrink: 0;
+}
+
+.is-selected .option-check {
+  border-color: var(--ob-purple);
+  background: var(--ob-purple);
+  color: var(--ob-white);
+}
+
+.option-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px 0 9px;
+  border: 1.5px solid var(--ob-border);
+  border-radius: 999px;
+  background: var(--ob-white);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, transform 0.1s;
+}
+
+.option-pill:hover {
+  border-color: var(--ob-purple-line);
+}
+
+.option-pill.is-selected {
+  border-color: var(--ob-purple);
+  background: var(--ob-purple-soft);
+}
+
+/* ---------- Own entries ---------- */
+.custom-entry {
+  margin-bottom: 10px;
+}
+
+.custom-entry label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.custom-entry-row {
+  display: flex;
+  gap: 8px;
+}
+
+.custom-entry input,
+.custom-entry textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--ob-border);
+  border-radius: 11px;
+  background: #FCFBFF;
+  font-size: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.custom-entry textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.custom-entry input:focus,
+.custom-entry textarea:focus {
+  outline: none;
+  border-color: var(--ob-purple);
+  box-shadow: 0 0 0 4px rgba(124, 92, 250, 0.15);
+}
+
+.custom-entry input[aria-invalid="true"] {
+  border-color: var(--ob-error);
+}
+
+.field-hint {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--ob-gray);
+}
+
+.field-hint--count {
+  text-align: right;
+}
+
+.field-error {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ob-error);
+}
+
+.field-error--form {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--ob-error-soft);
+}
+
+.custom-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  list-style: none;
+}
+
+.custom-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  padding: 2px 2px 2px 12px;
+  border: 1.5px solid var(--ob-purple);
+  border-radius: 999px;
+  background: var(--ob-purple-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.custom-chip span {
+  overflow-wrap: anywhere;
+}
+
+.custom-chip-remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1;
+  color: var(--ob-purple-dark);
+  cursor: pointer;
+}
+
+.custom-chip-remove:hover {
+  background: var(--ob-white);
+}
+
+/* ---------- Step 2 fields ----------
+   The markup keeps the reading order (interests, own interest, profession, own profession,
+   bio), which is the order on narrow screens. Wider screens: interests and professions
+   across the panel, then the own entries beside the bio. */
+.ob-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 10px;
+}
+
+.ob-fields > .custom-entry,
+.ob-fields > .option-group {
+  margin-bottom: 0;
+}
+
+@media (min-width: 761px) {
+  .ob-fields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "interests      interests"
+      "profession     profession"
+      "interest       bio"
+      "own-profession bio";
+    column-gap: 24px;
+    row-gap: 12px;
+    align-items: start;
+  }
+
+  .ob-area-interests { grid-area: interests; }
+  .ob-area-interest { grid-area: interest; }
+  .ob-area-profession { grid-area: profession; }
+  .ob-area-own-profession { grid-area: own-profession; }
+  .ob-area-bio { grid-area: bio; }
+
+  .option-grid--interests {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.custom-entry--bio {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.custom-entry--bio textarea {
+  flex: 1;
+  min-height: 64px;
+}
+
+/* ---------- Buttons ---------- */
+.ob-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 22px;
+  border: 1.5px solid transparent;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.1s, opacity 0.15s;
+}
+
+.ob-btn:active {
+  transform: scale(0.98);
+}
+
+.ob-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ob-btn--primary {
+  background: var(--ob-purple);
+  color: var(--ob-white);
+  box-shadow: 0 8px 18px rgba(124, 92, 250, 0.26);
+}
+
+.ob-btn--primary:hover:not(:disabled) {
+  background: var(--ob-purple-dark);
+}
+
+.ob-btn--ghost {
+  border-color: var(--ob-border);
+  background: var(--ob-white);
+  color: var(--ob-text);
+}
+
+.ob-btn--ghost:hover:not(:disabled) {
+  border-color: var(--ob-purple-line);
+  background: #FAF8FF;
+}
+
+.ob-btn--soft {
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--ob-purple-soft);
+  color: var(--ob-purple-dark);
+}
+
+.ob-btn--soft:hover {
+  border-color: var(--ob-purple-line);
+}
+
+.onboarding-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #F0EDF8;
+}
+
+.onboarding-actions .ob-btn--primary {
+  min-width: 160px;
+}
+
+/* ---------- Loading / errors ---------- */
+.onboarding-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 160px;
+  font-size: 15px;
+  color: var(--ob-gray);
+}
+
+.onboarding-status--error {
+  display: block;
+  min-height: 0;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--ob-error-soft);
+  color: var(--ob-error);
+}
+
+.onboarding-status--error .onboarding-actions {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 14px;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--ob-purple-soft);
+  border-top-color: var(--ob-purple);
+  border-radius: 50%;
+  animation: ob-spin 0.8s linear infinite;
+}
+
+@keyframes ob-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Side panel ---------- */
+.onboarding-aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 214, 231, 0.9), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(205, 222, 255, 0.95), transparent 50%),
+    linear-gradient(160deg, #F3EDFF, #EEF2FF);
+}
+
+.summary-card {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 12px 28px rgba(80, 60, 160, 0.12);
+}
+
+.summary-card h2 {
+  font-family: var(--ob-font-head);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.summary-lead {
+  margin: 2px 0 8px;
+  font-size: 12.5px;
+  color: var(--ob-gray);
+}
+
+.summary-card h3 {
+  margin: 10px 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ob-purple-dark);
+}
+
+.summary-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  list-style: none;
+}
+
+.summary-list li {
+  max-width: 100%;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--ob-purple-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.summary-list .summary-empty {
+  padding: 0;
+  background: none;
+  color: var(--ob-gray);
+  font-weight: 400;
+}
+
+.aside-float {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  padding: 9px 14px;
+  border-radius: 14px;
+  background: var(--ob-white);
+  box-shadow: 0 8px 22px rgba(80, 60, 160, 0.12);
+}
+
+.aside-float--bottom {
+  align-self: flex-end;
+}
+
+.aside-float strong {
+  display: block;
+  font-size: 13px;
+}
+
+.aside-float small {
+  font-size: 11.5px;
+  color: var(--ob-gray);
+}
+
+.aside-float-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--ob-purple-soft);
+  color: var(--ob-purple-dark);
+}
+
+.aside-float-icon--green {
+  background: #E7F8EE;
+  color: #15803D;
+}
+
+/* On a short desktop window the decorative cards give way to the form. */
+@media (max-height: 760px) {
+  .aside-float {
+    display: none;
+  }
+}
+
+/* Desktop: the card fills the window below the header, both panels at full height, with
+   the step's buttons at the bottom of the form panel. Taller content still grows the card
+   and the page scrolls; nothing is cut off. */
+@media (min-width: 961px) {
+  .onboarding-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: min(100dvh, 1200px);
+    padding-bottom: 24px;
+  }
+
+  .onboarding-card {
+    flex: 1 0 auto;
+  }
+
+  .onboarding-main {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(22px, 3.5vh, 36px) 36px clamp(18px, 2.5vh, 28px);
+  }
+
+  .onboarding-step {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .onboarding-lead {
+    margin-bottom: clamp(14px, 2.4vh, 24px);
+  }
+
+  .onboarding-step > .option-group,
+  .onboarding-step > .custom-entry {
+    margin-bottom: clamp(10px, 2vh, 20px);
+  }
+
+  .onboarding-actions {
+    margin-top: auto;
+  }
+
+  .onboarding-aside {
+    gap: clamp(14px, 3vh, 28px);
+  }
+
+  /* The option cards take the panel's spare height, so the fields spread down to the
+     buttons instead of bunching at the top. Rows never go below a readable size. */
+  #stepGoals > .option-group,
+  .ob-fields,
+  .ob-area-interests {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .ob-fields {
+    display: grid;
+    grid-template-rows: minmax(min-content, 1fr) auto auto auto;
+    row-gap: clamp(12px, 2.4vh, 24px);
+    margin-bottom: clamp(10px, 2vh, 20px);
+  }
+
+  .ob-area-interests {
+    align-self: stretch;
+  }
+
+  .option-grid--wide,
+  .option-grid--interests {
+    flex: 1 0 auto;
+  }
+
+  .option-grid--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(50px, 1fr);
+  }
+
+  .option-grid--interests {
+    grid-auto-rows: minmax(40px, 1fr);
+  }
+}
+
+/* Desktop: the buttons stay in view even if a long list of own entries makes a step taller. */
+@media (min-width: 961px) {
+  .onboarding-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    padding-bottom: 6px;
+    background: var(--ob-white);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .onboarding-card {
+    grid-template-columns: 1fr;
+  }
+
+  .onboarding-aside {
+    padding: 20px;
+  }
+
+  .aside-float {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .custom-entry--bio textarea {
+    min-height: 88px;
+  }
+}
+
+@media (max-width: 640px) {
+  .onboarding-shell {
+    padding: 14px 16px 28px;
+  }
+
+  .onboarding-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .onboarding-progress {
+    width: 100%;
+  }
+
+  .onboarding-main {
+    padding: 20px 18px;
+  }
+
+  .onboarding-step h1 {
+    font-size: 24px;
+  }
+
+  .option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .option-grid--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .option-card {
+    gap: 8px;
+  }
+
+  .onboarding-actions {
+    flex-direction: column-reverse;
+  }
+
+  .onboarding-actions .ob-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

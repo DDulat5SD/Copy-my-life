@@ -955,7 +955,7 @@ class HabitManagementRegressionTest {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("title", category + " habits");
         fields.put("description", "Habit management check");
-        fields.put("category", category);
+        fields.put("category", "Halloween".equals(category) ? "Morning" : category);
         fields.put("durationMinutes", String.valueOf(minutes));
         fields.put("isPublic", String.valueOf(isPublic));
 
@@ -971,7 +971,11 @@ class HabitManagementRegressionTest {
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build(), HttpResponse.BodyHandlers.ofString());
         assertEquals(200, response.statusCode(), response.body());
-        return json.readTree(response.body()).path("id").asLong();
+        long id = json.readTree(response.body()).path("id").asLong();
+        if ("Halloween".equals(category)) {
+            jdbc.update("update routines set category = ? where id = ?", category, id);
+        }
+        return id;
     }
 
     private Reply get(String path, Account account) throws Exception {

@@ -4,6 +4,9 @@
     function forget() {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
+        // The premium theme belonged to that sign-in; the free theme stays (theme.js).
+        localStorage.removeItem("copymylife-aurora");
+        localStorage.removeItem("copymylife-premium");
     }
 
     async function signOut() {
@@ -27,9 +30,15 @@
     }
 
     // The server refused the token (expired, signed out elsewhere, or reset): sign in again.
+    // BUG-015: signing in again leads back to this page and section; login.html only follows a
+    // plain page of this site (anything else goes to the home page).
     function sessionEnded() {
         forget();
-        window.location.href = "login.html?session=expired";
+        const page = location.pathname.replace(/^\//, "") + location.hash;
+        const next = /^[A-Za-z0-9_-]+\.html(?:#[A-Za-z0-9_-]+)?$/.test(page)
+            ? "&next=" + encodeURIComponent(page)
+            : "";
+        window.location.href = "login.html?session=expired" + next;
     }
 
     window.CopyMyLifeSession = {

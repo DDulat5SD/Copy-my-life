@@ -30,15 +30,18 @@ public class FriendshipService {
     private final FriendshipRepository friendshipRepository;
     private final UserRepository userRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final CosmeticsService cosmeticsService;
 
     public FriendshipService(
             FriendshipRepository friendshipRepository,
             UserRepository userRepository,
-            JdbcTemplate jdbcTemplate
+            JdbcTemplate jdbcTemplate,
+            CosmeticsService cosmeticsService
     ) {
         this.friendshipRepository = friendshipRepository;
         this.userRepository = userRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.cosmeticsService = cosmeticsService;
     }
 
     @Transactional
@@ -198,6 +201,8 @@ public class FriendshipService {
             );
         }
 
+        cosmeticsService.attach(responses, FriendRequestResponse::getUserId, FriendRequestResponse::setCosmetics);
+
         return responses;
     }
 
@@ -227,6 +232,8 @@ public class FriendshipService {
                     )
             );
         }
+
+        cosmeticsService.attach(responses, FriendRequestResponse::getUserId, FriendRequestResponse::setCosmetics);
 
         return responses;
     }
@@ -269,6 +276,8 @@ public class FriendshipService {
                     )
             );
         }
+
+        cosmeticsService.attach(responses, FriendResponse::getUserId, FriendResponse::setCosmetics);
 
         return responses;
     }
@@ -390,6 +399,7 @@ public class FriendshipService {
         response.setInterests(user.getInterests());
         response.setGoals(user.getGoals());
         response.setAvatarUrl(user.getAvatarUrl());
+        response.setCosmetics(cosmeticsService.forUser(user.getId()));
 
         return response;
     }

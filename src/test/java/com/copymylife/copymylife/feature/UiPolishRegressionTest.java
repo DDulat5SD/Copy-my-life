@@ -181,7 +181,9 @@ class UiPolishRegressionTest {
             }
         }
         assertEquals(List.of(), problems);
-        assertEquals("https://i.ibb.co/chRY80xC/image.png", page("brand1280").path("main").path("imageSrc").asString());
+        // PERF-04: the site's own logo is served by the site itself now.
+        assertTrue(page("brand1280").path("main").path("imageSrc").asString().endsWith("img/brand/logo-128.png"),
+                page("brand1280").path("main").toString());
     }
 
     @Test
@@ -271,7 +273,7 @@ class UiPolishRegressionTest {
         assertEquals("", down.path("email").asString(), down.toString());
 
         JsonNode created = page("signUpSuccess");
-        assertTrue(created.path("url").asString().endsWith("/main.html"), created.toString());
+        assertTrue(created.path("url").asString().endsWith("/onboarding.html"), "a new account starts the setup " + created);
         assertTrue(created.path("hasToken").asBoolean(), created.toString());
     }
 
@@ -520,9 +522,11 @@ class UiPolishRegressionTest {
     @Test
     void halloweenRatingShowsTheRealAverage() {
         JsonNode featured = page("halloweenCards").path("cards").get(0);
-        assertEquals(String.format(java.util.Locale.ROOT, "%.1f", billyBuiltIn.path("averageRating").asDouble()),
+        // D-05: an unrated routine says "No ratings yet" instead of "0.0 (0)".
+        boolean rated = billyBuiltIn.path("ratingCount").asLong() > 0;
+        assertEquals(rated ? String.format(java.util.Locale.ROOT, "%.1f", billyBuiltIn.path("averageRating").asDouble()) : "No ratings yet",
                 featured.path("ratingValue").asString(), featured.toString());
-        assertEquals("(" + billyBuiltIn.path("ratingCount").asLong() + ")", featured.path("ratingCount").asString(),
+        assertEquals(rated ? "(" + billyBuiltIn.path("ratingCount").asLong() + ")" : "", featured.path("ratingCount").asString(),
                 featured.toString());
     }
 
@@ -539,7 +543,9 @@ class UiPolishRegressionTest {
         JsonNode detail = page("halloweenDetail");
         assertTrue(detail.path("liked").asBoolean(), detail.toString());
         assertTrue(detail.path("saved").asBoolean(), detail.toString());
-        assertEquals(String.format(java.util.Locale.ROOT, "%.1f", billyBuiltIn.path("averageRating").asDouble()),
+        assertEquals(billyBuiltIn.path("ratingCount").asLong() > 0
+                        ? String.format(java.util.Locale.ROOT, "%.1f", billyBuiltIn.path("averageRating").asDouble())
+                        : "No ratings yet",
                 detail.path("ratingAverage").asString(), detail.toString());
         assertTrue(detail.path("ratingInput").asBoolean(), detail.toString());
     }

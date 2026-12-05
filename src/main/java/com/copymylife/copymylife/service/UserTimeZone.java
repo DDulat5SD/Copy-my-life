@@ -7,6 +7,7 @@ import java.time.DateTimeException;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.Optional;
 
 // Decides which calendar day a user is in. The browser sends its IANA zone in the
 // X-Time-Zone header; a missing or unknown zone falls back to the configured one,
@@ -25,15 +26,24 @@ public class UserTimeZone {
     }
 
     public ZoneId resolve(String zone) {
+        return parse(zone).orElse(fallback);
+    }
+
+    // The zone the browser named, when it named a valid one; empty for a missing or unknown zone.
+    public Optional<ZoneId> parse(String zone) {
         if (zone == null || zone.isBlank() || zone.length() > 64) {
-            return fallback;
+            return Optional.empty();
         }
 
         try {
-            return ZoneId.of(zone.trim());
+            return Optional.of(ZoneId.of(zone.trim()));
         } catch (DateTimeException exception) {
-            return fallback;
+            return Optional.empty();
         }
+    }
+
+    public ZoneId fallback() {
+        return fallback;
     }
 
     // The user's calendar day at a moment.
