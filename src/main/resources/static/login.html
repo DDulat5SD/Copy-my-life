@@ -147,6 +147,10 @@
     loginForm.addEventListener("submit", async function(e) {
       e.preventDefault();
 
+      // A message from an earlier attempt must not stay beside the new field errors.
+      loginError.hidden = true;
+      loginError.textContent = "";
+
       const emailValid = validateEmail();
       const passwordValid = validatePassword();
 
