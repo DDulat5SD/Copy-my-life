@@ -1,5 +1,7 @@
 # One-time baseline synchronisation with production (Week 13)
 
+> **Historical document (written for baseline `1fbd518`).** Its counts of "12 intentional differences" describe that baseline. When the application source of this repository was compared again with the production repository's `main` (`a69a8e2`) on 2026-12-06, only ten Halloween cover images (production only) and `ai/README.md` differed in `src`, `ai` and `db`. See [operations/OPERATIONS.md](operations/OPERATIONS.md).
+
 > **This is not a bug fix and not a new feature.** It is a one-time baseline alignment that brings this repository's application code up to the version that production already runs. It needs explicit team approval and review under the code freeze (in effect from 2026-12-05).
 
 ## Why the repositories differed
