@@ -23,6 +23,7 @@ ACCESS_RULES = [
     (None, r"/admin-api/.*", "Administrator"),
     (None, r"/reports(/.*)?", "Signed in (role USER)"),
     ("GET", r"/users", "Administrator"),
+    ("GET", r"/[^/]+\.(html|css|js)", "Public (page or asset)"),
     (None, r"/auth/.*", "Public"),
     (None, r"/site-stats", "Public"),
     (None, r"/top-routines", "Public"),
