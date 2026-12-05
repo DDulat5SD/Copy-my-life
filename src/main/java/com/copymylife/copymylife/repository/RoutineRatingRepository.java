@@ -2,6 +2,7 @@ package com.copymylife.copymylife.repository;
 
 import com.copymylife.copymylife.model.RoutineRating;
 import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -61,4 +62,13 @@ public interface RoutineRatingRepository extends JpaRepository<RoutineRating, Lo
             @Param("routineId") Long routineId,
             @Param("from") LocalDateTime from
     );
+
+    // The same rules as countRecentRatings and getRecentAverageRating, for every routine at once,
+    // as [routine id, count, average] rows.
+    @Query("""
+            SELECT r.routine.id, COUNT(r), AVG(r.value) FROM RoutineRating r
+            WHERE r.updatedAt >= :from OR r.updatedAt IS NULL
+            GROUP BY r.routine.id
+            """)
+    List<Object[]> recentRatingsByRoutine(@Param("from") LocalDateTime from);
 }

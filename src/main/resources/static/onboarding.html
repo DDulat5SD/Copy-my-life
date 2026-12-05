@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Set up your CopyMyLife profile in two short steps.">
+  <title>Welcome — CopyMyLife</title>
+  <script src="session.js"></script>
+  <script src="profile-options.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="onboarding.css">
+</head>
+<body>
+  <main class="onboarding-page">
+    <div class="onboarding-shell">
+
+      <header class="onboarding-top">
+        <a href="main.html" class="onboarding-brand">
+          <span class="onboarding-brand-icon">
+            <img src="img/brand/logo-128.png" alt="" onerror="this.hidden = true">
+          </span>
+          <span class="onboarding-brand-name">CopyMyLife</span>
+        </a>
+
+        <div class="onboarding-progress">
+          <p class="onboarding-progress-label" id="progressLabel">Step 1 of 2</p>
+          <ol class="onboarding-steps" aria-labelledby="progressLabel">
+            <li class="onboarding-step-mark is-current" data-step-mark="1" aria-current="step">
+              <span class="step-dot" aria-hidden="true">1</span>
+              <span class="step-name">Your goals</span>
+            </li>
+            <li class="onboarding-step-line" aria-hidden="true"></li>
+            <li class="onboarding-step-mark" data-step-mark="2">
+              <span class="step-dot" aria-hidden="true">2</span>
+              <span class="step-name">Personalize</span>
+            </li>
+          </ol>
+          <div class="onboarding-bar" aria-hidden="true"><span id="progressFill"></span></div>
+        </div>
+      </header>
+
+      <div class="onboarding-card">
+        <section class="onboarding-main">
+
+          <div id="onboardingLoading" class="onboarding-status" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            Getting your profile ready…
+          </div>
+
+          <div id="onboardingLoadError" class="onboarding-status onboarding-status--error" role="alert" hidden>
+            <p id="onboardingLoadErrorText">We couldn't load your profile.</p>
+            <div class="onboarding-actions">
+              <button type="button" class="ob-btn ob-btn--ghost" data-skip>Skip for now</button>
+              <button type="button" class="ob-btn ob-btn--primary" id="retryLoadBtn">Try again</button>
+            </div>
+          </div>
+
+          <!-- Step 1 -->
+          <form id="stepGoals" class="onboarding-step" aria-labelledby="goalsHeading" novalidate hidden>
+            <h1 id="goalsHeading" tabindex="-1">Welcome to CopyMyLife</h1>
+            <p class="onboarding-lead">
+              What would you like to work on? Pick as many goals as you like — we'll use them to suggest routines.
+            </p>
+
+            <fieldset class="option-group">
+              <legend class="sr-only">Choose your goals</legend>
+              <div class="option-grid option-grid--wide" id="goalOptions"></div>
+            </fieldset>
+
+            <div class="custom-entry">
+              <label for="customGoal">Add your own goal</label>
+              <div class="custom-entry-row">
+                <input type="text" id="customGoal" maxlength="80" placeholder="e.g. Run a 5K" autocomplete="off"
+                       aria-describedby="goalsHint goalsError">
+                <button type="button" class="ob-btn ob-btn--soft" data-add="goals">Add</button>
+              </div>
+              <p class="field-hint" id="goalsHint">Press Enter to add. Separate several goals with commas.</p>
+              <ul class="custom-list" id="goalCustomList" aria-label="Your own goals"></ul>
+              <p class="field-error" id="goalsError" role="alert" hidden></p>
+            </div>
+
+            <div class="onboarding-actions">
+              <button type="button" class="ob-btn ob-btn--ghost" data-skip>Skip for now</button>
+              <button type="submit" class="ob-btn ob-btn--primary" id="continueBtn">
+                Continue
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <!-- Step 2 -->
+          <form id="stepPersonalize" class="onboarding-step" aria-labelledby="personalizeHeading" novalidate hidden>
+            <h1 id="personalizeHeading" tabindex="-1">Personalize your experience</h1>
+            <p class="onboarding-lead">Tell us a little about yourself. You can change all of this later in your profile.</p>
+
+            <!-- Desktop: interests, then professions, then own entries beside the bio (onboarding.css). -->
+            <div class="ob-fields">
+              <fieldset class="option-group ob-area-interests">
+                <legend>Interests</legend>
+                <div class="option-grid option-grid--interests" id="interestOptions"></div>
+              </fieldset>
+
+              <div class="custom-entry ob-area-interest">
+                <label for="customInterest">Add your own interest</label>
+                <div class="custom-entry-row">
+                  <input type="text" id="customInterest" maxlength="60" placeholder="e.g. Photography" autocomplete="off"
+                         aria-describedby="interestsError">
+                  <button type="button" class="ob-btn ob-btn--soft" data-add="interests">Add</button>
+                </div>
+                <ul class="custom-list" id="interestCustomList" aria-label="Your own interests"></ul>
+                <p class="field-error" id="interestsError" role="alert" hidden></p>
+              </div>
+
+              <fieldset class="option-group ob-area-profession">
+                <legend>Profession <span class="legend-note">(choose one or more)</span></legend>
+                <div class="option-pills" id="professionOptions"></div>
+              </fieldset>
+
+              <div class="custom-entry ob-area-own-profession">
+                <label for="customProfession">Add your own profession</label>
+                <div class="custom-entry-row">
+                  <input type="text" id="customProfession" maxlength="60" placeholder="e.g. Nurse" autocomplete="off"
+                         aria-describedby="professionsError">
+                  <button type="button" class="ob-btn ob-btn--soft" data-add="professions">Add</button>
+                </div>
+                <ul class="custom-list" id="professionCustomList" aria-label="Your own professions"></ul>
+                <p class="field-error" id="professionsError" role="alert" hidden></p>
+              </div>
+
+              <div class="custom-entry custom-entry--bio ob-area-bio">
+                <label for="onboardingBio">Bio</label>
+                <textarea id="onboardingBio" maxlength="500" rows="3"
+                          placeholder="A sentence or two about you and what you're working towards."
+                          aria-describedby="bioCount"></textarea>
+                <p class="field-hint field-hint--count" id="bioCount">0 / 500</p>
+              </div>
+            </div>
+
+            <p class="field-error field-error--form" id="saveError" role="alert" hidden></p>
+
+            <div class="onboarding-actions">
+              <button type="button" class="ob-btn ob-btn--ghost" id="backBtn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back
+              </button>
+              <button type="submit" class="ob-btn ob-btn--primary" id="finishBtn">Finish setup</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="onboarding-aside" aria-labelledby="summaryHeading">
+          <div class="aside-float aside-float--top" aria-hidden="true">
+            <span class="aside-float-icon">☀</span>
+            <span><strong>Morning routine</strong><small>7:00–9:00 · 4 habits</small></span>
+          </div>
+
+          <div class="summary-card">
+            <h2 id="summaryHeading">Your CopyMyLife</h2>
+            <p class="summary-lead">We'll shape your feed and suggestions around what you pick.</p>
+
+            <h3>Goals</h3>
+            <ul class="summary-list" id="summaryGoals"></ul>
+
+            <h3>Interests</h3>
+            <ul class="summary-list" id="summaryInterests"></ul>
+
+            <h3>Profession</h3>
+            <ul class="summary-list" id="summaryProfessions"></ul>
+          </div>
+
+          <div class="aside-float aside-float--bottom" aria-hidden="true">
+            <span class="aside-float-icon aside-float-icon--green">✓</span>
+            <span><strong>Read 30 min</strong><small>Daily goal completed</small></span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const token = localStorage.getItem("token");
+      const Options = window.CopyMyLifeProfileOptions;
+
+      if (!token) {
+        location.replace("login.html");
+        return;
+      }
+
+      const ICONS = {
+        "Be more productive": '<path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/>',
+        "Get healthier": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+        "Study better": '<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c2.5 2 7.5 2 10 0v-5"/>',
+        "Sleep earlier": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+        "Feel less stressed": '<path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l7-7"/>',
+        "Build discipline": '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/>',
+        "Improve focus": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/>',
+        "Exercise regularly": '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+        "Read more books": '<path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5zM20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/>',
+        "Manage time better": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+        "Fitness": '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',
+        "Learning": '<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c2.5 2 7.5 2 10 0v-5"/>',
+        "Productivity": '<path d="M4 12l5 5L20 6"/>',
+        "Wellness": '<path d="M5 19c0-8 6-13 14-14-1 8-6 14-14 14z"/><path d="M5 19l7-7"/>',
+        "Career": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2"/>',
+        "Creativity": '<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5L12 3z"/>',
+        "Reading": '<path d="M4 5c2-1 5-1 7 0v14c-2-1-5-1-7 0V5zM20 5c-2-1-5-1-7 0v14c2-1 5-1 7 0V5z"/>',
+        "Sleep": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+        "Technology": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+        "Business": '<path d="M3 20h18M6 16v-4M11 16V8M16 16v-6"/>',
+        "Music": '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+        "Sports": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+      };
+
+      const GOAL_NOTES = {
+        "Be more productive": "Get more done with less stress",
+        "Get healthier": "Move more and eat better",
+        "Study better": "Focus and remember more",
+        "Sleep earlier": "Wind down and wake up rested",
+        "Feel less stressed": "Find calm in every day",
+        "Build discipline": "Stick to what you plan",
+        "Improve focus": "Do deep work, skip distractions",
+        "Exercise regularly": "Make movement a habit",
+        "Read more books": "Read a little every day",
+        "Manage time better": "Plan days that work for you"
+      };
+
+      const LIMIT_FIELD = {goals: "goals", interests: "interests", professions: "profession"};
+      const LABELS = {goals: "Goals", interests: "Interests", professions: "Profession"};
+
+      const groups = {
+        goals: {presets: Options.presets.goals, grid: "goalOptions", custom: "goalCustomList", input: "customGoal", error: "goalsError"},
+        interests: {presets: Options.presets.interests, grid: "interestOptions", custom: "interestCustomList", input: "customInterest", error: "interestsError"},
+        professions: {presets: Options.presets.professions, grid: "professionOptions", custom: "professionCustomList", input: "customProfession", error: "professionsError", pills: true}
+      };
+
+      const SUMMARY = {goals: "summaryGoals", interests: "summaryInterests", professions: "summaryProfessions"};
+
+      // Everything picked so far; going Back and forth keeps it.
+      const state = {goals: [], interests: [], professions: []};
+
+      const stepGoals = document.getElementById("stepGoals");
+      const stepPersonalize = document.getElementById("stepPersonalize");
+      const bio = document.getElementById("onboardingBio");
+      const bioCount = document.getElementById("bioCount");
+      const saveError = document.getElementById("saveError");
+      const finishBtn = document.getElementById("finishBtn");
+      let saving = false;
+      let currentStep = 1;
+
+      function svg(paths) {
+        return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"'
+          + ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+      }
+
+      const CHECK = '<span class="option-check" aria-hidden="true">'
+        + '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"'
+        + ' stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>';
+
+      function showError(name, message) {
+        const element = document.getElementById(groups[name].error);
+        element.textContent = message || "";
+        element.hidden = !message;
+        document.getElementById(groups[name].input).setAttribute("aria-invalid", String(Boolean(message)));
+      }
+
+      // Adds entries only while the stored text stays within the server's limit.
+      function tryAdd(name, entries) {
+        const list = state[name].slice();
+        entries.forEach(function (entry) {
+          if (!Options.has(list, entry)) list.push(entry);
+        });
+
+        const max = Options.limits[LIMIT_FIELD[name]];
+        if (Options.join(list).length > max) {
+          showError(name, LABELS[name] + " can be at most " + max + " characters in total. Remove something first.");
+          return false;
+        }
+
+        state[name] = list;
+        showError(name, "");
+        render(name);
+        return true;
+      }
+
+      function remove(name, entry) {
+        state[name] = state[name].filter(item => Options.key(item) !== Options.key(entry));
+        showError(name, "");
+        render(name);
+      }
+
+      function buildOptions(name) {
+        const group = groups[name];
+        const grid = document.getElementById(group.grid);
+
+        group.presets.forEach(function (preset) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = group.pills ? "option-pill" : "option-card";
+          button.dataset.option = preset;
+          button.setAttribute("aria-pressed", "false");
+
+          if (group.pills) {
+            button.innerHTML = CHECK + '<span class="option-title"></span>';
+          } else {
+            button.innerHTML = '<span class="option-icon">' + svg(ICONS[preset] || "") + "</span>"
+              + '<span class="option-text"><span class="option-title"></span>'
+              + (GOAL_NOTES[preset] ? '<span class="option-note"></span>' : "") + "</span>" + CHECK;
+            if (GOAL_NOTES[preset]) button.querySelector(".option-note").textContent = GOAL_NOTES[preset];
+          }
+          button.querySelector(".option-title").textContent = preset;
+
+          button.addEventListener("click", function () {
+            if (Options.has(state[name], preset)) {
+              remove(name, preset);
+            } else {
+              tryAdd(name, [preset]);
+            }
+          });
+
+          grid.appendChild(button);
+        });
+
+        const input = document.getElementById(group.input);
+        const addButton = document.querySelector('[data-add="' + name + '"]');
+
+        function addTyped() {
+          const entries = Options.split(input.value, group.presets);
+          if (!entries.length) {
+            showError(name, "Type something to add first.");
+            input.focus();
+            return;
+          }
+          if (tryAdd(name, entries)) {
+            input.value = "";
+          }
+          input.focus();
+        }
+
+        addButton.addEventListener("click", addTyped);
+        input.addEventListener("keydown", function (event) {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            addTyped();
+          }
+        });
+      }
+
+      function render(name) {
+        const group = groups[name];
+        const selected = state[name];
+
+        document.querySelectorAll("#" + group.grid + " [data-option]").forEach(function (button) {
+          const on = Options.has(selected, button.dataset.option);
+          button.setAttribute("aria-pressed", String(on));
+          button.classList.toggle("is-selected", on);
+        });
+
+        const custom = selected.filter(entry => !Options.has(group.presets, entry));
+        const list = document.getElementById(group.custom);
+        list.replaceChildren();
+        custom.forEach(function (entry) {
+          const item = document.createElement("li");
+          item.className = "custom-chip";
+          const label = document.createElement("span");
+          label.textContent = entry;
+          const removeButton = document.createElement("button");
+          removeButton.type = "button";
+          removeButton.className = "custom-chip-remove";
+          removeButton.setAttribute("aria-label", "Remove " + entry);
+          removeButton.textContent = "×";
+          removeButton.addEventListener("click", function () {
+            remove(name, entry);
+            document.getElementById(group.input).focus();
+          });
+          item.append(label, removeButton);
+          list.appendChild(item);
+        });
+        list.hidden = custom.length === 0;
+
+        const summary = document.getElementById(SUMMARY[name]);
+        summary.replaceChildren();
+        if (!selected.length) {
+          const empty = document.createElement("li");
+          empty.className = "summary-empty";
+          empty.textContent = "Nothing picked yet";
+          summary.appendChild(empty);
+        }
+        selected.forEach(function (entry) {
+          const item = document.createElement("li");
+          item.textContent = entry;
+          summary.appendChild(item);
+        });
+      }
+
+      function updateBioCount() {
+        bioCount.textContent = bio.value.length + " / " + Options.limits.bio;
+      }
+
+      function showStep(step, focus) {
+        currentStep = step;
+        stepGoals.hidden = step !== 1;
+        stepPersonalize.hidden = step !== 2;
+
+        document.getElementById("progressLabel").textContent = "Step " + step + " of 2";
+        document.getElementById("progressFill").style.width = step === 1 ? "50%" : "100%";
+        document.querySelectorAll("[data-step-mark]").forEach(function (mark) {
+          const number = Number(mark.dataset.stepMark);
+          mark.classList.toggle("is-current", number === step);
+          mark.classList.toggle("is-done", number < step);
+          if (number === step) mark.setAttribute("aria-current", "step");
+          else mark.removeAttribute("aria-current");
+        });
+
+        if (focus) {
+          document.getElementById(step === 1 ? "goalsHeading" : "personalizeHeading").focus();
+          window.scrollTo({top: 0});
+        }
+      }
+
+      // Continue and Back are also browser history steps, so the browser's Back button agrees.
+      stepGoals.addEventListener("submit", function (event) {
+        event.preventDefault();
+        history.pushState({onboardingStep: 2}, "", "#personalize");
+        showStep(2, true);
+      });
+
+      document.getElementById("backBtn").addEventListener("click", function () {
+        if (history.state && history.state.onboardingStep === 2) {
+          history.back();
+        } else {
+          history.replaceState(null, "", location.pathname);
+          showStep(1, true);
+        }
+      });
+
+      window.addEventListener("popstate", function () {
+        if (!saving) showStep(location.hash === "#personalize" ? 2 : 1, true);
+      });
+
+      // Skipping leaves the new account as it is; the profile can be filled in later.
+      document.querySelectorAll("[data-skip]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          if (!saving) location.href = "main.html";
+        });
+      });
+
+      bio.addEventListener("input", updateBioCount);
+
+      function showSaveError(message) {
+        saveError.textContent = message || "";
+        saveError.hidden = !message;
+      }
+
+      async function readMe() {
+        const response = await fetch("/users/me", {headers: {"Authorization": "Bearer " + token}});
+        if (response.status === 401 || response.status === 403) {
+          CopyMyLifeSession.sessionEnded();
+          throw new Error("Your session has ended.");
+        }
+        if (!response.ok) {
+          throw new Error("We couldn't load your profile. Please try again.");
+        }
+        return response.json();
+      }
+
+      stepPersonalize.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (saving) return;
+
+        const bioText = bio.value.trim();
+        if (bioText.length > Options.limits.bio) {
+          showSaveError("Your bio can be at most " + Options.limits.bio + " characters.");
+          bio.focus();
+          return;
+        }
+
+        saving = true;
+        showSaveError("");
+        finishBtn.disabled = true;
+        document.getElementById("backBtn").disabled = true;
+        finishBtn.textContent = "Saving…";
+        stepPersonalize.setAttribute("aria-busy", "true");
+
+        try {
+          // The update replaces every field, so start from the profile as it is now and
+          // change only what this page asks for.
+          const me = await readMe();
+
+          const response = await fetch("/users/me", {
+            method: "PUT",
+            headers: {"Content-Type": "application/json", "Authorization": "Bearer " + token},
+            body: JSON.stringify({
+              name: me.name,
+              username: me.username || "",
+              avatarUrl: me.avatarUrl || null,
+              profession: Options.join(state.professions) || null,
+              bio: bioText,
+              interests: Options.join(state.interests),
+              goals: Options.join(state.goals)
+            })
+          });
+
+          if (response.status === 401 || response.status === 403) {
+            CopyMyLifeSession.sessionEnded();
+            return;
+          }
+
+          if (!response.ok) {
+            const body = await response.json().catch(() => null);
+            throw new Error(body && body.message ? body.message : "Your profile could not be saved. Please try again.");
+          }
+
+          location.replace("profile.html");
+        } catch (error) {
+          saving = false;
+          showSaveError(error instanceof TypeError
+            ? "We couldn't reach the server. Check your connection and try again."
+            : error.message);
+          finishBtn.disabled = false;
+          document.getElementById("backBtn").disabled = false;
+          finishBtn.textContent = "Finish setup";
+          stepPersonalize.removeAttribute("aria-busy");
+        }
+      });
+
+      Object.keys(groups).forEach(buildOptions);
+
+      async function start() {
+        const loading = document.getElementById("onboardingLoading");
+        const loadError = document.getElementById("onboardingLoadError");
+        loading.hidden = false;
+        loadError.hidden = true;
+
+        try {
+          // Start from whatever the profile already holds, so nothing is lost.
+          const me = await readMe();
+          state.goals = Options.split(me.goals, Options.presets.goals);
+          state.interests = Options.split(me.interests, Options.presets.interests);
+          state.professions = Options.split(me.profession, Options.presets.professions);
+          bio.value = me.bio || "";
+        } catch (error) {
+          loading.hidden = true;
+          document.getElementById("onboardingLoadErrorText").textContent = error instanceof TypeError
+            ? "We couldn't reach the server. Check your connection and try again."
+            : error.message;
+          loadError.hidden = false;
+          return;
+        }
+
+        loading.hidden = true;
+        Object.keys(groups).forEach(render);
+        updateBioCount();
+        showStep(location.hash === "#personalize" ? 2 : 1, false);
+      }
+
+      document.getElementById("retryLoadBtn").addEventListener("click", start);
+      start();
+    })();
+  </script>
+  <script src="theme.js"></script>
+</body>
+</html>

@@ -133,7 +133,9 @@ class AdminContentManagementRegressionTest {
 
     @Test
     void aRoutineKeepsACategoryTheListNoLongerOffers() throws Exception {
-        long routine = routine(owner, "Spooky one", 30, true, "Halloween");
+        // A member now picks from the list (I-03), so an older routine's category is stored directly.
+        long routine = routine(owner, "Spooky one", 30, true, "Morning");
+        jdbc.update("update routines set category = 'Halloween' where id = ?", routine);
         JsonNode edited = admin("PUT", "/admin-api/routines/" + routine, edit("Spooky, edited", "", "Halloween"));
         assertEquals("Halloween", edited.path("category").asString(), edited.toString());
     }

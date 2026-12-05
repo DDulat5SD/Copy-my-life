@@ -682,7 +682,8 @@ class LikeAndCommentRegressionTest {
 
         JsonNode ended = page("sessionEndedLike");
         assertTrue(ended.path("path").asString().endsWith("/login.html"), ended.toString());
-        assertEquals("?session=expired", ended.path("search").asString());
+        // BUG-015: the sign-in page is told which page to come back to (a plain page of this site).
+        assertEquals("?session=expired&next=posts.html", ended.path("search").asString());
         assertEquals(0, stored("leavingLikes"), "nothing was liked without a session");
 
         JsonNode routineGuest = page("routineGuest");

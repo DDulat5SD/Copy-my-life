@@ -1,0 +1,551 @@
+/* Rewards 1.0: equipped cosmetics beside a member's avatar and name (user-cosmetics.js).
+   Each one only adds to what a page already draws: the frame is a box-shadow ring, so avatars
+   keep their size and nothing moves; the badge is sized from the name it follows; the animated
+   name keeps its text, font and colour and only sweeps a highlight across it.
+   This file carries its own colours for Original, Autumn, Dark and Aurora, so
+   scripts/generate_dark_theme.py leaves it out. */
+
+:root {
+  --cml-neon: #0FB5D8;
+  --cml-neon-halo: rgba(139, 92, 246, 0.5);
+  --cml-neon-glow: rgba(15, 181, 216, 0.45);
+  --cml-shine: #8B5CF6;
+}
+
+html[data-theme="autumn"] {
+  --cml-shine: #D9782A;
+}
+
+html[data-theme="dark"] {
+  --cml-neon: #29E4FF;
+  --cml-neon-glow: rgba(41, 228, 255, 0.55);
+  --cml-shine: #B4A6FF;
+}
+
+html[data-theme="aurora"] {
+  --cml-neon: #5EEAD4;
+  --cml-neon-halo: rgba(167, 139, 250, 0.55);
+  --cml-neon-glow: rgba(94, 234, 212, 0.5);
+  --cml-shine: #8BF0E0;
+}
+
+/* Neon Profile Frame. Pages give avatars their own shadows, so this one has to win. */
+.cml-frame-neon {
+  box-shadow:
+      0 0 0 2px var(--cml-neon),
+      0 0 0 4px var(--cml-neon-halo),
+      0 0 12px 2px var(--cml-neon-glow) !important;
+}
+
+/* A name with a badge. Where names wrap, the badge simply follows the last word. Where a
+   page keeps a name on one shortened line, the two share a row in which only the name is
+   shortened, so the badge always shows. */
+.cp-author__name > .cml-named,
+.person-name > .cml-named {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  vertical-align: bottom;
+}
+
+.cp-author__name > .cml-named > .cml-name,
+.person-name > .cml-named > .cml-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Elite Badge: a gold Rewards mark, not a verified tick. The word comes from CSS, so the
+   name element's text stays the member's name. */
+.cml-badge {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.14em 0.55em;
+  border-radius: 999px;
+  font-size: max(10px, 0.62em);
+  font-weight: 800;
+  font-style: normal;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+  flex: none;
+}
+
+.cml-badge-elite {
+  background: linear-gradient(135deg, #F6C453, #D98B12);
+  color: #3A2400;
+  -webkit-text-fill-color: #3A2400;
+}
+
+.cml-badge-elite::before {
+  content: "Elite";
+}
+
+/* Animated Username: a highlight passes over the name now and then. */
+.cml-name-animated {
+  background-image: linear-gradient(100deg, currentColor 0 42%, var(--cml-shine) 50%, currentColor 58% 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: cml-name-shine 5s ease-in-out infinite;
+}
+
+@keyframes cml-name-shine {
+  0%, 20% {
+    background-position: 100% 0;
+  }
+  70%, 100% {
+    background-position: 0 0;
+  }
+}
+
+/* Without motion the highlight rests in the middle of the name. */
+@media (prefers-reduced-motion: reduce) {
+  .cml-name-animated {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+/* ============================================================
+   Rewards 2.0: five more frames, badges and username effects, and the profile backgrounds.
+   Frames stay box-shadow rings (plus an outline for the Frost and Galaxy details), so no
+   avatar changes size. A ring is !important (pages give avatars their own shadows) and an
+   !important value beats any animation, so the glowing frames animate a drop-shadow filter
+   instead. Animations are slow, touch only filters, colours or a background position, and
+   all stop under prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --cml-grad-a: #7C3AED;
+  --cml-grad-b: #DB2777;
+  --cml-grad-c: #EA580C;
+  --cml-holo: #0EA5E9, #8B5CF6, #EC4899, #D97706, #10B981, #0EA5E9;
+  --cml-cosmic-a: #1E1B4B;
+  --cml-cosmic-b: #6D28D9;
+  --cml-cosmic-c: #2563EB;
+  --cml-gold-deep: #A16207;
+  --cml-gold-light: #FDE68A;
+  --cml-gold-star: #D97706;
+  /* The Frost dashes and Galaxy stars around the ring: coloured on light pages, white on dark. */
+  --cml-frost-dash: #38BDF8;
+  --cml-galaxy-stars: #8B5CF6;
+}
+
+html[data-theme="sakura"] {
+  --cml-shine: #DB2777;
+}
+
+/* The premium dark themes take the Dark colours; their own accents where they differ. */
+html[data-theme="dark"],
+html[data-theme="aurora"],
+html[data-theme="ocean"],
+html[data-theme="cyberpunk"],
+html[data-theme="nebula"] {
+  --cml-grad-a: #C4B5FD;
+  --cml-grad-b: #F9A8D4;
+  --cml-grad-c: #FDBA74;
+  --cml-holo: #7DD3FC, #C4B5FD, #F9A8D4, #FDE68A, #86EFAC, #7DD3FC;
+  --cml-cosmic-a: #A5B4FC;
+  --cml-cosmic-b: #E9D5FF;
+  --cml-cosmic-c: #93C5FD;
+  --cml-gold-deep: #F6C453;
+  --cml-gold-light: #FFF8DC;
+  --cml-gold-star: #FCD34D;
+  --cml-frost-dash: rgba(224, 247, 255, 0.95);
+  --cml-galaxy-stars: rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="ocean"] {
+  --cml-neon: #5EEAD4;
+  --cml-shine: #7DD3FC;
+}
+
+html[data-theme="cyberpunk"] {
+  --cml-neon: #22D3EE;
+  --cml-neon-halo: rgba(217, 70, 239, 0.6);
+  --cml-shine: #F0ABFC;
+}
+
+html[data-theme="nebula"] {
+  --cml-neon: #A5B4FC;
+  --cml-neon-halo: rgba(246, 196, 83, 0.45);
+  --cml-shine: #F6C453;
+}
+
+/* ---- profile frames ---- */
+
+.cml-frame-ember {
+  box-shadow:
+      0 0 0 2px #FFB347,
+      0 0 0 4px rgba(234, 88, 12, 0.75),
+      0 0 12px 3px rgba(255, 120, 40, 0.55) !important;
+  animation: cml-ember 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes cml-ember {
+  from {
+    filter: drop-shadow(0 0 2px rgba(255, 140, 50, 0.45));
+  }
+  to {
+    filter: drop-shadow(0 0 8px rgba(255, 110, 30, 0.85));
+  }
+}
+
+.cml-frame-frost {
+  box-shadow:
+      0 0 0 2px #F0FCFF,
+      0 0 0 4px #7FD3F7,
+      0 0 0 6px rgba(191, 234, 255, 0.55),
+      0 0 14px 3px rgba(125, 211, 252, 0.55) !important;
+  outline: 1.5px dashed var(--cml-frost-dash);
+  outline-offset: 7px;
+}
+
+.cml-frame-emerald {
+  box-shadow:
+      0 0 0 2px #A7F3D0,
+      0 0 0 4px #059669,
+      0 0 0 6px rgba(6, 78, 59, 0.6),
+      0 0 14px 3px rgba(52, 211, 153, 0.5) !important;
+  animation: cml-emerald 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes cml-emerald {
+  from {
+    filter: drop-shadow(0 0 1px rgba(52, 211, 153, 0.4));
+  }
+  to {
+    filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.8));
+  }
+}
+
+/* The dotted outline is the ring of small stars. */
+.cml-frame-galaxy {
+  box-shadow:
+      0 0 0 2px #C4B5FD,
+      0 0 0 4px #5B21B6,
+      0 0 16px 4px rgba(139, 92, 246, 0.6),
+      0 0 28px 6px rgba(236, 72, 153, 0.22) !important;
+  outline: 2px dotted var(--cml-galaxy-stars);
+  outline-offset: 6px;
+  animation: cml-galaxy 3s ease-in-out infinite alternate;
+}
+
+@keyframes cml-galaxy {
+  to {
+    outline-color: #F6C453;
+  }
+}
+
+.cml-frame-diamond {
+  box-shadow:
+      0 0 0 2px #FFFFFF,
+      0 0 0 4px #CBD5E1,
+      0 0 0 6px #94A3B8,
+      0 0 12px 3px rgba(226, 232, 240, 0.75) !important;
+  animation: cml-diamond 3.6s ease-in-out infinite;
+}
+
+@keyframes cml-diamond {
+  0%, 100% {
+    filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(224, 242, 254, 0.95));
+  }
+}
+
+/* ---- badges: the symbol and word come from CSS, like the Elite badge ---- */
+
+.cml-badge-explorer {
+  background: linear-gradient(135deg, #2DD4BF, #0E7490);
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+.cml-badge-explorer::before {
+  content: "\2726  Explorer";
+}
+
+.cml-badge-focus {
+  background: linear-gradient(135deg, #818CF8, #1E3A8A);
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+}
+
+.cml-badge-focus::before {
+  content: "\25CE  Focus Master";
+}
+
+.cml-badge-legend {
+  background: linear-gradient(135deg, #6D28D9, #A855F7 55%, #F6C453);
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(246, 196, 83, 0.55);
+}
+
+.cml-badge-legend::before {
+  content: "\2605  Legend";
+}
+
+.cml-badge-champion {
+  background: linear-gradient(135deg, #991B1B, #DC2626 50%, #F59E0B);
+  color: #FFF7E0;
+  -webkit-text-fill-color: #FFF7E0;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.6);
+}
+
+.cml-badge-champion::before {
+  content: "\265B  Champion";
+}
+
+.cml-badge-mythic {
+  background: linear-gradient(120deg, #0F172A, #7C3AED, #EC4899, #22D3EE, #0F172A);
+  background-size: 300% 100%;
+  color: #FFFFFF;
+  -webkit-text-fill-color: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 8px rgba(168, 85, 247, 0.45);
+  animation: cml-slide 7s linear infinite;
+}
+
+.cml-badge-mythic::before {
+  content: "\273A  Mythic";
+}
+
+@keyframes cml-slide {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 300% 0;
+  }
+}
+
+/* ---- username effects: the text stays the member's name, only painted differently ---- */
+
+.cml-name-gradient,
+.cml-name-holographic,
+.cml-name-cosmic,
+.cml-name-golden {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cml-name-gradient {
+  background-image: linear-gradient(90deg, var(--cml-grad-a), var(--cml-grad-b) 50%, var(--cml-grad-c));
+}
+
+/* Types itself out once when drawn, then a caret blinks a few times and goes. */
+.cml-name-typewriter {
+  display: inline-block;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  letter-spacing: -0.02em;
+  animation: cml-type 1.3s steps(14, end) both;
+}
+
+.cml-name-typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 0.95em;
+  margin-left: 0.08em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  opacity: 0;
+  animation: cml-caret 0.7s steps(1) 1.3s 4;
+}
+
+@keyframes cml-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cml-caret {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.cml-name-holographic {
+  background-image: linear-gradient(110deg, var(--cml-holo));
+  background-size: 300% 100%;
+  animation: cml-slide 8s linear infinite;
+}
+
+/* Deep space colours, with a few small stars drifting through the letters. */
+.cml-name-cosmic {
+  background-image:
+      radial-gradient(circle at 20% 35%, #FFFFFF 0 1px, transparent 1.6px),
+      radial-gradient(circle at 70% 65%, #FFFFFF 0 0.8px, transparent 1.4px),
+      linear-gradient(100deg, var(--cml-cosmic-a), var(--cml-cosmic-b) 50%, var(--cml-cosmic-c));
+  background-size: 34px 18px, 26px 14px, 100% 100%;
+  filter: drop-shadow(0 0 3px rgba(139, 92, 246, 0.45));
+  animation: cml-stars 9s linear infinite;
+}
+
+@keyframes cml-stars {
+  to {
+    background-position: 68px 0, -52px 0, 0 0;
+  }
+}
+
+.cml-name-golden {
+  background-image: linear-gradient(100deg, var(--cml-gold-deep) 0 38%, var(--cml-gold-light) 50%, var(--cml-gold-deep) 62% 100%);
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  animation: cml-name-shine 4.5s ease-in-out infinite;
+}
+
+.cml-name-golden::after {
+  content: "\2726";
+  display: inline-block;
+  margin-left: 0.18em;
+  font-size: 0.6em;
+  vertical-align: 0.55em;
+  color: var(--cml-gold-star);
+  -webkit-text-fill-color: var(--cml-gold-star);
+  animation: cml-twinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes cml-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* ---- profile backgrounds: artwork across the top of a profile card, behind its avatar ----
+   The card keeps its own background and content; the band sits between the two
+   (isolation + z-index -1), so it never covers text or buttons. Profile's card already
+   starts its name below the band; the public profile card makes room for it. */
+
+.cml-has-bg {
+  --cml-bg-height: 104px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cml-has-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--cml-bg-height);
+  z-index: -1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+.user-profile-card.cml-has-bg {
+  --cml-bg-height: 92px;
+  padding-top: calc(var(--cml-bg-height) + 26px);
+}
+
+.cml-has-bg .profile-avatar,
+.cml-has-bg .profile-avatar-large,
+.cml-has-bg .rw-sample-avatar {
+  box-shadow: 0 6px 18px rgba(15, 17, 27, 0.22);
+}
+
+.cml-bg-sunset::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E %3Cpath d='M0 90 C90 68 170 72 260 86 S430 102 600 78 V120 H0Z' fill='%237C2D5B' opacity='.7'/%3E %3Cpath d='M0 104 C120 90 220 96 330 106 S500 112 600 96 V120 H0Z' fill='%233B0F3A' opacity='.9'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 50% 108%, #FFE08A 0 13%, rgba(255, 184, 77, 0.85) 21%, transparent 46%),
+      linear-gradient(180deg, #4C1D95 0%, #9D174D 46%, #F97316 82%, #FDBA74 100%);
+  background-size: 100% 100%;
+}
+
+.cml-bg-ocean::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E %3Cpath d='M0 62 Q50 46 100 62 T200 62 T300 62 T400 62 T500 62 T600 62 V120 H0Z' fill='%237DD3FC' opacity='.45'/%3E %3Cpath d='M0 80 Q75 96 150 80 T300 80 T450 80 T600 80 V120 H0Z' fill='%230EA5E9' opacity='.65'/%3E %3Cpath d='M0 98 Q60 86 120 98 T240 98 T360 98 T480 98 T600 98 V120 H0Z' fill='%23075985'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.55) 0 6%, transparent 16%),
+      linear-gradient(180deg, #38BDF8 0%, #0284C7 55%, #1E3A8A 100%);
+  background-size: 100% 100%;
+}
+
+.cml-bg-sakura::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='xMaxYMin slice'%3E%3Cdefs%3E%3Cg id='f'%3E%3Ccircle cx='0' cy='-6' r='5.4'/%3E%3Ccircle cx='5.7' cy='-1.9' r='5.4'/%3E%3Ccircle cx='3.5' cy='4.9' r='5.4'/%3E%3Ccircle cx='-3.5' cy='4.9' r='5.4'/%3E%3Ccircle cx='-5.7' cy='-1.9' r='5.4'/%3E%3Ccircle r='2.4' fill='%23FCD34D'/%3E%3C/g%3E%3C/defs%3E %3Cpath d='M612 6 C540 18 480 40 420 38 S320 20 262 34' stroke='%237A4545' stroke-width='5' fill='none' stroke-linecap='round'/%3E %3Cpath d='M470 34 C458 50 452 62 438 76' stroke='%237A4545' stroke-width='3' fill='none' stroke-linecap='round'/%3E %3Cuse href='%23f' x='560' y='14' fill='%23F9A8D4'/%3E%3Cuse href='%23f' x='520' y='26' fill='%23FBCFE8'/%3E%3Cuse href='%23f' x='478' y='36' fill='%23F472B6'/%3E%3Cuse href='%23f' x='440' y='40' fill='%23F9A8D4'/%3E%3Cuse href='%23f' x='402' y='37' fill='%23FBCFE8'/%3E%3Cuse href='%23f' x='360' y='30' fill='%23F9A8D4'/%3E%3Cuse href='%23f' x='318' y='26' fill='%23F472B6'/%3E%3Cuse href='%23f' x='282' y='33' fill='%23FBCFE8'/%3E%3Cuse href='%23f' x='452' y='64' fill='%23F9A8D4'/%3E%3Cuse href='%23f' x='436' y='76' fill='%23FBCFE8'/%3E%3Cuse href='%23f' x='590' y='34' fill='%23F472B6'/%3E%3Cuse href='%23f' x='500' y='50' fill='%23FBCFE8'/%3E%3Cellipse cx='60' cy='30' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(20 60 30)' opacity='.85'/%3E%3Cellipse cx='120' cy='70' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(-30 120 70)' opacity='.85'/%3E%3Cellipse cx='190' cy='44' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(40 190 44)' opacity='.85'/%3E%3Cellipse cx='240' cy='92' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(10 240 92)' opacity='.85'/%3E%3Cellipse cx='150' cy='100' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(-50 150 100)' opacity='.85'/%3E%3Cellipse cx='30' cy='86' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(60 30 86)' opacity='.85'/%3E%3Cellipse cx='330' cy='80' rx='3.2' ry='1.8' fill='%23F9A8D4' transform='rotate(-20 330 80)' opacity='.85'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #FFF1F5 0%, #FCE7F3 55%, #FBCFE8 100%);
+  background-size: cover, 100% 100%;
+  background-position: right top, 0 0;
+}
+
+.cml-bg-city::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120' preserveAspectRatio='xMinYMax meet'%3E%3Cg fill='%23070818'%3E %3Crect x='0' y='60' width='34' height='60'/%3E%3Crect x='38' y='36' width='26' height='84'/%3E%3Crect x='68' y='70' width='40' height='50'/%3E %3Crect x='112' y='24' width='22' height='96'/%3E%3Crect x='138' y='54' width='36' height='66'/%3E%3Crect x='178' y='42' width='28' height='78'/%3E %3Crect x='210' y='76' width='40' height='44'/%3E%3Crect x='254' y='30' width='30' height='90'/%3E%3Crect x='286' y='64' width='14' height='56'/%3E%3C/g%3E %3Cpath d='M123 24 V8' stroke='%23F472B6' stroke-width='2'/%3E%3Ccircle cx='123' cy='7' r='2' fill='%23F472B6'/%3E %3Cpath d='M254 30 H284' stroke='%2322D3EE' stroke-width='2'/%3E%3Crect x='6' y='70' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='20' y='84' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='44' y='46' width='4' height='5' fill='%23FDE68A' opacity='.85'/%3E%3Crect x='52' y='64' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='44' y='88' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='76' y='80' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='94' y='94' width='4' height='5' fill='%23FDE68A' opacity='.85'/%3E%3Crect x='117' y='34' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='125' y='52' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='117' y='76' width='4' height='5' fill='%23FDE68A' opacity='.85'/%3E%3Crect x='146' y='64' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='160' y='82' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='186' y='52' width='4' height='5' fill='%23FDE68A' opacity='.85'/%3E%3Crect x='194' y='74' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='220' y='86' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='236' y='100' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='262' y='40' width='4' height='5' fill='%2322D3EE' opacity='.85'/%3E%3Crect x='272' y='62' width='4' height='5' fill='%23F472B6' opacity='.85'/%3E%3Crect x='262' y='86' width='4' height='5' fill='%23FDE68A' opacity='.85'/%3E%3C/svg%3E"),
+      radial-gradient(circle at 86% 26%, #FDF4FF 0 5%, rgba(244, 114, 182, 0.35) 9%, transparent 18%),
+      linear-gradient(180deg, #0B1026 0%, #1E1B4B 55%, #4C1D95 100%);
+  background-size: auto 100%, 100% 100%, 100% 100%;
+  background-repeat: repeat-x, no-repeat, no-repeat;
+  background-position: left bottom, 0 0, 0 0;
+}
+
+.cml-bg-northern::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E %3Cpath d='M0 120 V96 L70 74 L130 92 L210 64 L290 90 L360 70 L440 94 L520 72 L600 88 V120Z' fill='%2304101C'/%3E%3C/svg%3E"),
+      radial-gradient(1.4px 1.4px at 12% 22%, #FFFFFF, transparent),
+      radial-gradient(1.2px 1.2px at 38% 12%, #FFFFFF, transparent),
+      radial-gradient(1.4px 1.4px at 64% 30%, #FFFFFF, transparent),
+      radial-gradient(1.2px 1.2px at 90% 14%, #FFFFFF, transparent),
+      radial-gradient(60% 70% at 24% 40%, rgba(52, 211, 153, 0.75), transparent 70%),
+      radial-gradient(50% 60% at 58% 26%, rgba(167, 139, 250, 0.65), transparent 70%),
+      radial-gradient(45% 60% at 86% 46%, rgba(45, 212, 191, 0.55), transparent 70%),
+      linear-gradient(180deg, #041322 0%, #0A2A43 70%, #0E3B4F 100%);
+  background-size: 100% 100%;
+}
+
+.cml-bg-royal::before {
+  background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 24'%3E%3Cg fill='%23D9B45A'%3E%3Crect y='4' width='40' height='1.6'/%3E %3Cpath d='M20 9 l4 4 -4 4 -4 -4z' opacity='.85'/%3E%3Crect y='20' width='40' height='1'/%3E%3C/g%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120' preserveAspectRatio='xMidYMax meet'%3E %3Cg fill='rgba(0,0,0,.22)' stroke='%23D9B45A' stroke-width='2.4'%3E%3Cpath d='M8 121 V84 a22 22 0 0 1 44 0 V121'/%3E%3Cpath d='M68 121 V84 a22 22 0 0 1 44 0 V121'/%3E%3C/g%3E %3Cg fill='%23D9B45A'%3E%3Crect x='0' y='118' width='120' height='2'/%3E%3Crect x='56' y='70' width='8' height='50' opacity='.9'/%3E %3Cpath d='M60 52 l4 6 -4 6 -4 -6z'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(circle at 50% 0, rgba(246, 196, 83, 0.35), transparent 55%),
+      linear-gradient(180deg, #3F0B1B 0%, #7A1631 60%, #4A0E1F 100%);
+  background-size: 40px 24px, auto 78%, 100% 100%, 100% 100%;
+  background-repeat: repeat-x, repeat-x, no-repeat, no-repeat;
+  background-position: left top, center bottom, 0 0, 0 0;
+}
+
+/* Without motion every effect rests in a readable, finished state. */
+@media (prefers-reduced-motion: reduce) {
+  .cml-frame-ember,
+  .cml-frame-emerald,
+  .cml-frame-galaxy,
+  .cml-frame-diamond,
+  .cml-badge-mythic,
+  .cml-name-typewriter,
+  .cml-name-holographic,
+  .cml-name-cosmic,
+  .cml-name-golden,
+  .cml-name-golden::after {
+    animation: none;
+  }
+
+  .cml-name-typewriter::after {
+    display: none;
+  }
+
+  .cml-name-golden {
+    background-position: 50% 0;
+  }
+}

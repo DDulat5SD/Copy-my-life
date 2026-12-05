@@ -209,6 +209,84 @@
     return node.value === "" ? null : Number(node.value);
   }
 
+  // ---- where each time comes from ----
+
+  // The generator's time fields. Each one is set by the sentence, typed by the user, or left
+  // empty, in which case the plan uses My Preferences, the user's tracked runs or a default
+  // (resolved, from GET /assistant/preferences). The hint under a field says which.
+  const TIME_FIELDS = [["wake", "gWake", "Wake-up"], ["sleep", "gSleep", "Sleep"],
+    ["availableFrom", "gFrom", "Available from"], ["availableTo", "gTo", "Available until"],
+    ["breakfast", "gBreakfast", "Breakfast"], ["lunch", "gLunch", "Lunch"], ["dinner", "gDinner", "Dinner"]];
+  let resolved = {};
+
+  function fieldSource(id) {
+    const node = $(id);
+    if (node.value !== "") return node.dataset.from === "sentence" ? "From your sentence" : "Set for this plan";
+    const line = resolved[TIME_FIELDS.find(([, other]) => other === id)[0]];
+    return line && line.value ? "Not given: uses " + line.value + " (" + (SOURCES[line.source] || line.source).toLowerCase() + ")" : "";
+  }
+
+  function showSources() {
+    TIME_FIELDS.forEach(([, id]) => { $(id + "Hint").textContent = fieldSource(id); });
+  }
+
+  const toMinute = (time) => time ? Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5)) : null;
+
+  // The same day check the server makes (PersonalizationEngine.checkWindow), run before a plan is
+  // asked for or preferences are saved, so the fields to correct can be named and marked.
+  // times holds HH:MM values for wake, sleep, availableFrom and availableTo; empty ones fall back
+  // to wake-up and sleep. Returns null when the day fits.
+  function dayProblem(times) {
+    const wake = toMinute(times.wake);
+    const sleep = toMinute(times.sleep);
+    if (wake === null || sleep === null) return null;
+    if (wake === sleep) return {fields: ["wake", "sleep"], text: "Wake-up and sleep time can't be the same."};
+    const end = sleep > wake ? sleep : sleep + 1440;
+    if (end - wake < 60) return {fields: ["wake", "sleep"], text: "Leave at least one hour between wake-up and sleep."};
+    const inDay = (minute) => minute < wake ? minute + 1440 : minute;
+    const from = inDay(times.availableFrom ? toMinute(times.availableFrom) : wake);
+    let to = inDay(times.availableTo ? toMinute(times.availableTo) : sleep);
+    if (to === wake) to = end;
+    const day = "Your day runs from wake-up " + times.wake + " to sleep " + times.sleep + (end >= 1440 ? " (next day)" : "") + ". ";
+    const midnight = times.availableTo === "12:00" ? " For midnight, use 00:00." : "";
+    if (from >= end) {
+      return {fields: ["availableFrom"], text: day + "Available from " + times.availableFrom + " is outside it: change Available from or Wake-up."};
+    }
+    if (to > end) {
+      return {fields: ["availableTo"], text: day + "Available until " + times.availableTo + " is after your sleep time: change Available until or Sleep." + midnight};
+    }
+    if (to <= from) {
+      return {fields: ["availableFrom", "availableTo"], text: day + "Available until " + (times.availableTo || times.sleep)
+            + " is not after Available from " + (times.availableFrom || times.wake) + ": change one of them." + midnight};
+    }
+    return null;
+  }
+
+  function markInvalid(pairs, fields) {
+    pairs.forEach(([key, id]) => {
+      if (fields.includes(key)) $(id).setAttribute("aria-invalid", "true");
+      else $(id).removeAttribute("aria-invalid");
+    });
+  }
+
+  // The generator's day: each field as typed or filled, else what the plan would use.
+  function checkPlanDay() {
+    const times = {};
+    TIME_FIELDS.slice(0, 4).forEach(([key, id]) => {
+      times[key] = $(id).value || (resolved[key] && resolved[key].value) || null;
+    });
+    const problem = dayProblem(times);
+    markInvalid(TIME_FIELDS, problem ? problem.fields : []);
+    if (problem) {
+      // Say which of the clashing values the user did not type, so a saved one is not taken for theirs.
+      const notTyped = problem.fields.map((key) => TIME_FIELDS.find(([other]) => other === key))
+          .filter(([, id]) => $(id).value === "").map(([key, , label]) => label + " " + times[key] + " is "
+              + (SOURCES[resolved[key].source] || resolved[key].source).toLowerCase());
+      problem.text += notTyped.length ? " (" + notTyped.join("; ") + ": set it above for this plan or change My Preferences.)" : "";
+    }
+    return problem;
+  }
+
   // ---- generate ----
 
   async function quickFill() {
@@ -217,8 +295,18 @@
     try {
       const parsed = await api("POST", "/assistant/parse", {text: $("raQuickText").value});
       const prefs = parsed.preferences;
-      [["wake", "gWake"], ["sleep", "gSleep"], ["breakfast", "gBreakfast"], ["lunch", "gLunch"], ["dinner", "gDinner"]]
-          .forEach(([key, id]) => { if (prefs[key]) $(id).value = prefs[key]; });
+      // Only what the sentence says is filled in. A field an earlier sentence filled is cleared
+      // when this one does not mention it; a field the user typed is kept.
+      TIME_FIELDS.forEach(([key, id]) => {
+        const node = $(id);
+        if (prefs[key]) {
+          node.value = prefs[key];
+          node.dataset.from = "sentence";
+        } else if (node.dataset.from === "sentence") {
+          node.value = "";
+          delete node.dataset.from;
+        }
+      });
       if (prefs.restFrequency) $("gRest").value = prefs.restFrequency;
       if (parsed.habits.length) {
         $("gHabits").replaceChildren();
@@ -228,11 +316,18 @@
         $("gCommitments").replaceChildren();
         parsed.commitments.forEach((item) => commitmentRow($("gCommitments"), item));
       }
+      showSources();
+      const unsaid = TIME_FIELDS.filter(([key, id]) => $(id).value === "" && resolved[key] && resolved[key].value)
+          .map(([key, , label]) => label + " " + resolved[key].value + " (" + (SOURCES[resolved[key].source] || resolved[key].source).toLowerCase() + ")");
       const result = $("raQuickResult");
-      result.textContent = parsed.recognised.length
-          ? "Recognised: " + parsed.recognised.join("; ") + ". " + parsed.note
-          : "Nothing was recognised. Fill in the form below instead.";
+      result.textContent = (parsed.recognised.length
+          ? "From your sentence: " + parsed.recognised.join("; ") + ". "
+          : "Nothing was recognised. Fill in the form below instead. ")
+          + (unsaid.length ? "Not in your sentence, so the plan uses: " + unsaid.join(", ") + ". " : "")
+          + "Your saved preferences were not changed. " + (parsed.recognised.length ? parsed.note : "");
       result.hidden = false;
+      const problem = checkPlanDay();
+      message($("raQuickCheck"), problem ? "These times don't fit together. " + problem.text : "", "warn");
     } catch (error) {
       const result = $("raQuickResult");
       result.textContent = error.message;
@@ -261,9 +356,15 @@
 
   async function generate() {
     const button = $("raGenerate");
-    button.disabled = true;
     show($("genResult"), false);
     show($("genError"), false);
+    const problem = checkPlanDay();
+    if (problem) {
+      $("genError").replaceChildren(el("h2", null, "Check the times first"), el("p", null, problem.text));
+      show($("genError"), true);
+      return;
+    }
+    button.disabled = true;
     show($("genLoading"), true);
     try {
       lastPlan = await api("POST", "/assistant/plans", planRequest());
@@ -422,9 +523,9 @@
         : [el("li", "ra-muted", "No meal or exercise habits tracked yet. Complete them in a routine run and they appear here.")]));
 
     // The generator shows what will be used when its fields stay empty.
-    const used = Object.fromEntries(data.resolved.map((line) => [line.key, line.value]));
-    [["gWake", "wake"], ["gSleep", "sleep"], ["gBreakfast", "breakfast"], ["gLunch", "lunch"], ["gDinner", "dinner"]]
-        .forEach(([id, key]) => { $(id).title = "Empty: " + used[key]; });
+    resolved = Object.fromEntries(data.resolved.map((line) => [line.key, line]));
+    TIME_FIELDS.forEach(([key, id]) => { $(id).title = "Empty: " + resolved[key].value; });
+    showSources();
   }
 
   async function loadPreferences() {
@@ -443,6 +544,14 @@
       body[key] = node.value === "" ? null : (node.type === "number" ? Number(node.value) : node.value);
     });
     body.commitments = readCommitments($("pCommitments"));
+    // Saved alone, empty times mean the defaults (07:00 and 23:00), as on the server.
+    const problem = dayProblem({wake: body.wake || "07:00", sleep: body.sleep || "23:00",
+      availableFrom: body.availableFrom, availableTo: body.availableTo});
+    markInvalid(PREF_FIELDS.slice(0, 4), problem ? problem.fields : []);
+    if (problem) {
+      message($("prefsMessage"), "Nothing was saved. " + problem.text, "error");
+      return;
+    }
     button.disabled = true;
     try {
       renderPreferences(await api("PUT", "/assistant/preferences", body));
@@ -810,7 +919,8 @@
                 <div class="ra-row">
                     <button id="raQuickFill" class="ra-btn ra-btn--ghost" type="button">Fill the form</button>
                 </div>
-                <p id="raQuickResult" class="ra-muted" role="status" hidden></p>
+                <p id="raQuickResult" class="ra-muted ra-quick-result" role="status" hidden></p>
+                <p id="raQuickCheck" class="ra-message" role="alert" hidden></p>
             </div>
 
             <div class="ra-card">
@@ -1098,6 +1208,20 @@
       days.append(label);
     });
     habitRow({title: "", minutes: 30});
+    TIME_FIELDS.forEach(([, id]) => {
+      const input = $(id);
+      const hint = el("span", "ra-hint");
+      hint.id = id + "Hint";
+      input.after(hint);
+      input.setAttribute("aria-describedby", hint.id);
+      input.addEventListener("input", () => {
+        delete input.dataset.from;
+        input.removeAttribute("aria-invalid");
+        hint.textContent = fieldSource(id);
+        message($("raQuickCheck"), "");
+      });
+    });
+    PREF_FIELDS.slice(0, 4).forEach(([, id]) => $(id).addEventListener("input", () => $(id).removeAttribute("aria-invalid")));
     $("sumDate").value = today();
     $("sumDate").max = today();
 

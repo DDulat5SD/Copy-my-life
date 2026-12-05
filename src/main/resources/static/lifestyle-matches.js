@@ -105,17 +105,27 @@
     const person = element("div", "lm-person");
     const avatarUrl = SafeDom.safeImageUrl(match.avatarUrl);
     const name = match.name || match.username || "Member";
+    // Rewards 1.0: the member's equipped cosmetics, when the page has user-cosmetics.js.
+    const looks = window.CopyMyLifeCosmetics;
+    const fallback = () => {
+      const letter = element("span", "lm-avatar lm-avatar-fallback", name.charAt(0).toUpperCase());
+      if (looks) looks.setFrame(letter, match.cosmetics);
+      return letter;
+    };
     if (avatarUrl) {
       const image = element("img", "lm-avatar");
       image.src = avatarUrl;
       image.alt = name;
-      image.addEventListener("error", () => image.replaceWith(element("span", "lm-avatar lm-avatar-fallback", name.charAt(0).toUpperCase())));
+      if (looks) looks.setFrame(image, match.cosmetics);
+      image.addEventListener("error", () => image.replaceWith(fallback()));
       person.append(image);
     } else {
-      person.append(element("span", "lm-avatar lm-avatar-fallback", name.charAt(0).toUpperCase()));
+      person.append(fallback());
     }
     const who = element("div", "lm-who");
-    who.append(element("p", "lm-name", name));
+    const shownName = element("p", "lm-name", name);
+    if (looks) looks.setName(shownName, name, match.cosmetics);
+    who.append(shownName);
     if (match.username) who.append(element("p", "lm-username", "@" + match.username));
     if (match.profession) who.append(element("p", "lm-profession", match.profession));
     person.append(who);

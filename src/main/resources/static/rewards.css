@@ -1,0 +1,868 @@
+/* Rewards (Rewards 1.0), inside the profile's panel like Creator Statistics. Colours come from
+   the panel's --mc-* values (my-content.css), so Original and Autumn apply, and Dark comes from
+   scripts/generate_dark_theme.py. Cards, buttons, tabs and dialogs reuse the site's own classes
+   (mc-card, mc-btn, post-tab, cs-stat, cml-report); this file only lays out what is new. */
+
+/* While Rewards is off, or until the server has said it is on (theme.js sets
+   html[data-rewards="on"] from GET /rewards/inventory), Profile looks as it did before Rewards:
+   no Rewards entry in the menu and no premium theme choices in Settings. */
+html:not([data-rewards="on"]) #rewardsNav,
+html:not([data-rewards="on"]) #rewardsContent,
+html:not([data-rewards="on"]) [data-theme-select="aurora"],
+html:not([data-rewards="on"]) [data-theme-select="ocean"],
+html:not([data-rewards="on"]) [data-theme-select="sakura"],
+html:not([data-rewards="on"]) [data-theme-select="cyberpunk"],
+html:not([data-rewards="on"]) [data-theme-select="nebula"],
+html:not([data-rewards="on"]) #auroraThemeNote {
+  display: none !important;
+}
+
+.rw-app {
+  --rw-fire: #E0702A;
+  --rw-fire-soft: #FFF1E6;
+  --rw-frozen: #2C7BD1;
+  --rw-frozen-soft: #E8F2FD;
+  --rw-missed: #BC3F49;
+  --rw-missed-soft: #FDECEE;
+  --rw-accent: #4E5CE0;
+  --rw-accent-soft: #EEF0FE;
+}
+
+html[data-theme="autumn"] .rw-app {
+  --rw-fire: #A24F26;
+  --rw-fire-soft: #F8E4D4;
+  --rw-frozen: #4E7A8C;
+  --rw-frozen-soft: #E6EEF0;
+  --rw-missed: #A1281A;
+  --rw-missed-soft: #FBE3DC;
+  --rw-accent: #A24F26;
+  --rw-accent-soft: #F4E2D2;
+}
+
+.rw-app [hidden] {
+  display: none !important;
+}
+
+.rw-panel > * + * {
+  margin-top: 16px;
+}
+
+.rw-note {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rw-heading {
+  margin: 0 0 10px;
+  color: var(--mc-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ---- overview ---- */
+
+.rw-stats {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.rw-level__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.rw-level__name {
+  color: var(--mc-text);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.rw-level__xp {
+  color: var(--mc-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rw-bar {
+  height: 10px;
+  margin: 12px 0 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--rw-accent-soft);
+}
+
+.rw-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--rw-accent);
+  transition: width 0.3s ease;
+}
+
+.rw-today {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 18px;
+  margin: 0;
+}
+
+.rw-today div {
+  min-width: 0;
+}
+
+.rw-today dt {
+  color: var(--mc-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rw-today dd {
+  margin: 2px 0 0;
+  color: var(--mc-text);
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Smart Streak calendar ---- */
+
+.rw-cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.rw-cal__month {
+  margin: 0;
+  color: var(--mc-text);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rw-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.rw-cal__weekday {
+  padding: 2px 0;
+  color: var(--mc-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Each status sets the cell's line and fill on the cell itself; the plain values come from
+   .rw-app, so a theme that recolours them never outranks a status. */
+.rw-app {
+  --rw-day-line: var(--mc-border);
+  --rw-day-fill: var(--mc-surface);
+}
+
+.rw-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 54px;
+  padding: 4px 2px;
+  border: 1px solid var(--rw-day-line);
+  border-radius: 10px;
+  background: var(--rw-day-fill);
+  color: var(--mc-text);
+}
+
+.rw-day__date {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rw-day__mark {
+  font-size: 15px;
+  line-height: 1;
+}
+
+.rw-day--blank {
+  --rw-day-line: transparent;
+  --rw-day-fill: transparent;
+}
+
+.rw-day--completed {
+  --rw-day-line: var(--rw-fire);
+  --rw-day-fill: var(--rw-fire-soft);
+}
+
+.rw-day--frozen {
+  --rw-day-line: var(--rw-frozen);
+  --rw-day-fill: var(--rw-frozen-soft);
+}
+
+.rw-day--missed {
+  --rw-day-line: var(--rw-missed);
+  --rw-day-fill: var(--rw-missed-soft);
+}
+
+.rw-day--missed .rw-day__mark {
+  color: var(--rw-missed);
+  font-weight: 800;
+}
+
+.rw-day--rest,
+.rw-day--not_tracked,
+.rw-day--unsettled {
+  color: var(--mc-muted);
+}
+
+.rw-day--today {
+  --rw-day-line: var(--rw-accent);
+  border-width: 2px;
+}
+
+.rw-day--upcoming {
+  border-style: dashed;
+}
+
+.rw-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mc-muted);
+  font-size: 13px;
+}
+
+/* ---- shop and inventory ---- */
+
+.rw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+}
+
+.rw-app .rw-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 0;
+  cursor: pointer;
+}
+
+.rw-item__name {
+  margin: 0;
+  color: var(--mc-text);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.rw-item__text {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rw-item__meta {
+  color: var(--mc-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rw-item .mc-actions {
+  margin-top: auto;
+}
+
+.rw-chip {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mc-private-bg);
+  color: var(--mc-private-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rw-chip--ok {
+  background: var(--mc-public-bg);
+  color: var(--mc-public-text);
+}
+
+.rw-chip--locked {
+  background: var(--rw-missed-soft);
+  color: var(--rw-missed);
+}
+
+/* Previews: an illustration of each reward, shown here only. */
+.rw-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 96px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--rw-accent-soft);
+  color: var(--mc-text);
+}
+
+.rw-preview--large {
+  min-height: 150px;
+  margin: 4px 0 14px;
+}
+
+.rw-sample-avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #DDE4FF;
+  color: #3B47C4;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.rw-sample-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.rw-sample-freeze {
+  font-size: 34px;
+  line-height: 1;
+}
+
+/* The Aurora card from Settings > Themes (theme.css), smaller. */
+.rw-preview .rw-theme-sample {
+  width: 100%;
+  height: 120px;
+  margin: 0;
+}
+
+.rw-preview--large .rw-theme-sample {
+  height: 190px;
+}
+
+/* The preview dialog borrows the Report dialog's look (report-dialog.css). */
+.rw-dialog .cml-report__intro {
+  margin-bottom: 0;
+}
+
+.rw-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0 0 14px;
+  color: var(--mc-text, #15213B);
+  font-size: 14px;
+}
+
+.rw-facts dt {
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.rw-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* ---- history ---- */
+
+.rw-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rw-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--mc-border);
+}
+
+.rw-entry:first-child {
+  border-top: none;
+}
+
+.rw-entry__icon {
+  flex: none;
+  width: 28px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.rw-entry__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rw-entry__title {
+  margin: 0;
+  color: var(--mc-text);
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rw-entry__detail {
+  margin: 2px 0 0;
+  color: var(--mc-muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.rw-entry__delta {
+  flex: none;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.rw-plus {
+  color: var(--mc-public-text);
+}
+
+.rw-minus {
+  color: var(--mc-danger);
+}
+
+.rw-zero {
+  color: var(--mc-muted);
+}
+
+@media (max-width: 600px) {
+  .rw-day {
+    min-height: 44px;
+    border-radius: 8px;
+  }
+
+  .rw-day__date {
+    font-size: 12px;
+  }
+
+  .rw-day__mark {
+    font-size: 13px;
+  }
+
+  .rw-cal__grid {
+    gap: 4px;
+  }
+
+  .rw-entry {
+    align-items: flex-start;
+  }
+}
+
+/* ============================================================
+   Rewards 2.0: the level card, the shop's toolbar and cards, and the inventory by kind.
+   Neutrals come from the panel's --mc-* values; rarity and level colours are accents that
+   every theme keeps.
+   ============================================================ */
+
+.rw-app {
+  --rw-common: #617187;
+  --rw-rare: #2563EB;
+  --rw-epic: #7C3AED;
+  --rw-legendary: #B7791F;
+}
+
+/* ---- level ---- */
+
+.rw-level__top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rw-level__badge {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6D5DF5, #2FB4C8);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(91, 107, 240, 0.35);
+}
+
+.rw-level--max .rw-level__badge {
+  background: linear-gradient(135deg, #B7791F, #F6C453 55%, #7C3AED);
+  box-shadow: 0 6px 18px rgba(183, 121, 31, 0.4);
+}
+
+.rw-level__badge-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+.rw-level__badge-number {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.rw-level__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.rw-level__max {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #B7791F, #F6C453);
+  color: #3A2400;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+}
+
+.rw-level .rw-bar {
+  height: 12px;
+  margin: 16px 0 12px;
+}
+
+.rw-level .rw-bar__fill {
+  background: linear-gradient(90deg, #6D5DF5, #2FB4C8);
+}
+
+.rw-level--max .rw-bar__fill {
+  background: linear-gradient(90deg, #B7791F, #F6C453);
+}
+
+.rw-level__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px 18px;
+  margin: 0 0 10px;
+}
+
+.rw-level__facts dt {
+  color: var(--mc-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rw-level__facts dd {
+  margin: 2px 0 0;
+  color: var(--mc-text);
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- shop: heading, balance, categories, search and sorting ---- */
+
+.rw-shop__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.rw-shop__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rw-pill {
+  padding: 6px 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 999px;
+  background: var(--mc-surface);
+  color: var(--mc-text);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* One row that scrolls sideways on a phone, so the page itself never does. */
+.rw-cats {
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.rw-cat {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 999px;
+  background: var(--mc-surface);
+  color: var(--mc-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rw-cat:hover {
+  border-color: var(--rw-accent);
+}
+
+.rw-cat[aria-pressed="true"] {
+  border-color: var(--rw-accent);
+  background: var(--rw-accent);
+  color: #FFFFFF;
+}
+
+.rw-cat__count {
+  min-width: 22px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.16);
+  font-size: 12px;
+  text-align: center;
+}
+
+.rw-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+}
+
+.rw-field {
+  min-height: 40px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--mc-border);
+  border-radius: 10px;
+  background: var(--mc-surface);
+  color: var(--mc-text);
+  font: inherit;
+  font-size: 14px;
+}
+
+.rw-field:focus-visible {
+  outline: 2px solid var(--rw-accent);
+  outline-offset: 1px;
+}
+
+.rw-shop__status {
+  margin: 0;
+  color: var(--mc-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rw-shop__empty {
+  grid-column: 1 / -1;
+}
+
+/* ---- cards ---- */
+
+.rw-app .rw-item {
+  position: relative;
+  border-top: 3px solid var(--rw-common);
+}
+
+.rw-app .rw-item--rare {
+  border-top-color: var(--rw-rare);
+}
+
+.rw-app .rw-item--epic {
+  border-top-color: var(--rw-epic);
+}
+
+.rw-app .rw-item--legendary {
+  border-top-color: var(--rw-legendary);
+}
+
+.rw-app .rw-item--equipped {
+  box-shadow: 0 0 0 2px var(--rw-accent);
+}
+
+.rw-item--locked .rw-preview {
+  filter: saturate(0.55);
+  opacity: 0.8;
+}
+
+.rw-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rw-item__kind {
+  color: var(--mc-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.rw-rarity {
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rw-rarity--common {
+  background: var(--rw-common);
+}
+
+.rw-rarity--rare {
+  background: var(--rw-rare);
+}
+
+.rw-rarity--epic {
+  background: var(--rw-epic);
+}
+
+.rw-rarity--legendary {
+  background: linear-gradient(135deg, #B7791F, #E0A526);
+}
+
+.rw-app .rw-item__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0;
+}
+
+.rw-item__hint {
+  margin: 0;
+  color: var(--rw-missed);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rw-chip--buy {
+  background: var(--rw-accent-soft);
+  color: var(--rw-accent);
+}
+
+.rw-sample-avatar {
+  overflow: hidden;
+}
+
+.rw-sample-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A profile background on a small profile header: the band across its top half. */
+.rw-preview--bg {
+  padding: 0;
+  overflow: hidden;
+}
+
+.rw-sample-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  min-height: 118px;
+  padding: 36px 12px 12px;
+  border-radius: 12px;
+  background: var(--mc-surface);
+}
+
+.rw-sample-profile.cml-has-bg {
+  --cml-bg-height: 58%;
+}
+
+.rw-preview--large .rw-sample-profile {
+  min-height: 170px;
+  padding-top: 64px;
+}
+
+.rw-preview--large .rw-sample-avatar {
+  width: 72px;
+  height: 72px;
+  font-size: 28px;
+}
+
+.rw-preview-note {
+  margin: -6px 0 12px;
+  color: var(--mc-muted, #4F5B70);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---- inventory by kind ---- */
+
+.rw-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 12px;
+}
+
+.rw-group__head .rw-heading {
+  margin: 0;
+}
+
+.rw-group--empty .rw-group__head {
+  margin-bottom: 6px;
+}
+
+.rw-group__empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+@media (max-width: 600px) {
+  .rw-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rw-toolbar input {
+    grid-column: 1 / -1;
+  }
+
+  .rw-level__badge {
+    width: 54px;
+    height: 54px;
+  }
+
+  .rw-level__badge-number {
+    font-size: 20px;
+  }
+}

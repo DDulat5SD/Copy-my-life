@@ -27,7 +27,7 @@ public class RoutineRatingService {
     public RatingResponse rateRoutine(String email, Long routineId, int value) {
 
         if (value < 1 || value > 5) {
-            throw new RuntimeException("Rating must be between 1 and 5");
+            throw new IllegalArgumentException("Rating must be between 1 and 5");
         }
 
         User user = userRepository.findByEmail(email)

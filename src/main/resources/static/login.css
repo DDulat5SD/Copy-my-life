@@ -96,7 +96,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #9aa3b2;
+  color: #667085;
   font-size: 12px;
   margin-bottom: 28px;
 }
@@ -147,7 +147,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
   background: none;
   border: none;
   padding: 0;
-  color: #9aa3b2;
+  color: #667085;
   cursor: pointer;
   display: flex;
 }
@@ -210,7 +210,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
 
 .footnote {
   font-size: 12px;
-  color: #9aa3b2;
+  color: #667085;
   margin: 0;
 }
 
@@ -282,7 +282,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
   border: none;
   border-radius: 0;
   background: transparent;
-  color: #9aa3b2;
+  color: #667085;
   cursor: pointer;
   box-shadow: none;
   z-index: 2;
@@ -297,7 +297,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
 
 .password-wrap .eye-toggle:hover {
   background: transparent;
-  color: #9aa3b2;
+  color: #667085;
 }
 
 .password-wrap .eye-toggle:focus:not(:focus-visible) {
@@ -344,4 +344,12 @@ input:focus { outline: none; border-color: #b7bdc9; }
 
 .login-notice[hidden] {
   display: none;
+}
+
+/* QA2-019: a tap target is at least 24 by 24 CSS pixels (WCAG 2.5.8). Only the height or width that
+   was short is raised; the look is unchanged. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }

@@ -1,5 +1,6 @@
 package com.copymylife.copymylife.controller;
 
+import com.copymylife.copymylife.dto.CommentLikeResponse;
 import com.copymylife.copymylife.dto.CommentRequest;
 import com.copymylife.copymylife.dto.CommentResponse;
 import com.copymylife.copymylife.dto.RoutineResponse;
@@ -68,6 +69,23 @@ public class RoutineCommentController {
                                 authentication.getName()
                         )
         );
+    }
+
+    // Liking twice or unliking twice changes nothing more; the answer is the stored count.
+    @PostMapping("/{commentId}/like")
+    public ResponseEntity<CommentLikeResponse> likeComment(
+            @PathVariable Long commentId,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(routineCommentService.likeComment(authentication.getName(), commentId));
+    }
+
+    @DeleteMapping("/{commentId}/like")
+    public ResponseEntity<CommentLikeResponse> unlikeComment(
+            @PathVariable Long commentId,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(routineCommentService.unlikeComment(authentication.getName(), commentId));
     }
 
     @DeleteMapping("/{commentId}")

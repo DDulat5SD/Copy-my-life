@@ -160,7 +160,8 @@ class RoutineOwnerControlsRegressionTest {
             assertEquals(404, saveRoutine("PUT", "/routines/" + routine, twin, "Hacked", true, 60).status());
             assertEquals(404, send("DELETE", "/routines/" + routine, twin, null).status());
             assertEquals(404, post("/routines/" + routine + "/habits", twin, Map.of("title", "x", "durationMinutes", 1)).status());
-            assertEquals(400, post("/routine-runs/" + routine + "/start", twin, null).status());
+            // BUG-017: someone else's routine is "not found" here too (it was a 400 before).
+            assertEquals(404, post("/routine-runs/" + routine + "/start", twin, null).status());
         }
         assertEquals(200, get("/routines/" + open, twin).status());
         assertEquals(404, get("/routines/" + hidden, twin).status());

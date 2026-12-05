@@ -281,7 +281,9 @@ class RoutineRemindersRegressionTest {
     void aCalendarDayMovedToNowIsRemindedAtItsNewTime() throws Exception {
         Account user = register("Rescheduled");
         long routine = routine(user, "Rescheduled plan", 1);
-        ZonedDateTime later = soon.plusHours(3);
+        // BUG-016: the series starts on soon's own day (three hours later, or just past midnight on
+        // that same date late in the evening), so the day moved below is always one of its days.
+        ZonedDateTime later = soon.plusHours(3).with(soon.toLocalDate());
         long series = event(user, routine, later, "DAILY");
         assertEquals(0, due(user, ZONE).size());
 

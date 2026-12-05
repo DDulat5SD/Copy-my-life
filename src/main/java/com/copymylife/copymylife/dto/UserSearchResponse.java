@@ -1,6 +1,12 @@
 package com.copymylife.copymylife.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 public class UserSearchResponse {
+
+    // Rewards 1.0: the member's equipped cosmetics; left out when there are none.
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private UserCosmetics cosmetics;
 
     private Long id;
     private String name;
@@ -46,5 +52,13 @@ public class UserSearchResponse {
 
     public void setProfession(String profession) {
         this.profession = profession;
+    }
+
+    public UserCosmetics getCosmetics() {
+        return cosmetics;
+    }
+
+    public void setCosmetics(UserCosmetics cosmetics) {
+        this.cosmetics = cosmetics;
     }
 }

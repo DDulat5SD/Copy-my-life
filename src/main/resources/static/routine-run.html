@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
     <meta charset="UTF-8">
     <meta
             name="viewport"
@@ -10,15 +11,17 @@
         Routine Progress — CopyMyLife
     </title>
     <script src="safe-dom.js"></script>
+    <script src="user-cosmetics.js"></script>
     <script src="session.js"></script>
     <script defer src="reminders.js"></script>
+    <script defer src="rewards-notices.js"></script>
 
     <link
             rel="preconnect"
             href="https://fonts.googleapis.com">
 
     <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&family=Poppins:wght@700;800&display=swap"
             rel="stylesheet">
 
     <link
@@ -28,7 +31,9 @@
     <link
             rel="stylesheet"
             href="routine-run.css">
+    <link rel="stylesheet" href="site-header.css">
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="user-cosmetics.css">
     <link rel="stylesheet" href="theme.css">
 </head>
 
@@ -74,6 +79,12 @@
             Top Routines
         </a>
 
+        <a
+                href="community.html"
+                class="nav-link">
+            Posts
+        </a>
+
     </nav>
 
     <div class="topbar-user-wrap">
@@ -99,6 +110,10 @@
                     id="currentUserName">
         User
       </span>
+
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
 
         </div>
 

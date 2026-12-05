@@ -21,19 +21,22 @@ public class RoutineRunService {
     private final RoutineHabitRepository routineHabitRepository;
     private final RoutineCompletionRepository routineCompletionRepository;
     private final HabitCompletionRepository habitCompletionRepository;
+    private final RewardService rewardService;
 
     public RoutineRunService(
             UserRepository userRepository,
             RoutineRepository routineRepository,
             RoutineHabitRepository routineHabitRepository,
             RoutineCompletionRepository routineCompletionRepository,
-            HabitCompletionRepository habitCompletionRepository
+            HabitCompletionRepository habitCompletionRepository,
+            RewardService rewardService
     ) {
         this.userRepository = userRepository;
         this.routineRepository = routineRepository;
         this.routineHabitRepository = routineHabitRepository;
         this.routineCompletionRepository = routineCompletionRepository;
         this.habitCompletionRepository = habitCompletionRepository;
+        this.rewardService = rewardService;
     }
 
     @Transactional
@@ -88,7 +91,9 @@ public class RoutineRunService {
         Instant now = Instant.now();
         LocalDate today = LocalDate.ofInstant(now, zone);
 
-        if (planOf(links, Map.of(), today).isEmpty()) {
+        List<RoutineHabit> planned = planOf(links, Map.of(), today);
+
+        if (planned.isEmpty()) {
             throw new IllegalArgumentException(
                     "Nothing is planned for " + HabitSchedule.fullDayName(today)
                             + " in this routine. Its habits are on other days."
@@ -96,6 +101,9 @@ public class RoutineRunService {
         }
 
         RoutineCompletion run = new RoutineCompletion();
+
+        // Rewards measure the run against the steps planned now (RewardRules.progress).
+        run.setPlannedStepIds(RewardRules.plannedSteps(planned.stream().map(RoutineHabit::getId).toList()));
 
         run.setUser(user);
         run.setRoutine(routine);
@@ -160,11 +168,23 @@ public class RoutineRunService {
         return response(step);
     }
 
+    // A call through `this` skips the transactional proxy, so this one opens the transaction too.
     @Transactional
     public Map<String, Object> completeHabit(
             String email,
             Long routineId,
             Long routineHabitId
+    ) {
+        return completeHabit(email, routineId, routineHabitId, null);
+    }
+
+    // timeZone is the browser's X-Time-Zone, which the Rewards account may follow (RewardService).
+    @Transactional
+    public Map<String, Object> completeHabit(
+            String email,
+            Long routineId,
+            Long routineHabitId,
+            String timeZone
     ) {
         Step step = getStep(email, routineId, routineHabitId);
         HabitCompletionStatus status = step.status();
@@ -203,6 +223,9 @@ public class RoutineRunService {
         habitCompletionRepository.saveAndFlush(completion);
 
         finishIfDone(step, now);
+
+        // Only a completed step can raise reward progress; skipping or postponing never does.
+        rewardService.onStepCompleted(step.run().getUser(), step.run(), step.records(), timeZone);
 
         return response(step);
     }
@@ -611,11 +634,13 @@ public class RoutineRunService {
                 );
     }
 
+    // Someone else's routine is "not found" too, as everywhere else (BUG-017).
     private Routine getRoutine(User user, Long routineId) {
         return routineRepository
                 .findByIdAndUserIdAndDeletedFalse(routineId, user.getId())
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Routine not found")
+                        new org.springframework.web.server.ResponseStatusException(
+                                org.springframework.http.HttpStatus.NOT_FOUND, "Routine not found")
                 );
     }
 

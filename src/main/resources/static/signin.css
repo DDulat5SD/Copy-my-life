@@ -143,7 +143,7 @@ body {
 .float-text span {
   display: block;
   font-size: 11px;
-  color: #8b93a3;
+  color: #667085;
   margin-top: 2px;
 }
 .overlay-text {
@@ -226,7 +226,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #9aa3b2;
+  color: #667085;
   font-size: 12px;
   margin-bottom: 22px;
 }
@@ -275,7 +275,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
   background: none;
   border: none;
   padding: 0;
-  color: #9aa3b2;
+  color: #667085;
   cursor: pointer;
   display: flex;
 }
@@ -397,7 +397,7 @@ input:focus { outline: none; border-color: #b7bdc9; }
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #94a3b8;
+  color: #667085;
   font-size: 11px;
   line-height: 1.4;
 }
@@ -434,4 +434,13 @@ input:focus { outline: none; border-color: #b7bdc9; }
 
 .signup-form-error[hidden] {
   display: none;
+}
+
+/* QA2-019: a tap target is at least 24 by 24 CSS pixels (WCAG 2.5.8). Only the height or width that
+   was short is raised; the look is unchanged. */
+.eye-toggle {
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
 }

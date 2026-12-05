@@ -336,12 +336,14 @@ class ProfileSectionsRegressionTest {
     void standalonePagesKeepWorkingWithTheSiteHeader() {
         for (String name : List.of("standaloneTodo", "standalonePosts")) {
             JsonNode view = page(name);
-            assertEquals("[\"Home\",\"Explore\",\"Top Routines\"]", view.path("links").toString(), name + " " + view);
+            // The header as approved since: Posts added (bf7936e), Settings left out of the menu (d72b347).
+            assertEquals("[\"Home\",\"Explore\",\"Top Routines\",\"Posts\"]", view.path("links").toString(), name + " " + view);
             assertEquals("Profile Owner", view.path("user").asString(), name + " " + view);
-            assertEquals("[\"Profile|profile.html\",\"Settings|profile.html#settings\",\"Log Out|\"]",
+            assertEquals("[\"Profile|profile.html\",\"Log Out|\"]",
                     view.path("menu").toString(), name + " " + view);
             assertTrue(view.path("menuOpens").asBoolean(), name + " " + view);
-            assertEquals("https://i.ibb.co/chRY80xC/image.png", view.path("logo").asString(), name);
+            // PERF-04: the site's own logo is served by the site itself now.
+            assertTrue(view.path("logo").asString().endsWith("img/brand/logo-128.png"), name + " " + view.path("logo"));
             assertTrue(view.path("items").asInt() > 0, name + " still lists the owner's content " + view);
         }
         JsonNode guest = page("headerGuest");

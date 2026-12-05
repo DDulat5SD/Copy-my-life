@@ -12,6 +12,16 @@ import java.util.Optional;
 public interface RoutineHabitRepository
         extends JpaRepository<RoutineHabit, Long> {
 
+    // Rewards Smart Streak: every link of the user's routines that are not deleted, with their
+    // routine and habit, to work out which days are planned (StreakRules.scheduledOn).
+    @Query("""
+            SELECT rh FROM RoutineHabit rh
+            JOIN FETCH rh.routine r
+            JOIN FETCH rh.habit
+            WHERE r.user.id = :userId AND r.deleted = false
+            """)
+    List<RoutineHabit> findStreakPlanOf(@Param("userId") Long userId);
+
     // Every link of the routine, deleted ones included; only finished runs need those.
     List<RoutineHabit> findByRoutineIdOrderByPositionAsc(
             Long routineId
@@ -114,4 +124,13 @@ public interface RoutineHabitRepository
     List<RoutineHabit> findTimedForReminders(
             @Param("userId") Long userId
     );
+
+    // BUG-003: how many activities each routine shows (the routine page counts the same rows),
+    // for many routines in one query, as [routine id, count] rows.
+    @Query("""
+            SELECT rh.routine.id, COUNT(rh) FROM RoutineHabit rh
+            WHERE rh.routine.id IN :ids AND rh.removedAt IS NULL
+            GROUP BY rh.routine.id
+            """)
+    List<Object[]> countActiveByRoutineIds(@Param("ids") Collection<Long> ids);
 }

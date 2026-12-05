@@ -90,7 +90,9 @@ class ImageUrlValidationApiTest {
         String token = register();
 
         for (String url : ALLOWED) {
-            assertEquals(200, updateProfile(token, url).statusCode(), url);
+            // SEC-05: a new profile photo address may not be plain http (mixed content).
+            int expected = url.startsWith("http:") ? 400 : 200;
+            assertEquals(expected, updateProfile(token, url).statusCode(), url);
         }
         assertEquals(200, updateProfile(token, null).statusCode());
     }

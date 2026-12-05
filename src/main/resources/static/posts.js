@@ -1,6 +1,24 @@
-// Posts: the one implementation behind posts.html and the profile's Posts section.
-// mount() draws into its root once; mounting the same root again only reloads the posts.
+// Posts: the one implementation behind posts.html, the profile's Posts section and the
+// community feed (community.html, options.feed). mount() draws into its root once; mounting the
+// same root again only reloads the posts.
 (function () {
+
+  // The community feed's action icons (decorative; each button also says what it does).
+  const ICONS = {
+    like: `<svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>`,
+    comment: `<svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4.5 20l1-4.1A7.5 7.5 0 1 1 20 12.5z"/></svg>`,
+    save: `<svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/></svg>`,
+    report: `<svg class="cp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`
+  };
+
+  // A long caption is shortened in the feed until "Read more".
+  const LONG_TEXT = 420;
+
+  // Authors' Rewards cosmetics (user-cosmetics.js); without that script names and avatars
+  // look as they always did.
+  function looks() {
+    return window.CopyMyLifeCosmetics || {avatarClass: () => "", nameHtml: (name) => name};
+  }
 
   // prefix keeps element ids unique when the profile shows this next to the to-do section.
   function template(prefix, heading) {
@@ -32,7 +50,11 @@
       <p class="mc-status" ${id("postsLoading")} role="status">Loading your posts…</p>
       <p class="mc-empty" ${id("postsEmpty")} hidden></p>
 
-      <div ${id("posts")}></div>`;
+      <div ${id("posts")}></div>
+
+      <div class="cp-more" ${id("moreBox")} hidden>
+        <button type="button" class="cp-btn cp-btn--ghost" ${id("loadMore")}>Load more posts</button>
+      </div>`;
   }
 
   function mount(root, options) {
@@ -47,9 +69,12 @@
     // itemId shows that one post only, as the server allows it (its owner, or anyone when public),
     // with its comments open.
     const itemId = options.itemId == null ? null : Number(options.itemId);
-    const owner = viewedUserId === null && itemId === null;
+    // The community feed: everyone's public posts, sorted "latest", "popular" or "following",
+    // a page at a time (GET /posts/feed). The page around it draws the heading and filters.
+    const feed = options.feed ? {sort: options.feed, page: 0, hasMore: false, busy: false, request: 0, failed: null} : null;
+    const owner = viewedUserId === null && itemId === null && feed === null;
 
-    root.innerHTML = template(options.idPrefix || "", options.heading !== false);
+    root.innerHTML = template(options.idPrefix || "", options.heading !== false && feed === null);
 
     const $ = (name) => root.querySelector(`[data-part="${name}"]`);
     const esc = SafeDom.escapeHtml;
@@ -113,7 +138,48 @@
       posts = posts.map((post) => (post.id === updated.id ? updated : post));
     }
 
+    function feedUrl(page) {
+      return "/posts/feed?sort=" + encodeURIComponent(feed.sort) + "&page=" + page + "&size=10";
+    }
+
+    // A newer sort or page answers last; an older answer is dropped, not shown.
+    async function loadFeed(more) {
+      const asked = ++feed.request;
+      feed.busy = true;
+      $("postsLoading").hidden = more;
+      if (!more) {
+        posts = [];
+        $("postsEmpty").hidden = true;
+        $("posts").innerHTML = "";
+      }
+      $("moreBox").hidden = !more;
+      $("loadMore").disabled = true;
+      $("loadMore").textContent = "Loading…";
+      try {
+        const data = await request(feedUrl(more ? feed.page + 1 : 0));
+        if (asked !== feed.request) return;
+        const known = new Set(posts.map((post) => post.id));
+        posts = posts.concat(data.posts.filter((post) => !known.has(post.id)));
+        feed.page = data.page;
+        feed.hasMore = data.hasMore;
+        feed.failed = null;
+        showMessage("");
+      } catch (error) {
+        if (asked !== feed.request) return;
+        // "Try again" repeats what failed: the first page, or the next one.
+        feed.failed = more ? "more" : "first";
+        showMessage((more ? "More posts could not be loaded. " : "Posts could not be loaded. ")
+            + (error instanceof TypeError ? "Check your connection and try again." : error.message));
+      }
+      feed.busy = false;
+      $("postsLoading").hidden = true;
+      render();
+    }
+
     async function load() {
+      if (feed) {
+        return loadFeed(false);
+      }
       $("postsLoading").hidden = false;
       try {
         posts = itemId !== null
@@ -132,7 +198,7 @@
 
     function when(value) {
       const date = new Date(value);
-      return isNaN(date) ? "" : date.toLocaleDateString(undefined, {year: "numeric", month: "short", day: "numeric"});
+      return isNaN(date) ? "" : date.toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"});
     }
 
     function badge(post) {
@@ -224,6 +290,88 @@
         </div>`;
     }
 
+    // ---- the community feed's card ----
+
+    const expanded = new Set();
+
+    function initial(name) {
+      return esc((String(name || "").trim().charAt(0) || "?").toUpperCase());
+    }
+
+    // The picture when the author has a safe one, else their initial; a picture that fails to
+    // load falls back to the initial too (see the error listener below).
+    function avatar(name, url, size, cosmetics) {
+      const safe = SafeDom.safeImageUrl(url);
+      return `
+        <span class="cp-avatar cp-avatar--${size}${looks().avatarClass(cosmetics)}" aria-hidden="true">
+          ${safe ? `<img class="cp-avatar__img" src="${esc(safe)}" alt="">` : ""}
+          <span class="cp-avatar__initial"${safe ? " hidden" : ""}>${initial(name)}</span>
+        </span>`;
+    }
+
+    // The author's public profile; their own posts lead to their own profile page.
+    function profileHref(item) {
+      return item.ownedByMe ? "profile.html" : "user-profile.html?id=" + encodeURIComponent(item.authorId);
+    }
+
+    function stamp(value) {
+      const date = new Date(value);
+      return isNaN(date) ? "" : date.toLocaleString("en-US", {year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"});
+    }
+
+    function feedText(post) {
+      if (!post.text) return "";
+      const id = Number(post.id);
+      const long = post.text.length > LONG_TEXT && !expanded.has(id);
+      const shown = long ? post.text.slice(0, LONG_TEXT).trimEnd() + "…" : post.text;
+      return `
+        <p class="cp-post__text">${esc(shown)}</p>
+        ${long ? `<button type="button" class="cp-link" data-social="expand">Read more</button>` : ""}`;
+    }
+
+    function feedCard(post) {
+      return `
+        <article class="cp-post post" data-id="${Number(post.id)}">
+          <header class="cp-post__head">
+            <a class="cp-author" href="${esc(profileHref(post))}">
+              ${avatar(post.authorName, post.authorAvatarUrl, "md", post.authorCosmetics)}
+              <span class="cp-author__text">
+                <span class="cp-author__name">${looks().nameHtml(esc(post.authorName || "User"), post.authorCosmetics)}</span>
+                <span class="cp-author__meta">${post.authorUsername ? "@" + esc(post.authorUsername) + " · " : ""}<time datetime="${esc(post.createdAt)}" title="${esc(stamp(post.createdAt))}">${esc(when(post.createdAt))}</time></span>
+              </span>
+            </a>
+            ${post.ownedByMe ? `<span class="cp-chip">Your post</span>` : ""}
+          </header>
+          ${feedText(post)}
+          ${photo(post)}
+          ${feedSocial(post)}
+        </article>`;
+    }
+
+    function feedSocial(post) {
+      const id = Number(post.id);
+      const liked = post.likedByMe === true;
+      const saved = post.savedByMe === true;
+      const open = openComments.has(id);
+
+      return `
+        <div class="cp-actions">
+          <button type="button" class="cp-action cp-action--like${liked ? " is-on" : ""}" data-social="like"
+                  aria-pressed="${liked}" ${likeBusy.has(id) ? "disabled" : ""}>
+            ${ICONS.like}<span>${liked ? "Liked" : "Like"}</span><span class="cp-action__count">${Number(post.likeCount) || 0}</span>
+          </button>
+          <button type="button" class="cp-action" data-social="toggle-comments" aria-expanded="${open}">
+            ${ICONS.comment}<span>Comment</span><span class="cp-action__count">${Number(post.commentCount) || 0}</span>
+          </button>
+          ${savable(post) ? `
+          <button type="button" class="cp-action cp-action--save${saved ? " is-on" : ""}" data-social="save"
+                  aria-pressed="${saved}" ${saveBusy.has(id) ? "disabled" : ""}>${ICONS.save}<span>${saved ? "Saved" : "Save"}</span></button>` : ""}
+          ${reportable(post) ? `
+          <button type="button" class="cp-action cp-action--report" data-social="report-post">${ICONS.report}<span>Report</span></button>` : ""}
+        </div>
+        ${open ? commentSection(id) : ""}`;
+    }
+
     function render() {
       const mine = owner && view === "mine";
 
@@ -239,6 +387,19 @@
         $("pageSubtitle").textContent = "Public posts by " + author + ".";
       }
 
+      if (feed) {
+        $("postsEmpty").textContent = feed.sort === "following"
+            ? "No public posts from people you follow yet. Follow members from their profiles to see their posts here."
+            : "No public posts yet. Share one from your profile and make it public to start the conversation.";
+        $("postsEmpty").hidden = posts.length > 0 || feed.busy || feed.failed === "first";
+        $("moreBox").hidden = feed.busy ? $("moreBox").hidden : !(feed.hasMore || feed.failed);
+        $("loadMore").textContent = feed.busy ? "Loading…" : feed.failed ? "Try again" : "Load more posts";
+        $("loadMore").disabled = feed.busy;
+        $("posts").innerHTML = posts.map(feedCard).join("");
+        loadPhotos();
+        return;
+      }
+
       $("postsEmpty").textContent = mine
           ? "You have not posted anything yet. Share your first post above."
           : owner
@@ -249,7 +410,7 @@
       $("posts").innerHTML = posts.map((post) => `
         <article class="mc-card post" data-id="${Number(post.id)}">
           <div class="mc-head">
-            <span class="post__meta">${esc(post.authorName)}${post.authorUsername ? " · @" + esc(post.authorUsername) : ""} · ${esc(when(post.createdAt))}</span>
+            <span class="post__meta">${looks().nameHtml(esc(post.authorName), post.authorCosmetics)}${post.authorUsername ? " · @" + esc(post.authorUsername) : ""} · ${esc(when(post.createdAt))}</span>
             ${badge(post)}
           </div>
           ${body(post)}
@@ -342,9 +503,10 @@
       }
 
       return `
-        <li class="post-comment" data-comment="${id}">
+        <li class="post-comment${feed ? " cp-comment" : ""}" data-comment="${id}">
+          ${feed ? avatar(item.authorName, item.authorAvatarUrl, "sm", item.authorCosmetics) : ""}
           <div class="post-comment__head">
-            <span class="post-comment__author">${esc(item.authorName || "User")}</span>
+            <span class="post-comment__author">${looks().nameHtml(esc(item.authorName || "User"), item.authorCosmetics)}</span>
             <span class="post-comment__meta">${item.authorUsername ? "@" + esc(item.authorUsername) + " · " : ""}${esc(when(item.createdAt))}</span>
           </div>
           <p class="post-comment__text">${esc(item.text)}</p>
@@ -513,6 +675,10 @@
         case "report-post":
           window.CopyMyLifeReport.open({type: "POST", id, token});
           break;
+        case "expand":
+          expanded.add(id);
+          render();
+          break;
         case "report-comment":
           window.CopyMyLifeReport.open({type: "POST_COMMENT", id: Number(button.dataset.comment), token});
           break;
@@ -576,6 +742,10 @@
       event.preventDefault();
       const file = $("newPostImage").files[0];
       if (!fieldError(event.target, $("newPostText").value.trim() || file ? "" : "Write something or add a photo.")) return;
+      // BUG-006: one post per press of Publish, however often it is clicked while sending.
+      const publish = event.target.querySelector('button[type="submit"], button:not([type])');
+      if (publish && publish.disabled) return;
+      if (publish) publish.disabled = true;
       run(async () => {
         const created = await request("/posts", "POST", form({
           text: $("newPostText").value,
@@ -584,6 +754,8 @@
         }));
         posts = [created, ...posts];
         $("newPostForm").reset();
+      }).finally(() => {
+        if (publish) publish.disabled = false;
       });
     });
 
@@ -652,7 +824,30 @@
       load();
     });
 
-    root.postsApp = {reload: load};
+    if (feed) {
+      $("loadMore").addEventListener("click", () => {
+        if (!feed.busy) loadFeed(feed.failed !== "first" && posts.length > 0);
+      });
+      // error does not bubble: listen while it travels down to the avatar.
+      $("posts").addEventListener("error", (event) => {
+        const img = event.target;
+        if (img.classList && img.classList.contains("cp-avatar__img")) {
+          img.hidden = true;
+          img.nextElementSibling.hidden = false;
+        }
+      }, true);
+    }
+
+    // sort(name) shows the feed in another order (latest, popular or following) from its first page.
+    root.postsApp = {
+      reload: load,
+      sort: (name) => {
+        if (!feed) return;
+        feed.sort = name;
+        feed.failed = null;
+        loadFeed(false);
+      }
+    };
     load().then(() => {
       if (itemId !== null && posts.length === 1 && !openComments.has(itemId)) {
         openComments.add(itemId);

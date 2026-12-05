@@ -158,7 +158,10 @@ class StoredXssBrowserRegressionTest {
     private Map<String, Object> seed() throws Exception {
         Account viewer = register("Viewer QA");
         put("/users/me", viewer.token(), Map.of("name", "Viewer QA", "username", "viewer" + suffix()));
-        Account attacker = register(hostile("name"));
+        // Sign-up now keeps names to 60 characters (BUG-011); a longer hostile name stored before
+        // that limit is put straight into the database, so the pages still meet one.
+        Account attacker = register("Attacker QA");
+        jdbc.update("update users set name = ? where id = ?", hostile("name"), attacker.id());
         put("/users/me", attacker.token(), Map.of(
                 "name", hostile("name"),
                 "username", hostile("username"),
@@ -168,11 +171,14 @@ class StoredXssBrowserRegressionTest {
         Account normal = register("Normal QA");
         put("/users/me", normal.token(), Map.of("name", "Normal QA", "bio", "Plain bio & <i>text</i>"));
 
-        long hostileRoutine = routine(attacker, hostile("title"), hostile("desc"), hostile("category"), 30, true);
+        // Categories now come from the list (I-03); hostile ones stored before that are written directly.
+        long hostileRoutine = routine(attacker, hostile("title"), hostile("desc"), "Morning", 30, true);
+        jdbc.update("update routines set category = ? where id = ?", hostile("category"), hostileRoutine);
         long hostileHabit = habit(attacker, hostileRoutine, hostile("habit"), 10);
         long jsImageRoutine = routine(attacker, "Js image routine", "d", "Morning", 30, true);
         long normalRoutine = routine(normal, "Morning \"plan\" & <b>focus</b>", "Normal description", "Morning", 30, true);
-        long ownRoutine = routine(viewer, hostile("own-title"), hostile("own-desc"), hostile("own-category"), 1, false);
+        long ownRoutine = routine(viewer, hostile("own-title"), hostile("own-desc"), "Morning", 1, false);
+        jdbc.update("update routines set category = ? where id = ?", hostile("own-category"), ownRoutine);
         habit(viewer, ownRoutine, hostile("own-habit"), 1);
 
         post("/routine-ratings/" + hostileRoutine, viewer.token(), Map.of("value", 5));
@@ -183,9 +189,11 @@ class StoredXssBrowserRegressionTest {
         post("/routine-comments/" + hostileRoutine, viewer.token(), Map.of("text", "viewer reply"));
 
         post("/friends/request/" + viewer.id(), attacker.token(), null);
-        Account sentTo = register(hostile("sent"));
+        Account sentTo = register("Sent QA");
+        jdbc.update("update users set name = ? where id = ?", hostile("sent"), sentTo.id());
         post("/friends/request/" + sentTo.id(), viewer.token(), null);
-        Account friend = register(hostile("friend"));
+        Account friend = register("Friend QA");
+        jdbc.update("update users set name = ? where id = ?", hostile("friend"), friend.id());
         JsonNode friendRequest = json.readTree(post("/friends/request/" + friend.id(), viewer.token(), null).body());
         put("/friends/requests/" + friendRequest.path("requestId").asLong() + "/accept", friend.token(), Map.of());
 

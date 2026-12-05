@@ -15,6 +15,9 @@ public class UserUpdateRequest {
     @Size(max = 255)
     private String email;
 
+    // Needed only when the email is being changed (SEC-03).
+    private String currentPassword;
+
     public String getName() {
         return name;
     }
@@ -29,5 +32,13 @@ public class UserUpdateRequest {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getCurrentPassword() {
+        return currentPassword;
+    }
+
+    public void setCurrentPassword(String currentPassword) {
+        this.currentPassword = currentPassword;
     }
 }

@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create a free CopyMyLife account to build routines, track habits and copy routines that inspire you.">
 <title>Sign Up — CopyMyLife</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +14,7 @@
     <link rel="stylesheet" href="theme.css?v=20261106">
 </head>
 <body data-mobile-page="signin">
-  <div class="page">
+  <main class="page">
     <div class="auth-card">
 
       <div class="photo-panel">
@@ -60,7 +62,7 @@
       <div class="form-panel">
           <a href="main.html" class="brand">
               <span class="brand-icon">
-                  <img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife logo">
+                  <img src="img/brand/logo-128.png" alt="CopyMyLife logo">
               </span>
               <span class="brand-name">CopyMyLife</span>
           </a>
@@ -75,6 +77,8 @@
                         type="text"
                         id="fullname"
                         placeholder="Your full name"
+                        maxlength="60"
+                        autocomplete="name"
                         required
                 >
 
@@ -114,31 +118,10 @@
       </div>
 
     </div>
-  </div>
+  </main>
+  <script src="password-field.js"></script>
   <script>
-  const passwordInput = document.getElementById("password");
-  const eyeToggle = document.querySelector(".eye-toggle");
-
-  eyeToggle.addEventListener("click", function () {
-    if (passwordInput.type === "password") {
-      passwordInput.type = "text";
-      eyeToggle.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-      `;
-    } else {
-      passwordInput.type = "password";
-      eyeToggle.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M2 2l20 20"/>
-          <path d="M9.9 5.1A9.7 9.7 0 0 1 12 5c5 0 9 4.5 10 7-0.4 1-1.1 2.2-2.1 3.3M6.7 6.7C4.7 8.1 3.3 10 2 12c1 2.5 5 7 10 7 1.5 0 2.9-.4 4.1-1"/>
-          <path d="M9.5 9.6a3 3 0 0 0 4.2 4.2"/>
-        </svg>
-      `;
-    }
-  });
+  CopyMyLifePassword.toggle(document.getElementById("password"), document.querySelector(".eye-toggle"));
 </script>
   <script>
       document.addEventListener("DOMContentLoaded", function () {
@@ -180,24 +163,8 @@
 
           const passwordError = createError(passwordInput, passwordAnchor);
 
-          const strength = document.createElement("div");
-          strength.className = "signup-strength";
-
-          strength.innerHTML = `
-        <div class="signup-strength-track">
-            <div class="signup-strength-fill"></div>
-        </div>
-        <div class="signup-strength-rules">
-            <span data-rule="length">At least 8 characters</span>
-            <span data-rule="letter">Contains a letter</span>
-            <span data-rule="number">Contains a number</span>
-            <span data-rule="special">Contains !#$%^&*_</span>
-        </div>
-    `;
-
-          passwordError.insertAdjacentElement("afterend", strength);
-
-          const strengthFill = strength.querySelector(".signup-strength-fill");
+          // The strength bar and rule list (password-field.js), right under the password's error.
+          const meter = CopyMyLifePassword.strengthMeter(passwordInput, passwordError);
 
           function setError(element, message) {
               element.textContent = message;
@@ -213,38 +180,18 @@
               return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value.trim());
           }
 
-          function passwordRules(value) {
-              return {
-                  length: value.length >= 8,
-                  letter: /\p{L}/u.test(value),
-                  number: /[0-9]/.test(value),
-                  special: /[!#$%^&*_]/.test(value)
-              };
-          }
-
           function updateStrength() {
-              const rules = passwordRules(passwordInput.value);
-              const passed = Object.values(rules).filter(Boolean).length;
-
-              strengthFill.style.width = (passed * 25) + "%";
-              strengthFill.style.background =
-                  passed === 4 ? "#16a34a" :
-                      passed >= 2 ? "#6366f1" : "#ef4444";
-
-              Object.entries(rules).forEach(([rule, valid]) => {
-                  const element = strength.querySelector(`[data-rule="${rule}"]`);
-                  element.classList.toggle("passed", valid);
-              });
-
-              return passed === 4;
+              return meter.update();
           }
 
+          // BUG-011: the same limits as the profile form (2 to 60 characters).
           function validateName() {
-              const valid = nameInput.value.trim().length >= 2;
+              const length = nameInput.value.trim().length;
+              const valid = length >= 2 && length <= 60;
 
               setError(
                   nameError,
-                  valid ? "" : "Please enter your full name."
+                  valid ? "" : length > 60 ? "Your name must be at most 60 characters." : "Please enter your full name."
               );
 
               return valid;
@@ -269,7 +216,7 @@
               setError(
                   passwordError,
                   valid ? "" : passwordInput.value
-                      ? "Your password must meet all 4 requirements."
+                      ? CopyMyLifePassword.RULES_MESSAGE
                       : "Please create a password."
               );
 
@@ -372,7 +319,8 @@
                   localStorage.setItem("token", data.token);
                   localStorage.setItem("user", JSON.stringify(data.user));
 
-                  window.location.href = "main.html";
+                  // A new account starts with the two-step setup; it can be skipped there.
+                  window.location.href = "onboarding.html";
 
               } catch (error) {
                   setError(

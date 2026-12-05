@@ -46,11 +46,10 @@ public class SavedPostService {
     public List<PostResponse> list(String email) {
         User viewer = postService.requireUser(email);
 
-        return savedPostRepository.findAllOf(viewer.getId()).stream()
+        return postService.toResponses(savedPostRepository.findAllOf(viewer.getId()).stream()
                 .map(SavedPost::getPost)
                 .filter(post -> postService.canView(viewer, post))
-                .map(post -> postService.toResponse(post, viewer))
-                .toList();
+                .toList(), viewer);
     }
 
     // Removing works even when the post can no longer be seen, so nothing is left stuck.

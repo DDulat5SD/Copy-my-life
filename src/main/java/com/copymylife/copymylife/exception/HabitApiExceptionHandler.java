@@ -12,11 +12,14 @@ import com.copymylife.copymylife.controller.HabitController;
 import com.copymylife.copymylife.controller.HabitLibraryController;
 import com.copymylife.copymylife.controller.LifestyleMatchingController;
 import com.copymylife.copymylife.controller.PostController;
+import com.copymylife.copymylife.controller.RewardController;
 import com.copymylife.copymylife.controller.RoutineCommentController;
 import com.copymylife.copymylife.controller.RoutineAssistantController;
 import com.copymylife.copymylife.controller.RoutineHabitController;
 import com.copymylife.copymylife.controller.TodoListController;
 import com.copymylife.copymylife.controller.UserController;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -29,6 +32,8 @@ import java.util.Map;
 // US-25: the admin content pages show their refusals too; only administrators reach them.
 // US-24: so does the admin reports page ("This report is already closed").
 // The routine assistant explains its refusals too; it only ever answers about the caller's own routines.
+// Before GlobalExceptionHandler, which answers every other controller.
+@Order(Ordered.HIGHEST_PRECEDENCE)
 @RestControllerAdvice(assignableTypes = {
         AdminCategoryController.class,
         AdminPostController.class,
@@ -42,6 +47,7 @@ import java.util.Map;
         HabitLibraryController.class,
         LifestyleMatchingController.class,
         PostController.class,
+        RewardController.class,
         RoutineCommentController.class,
         RoutineAssistantController.class,
         RoutineHabitController.class,

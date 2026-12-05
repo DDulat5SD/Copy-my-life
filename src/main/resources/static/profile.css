@@ -11,7 +11,7 @@
   --card-bg: #ffffff;
   --border: #eaecf3;
   --gray-text: #6b7280;
-  --gray-light: #9ca3af;
+  --gray-light: #667085;
   --blue-link: #4457e8;
   --shadow: 0 2px 10px rgba(23, 27, 77, 0.05);
 }
@@ -192,7 +192,8 @@ button {
 
 .profile-handle {
   font-size: 14px;
-  color: var(--gray-light);
+  /* D-03: 4.8:1 on white instead of 2.5:1. */
+  color: #6b7280;
   margin-bottom: 8px;
 }
 
@@ -440,7 +441,7 @@ button {
 
 .routine-desc {
   font-size: 13.5px;
-  color: #8a8ea3;
+  color: #636a80;
   margin-bottom: 16px;
 }
 
@@ -494,7 +495,7 @@ button {
 
 .progress-card-header p {
   font-size: 13.5px;
-  color: #8a8ea3;
+  color: #636a80;
 }
 
 .week-select {
@@ -715,7 +716,7 @@ button {
   border-radius: 50%;
 
   background: #DDE4FF;
-  color: #5B6BF0;
+  color: #3B47C4;
 
   font-weight: 700;
 }
@@ -994,8 +995,8 @@ button {
 
   padding: 10px 16px;
 
-  background: #ffffff;
-  border: 1px solid #e2e8f2;
+  background: var(--nav-bg, #ffffff);
+  border: 1px solid var(--nav-border, #e2e8f2);
   border-radius: 14px;
 
   color: #171b4d;
@@ -1014,8 +1015,13 @@ button {
 
 .profile-nav-btn:hover {
   transform: translateY(-1px);
-  border-color: #ccd5e6;
+  border-color: var(--nav-border-strong, #ccd5e6);
   box-shadow: 0 7px 18px rgba(23, 27, 77, 0.08);
+}
+
+.profile-nav-btn:focus-visible {
+  outline: 3px solid #6c7cf0;
+  outline-offset: 2px;
 }
 
 .profile-nav-icon {
@@ -1027,25 +1033,6 @@ button {
   justify-content: center;
 
   border-radius: 12px;
-}
-
-.calendar-icon {
-  color: #cf9417;
-  background: #fff3d7;
-}
-
-.habits-icon {
-  color: #8b56dd;
-  background: #f2eaff;
-}
-
-.progress-nav-icon {
-  color: #5274df;
-  background: #eaf0ff;
-}
-.calendar-page-icon {
-  color: #5b5fe0;
-  background: #e8e8ff;
 }
 
 .nav-arrow {
@@ -1455,7 +1442,7 @@ button {
 
 .my-routines-page-header p {
   font-size: 15px;
-  color: #747b92;
+  color: #5f677d;
 }
 
 .my-routines-create-btn {
@@ -1686,7 +1673,7 @@ button {
 }
 
 .routine-rating-count {
-  color: #8b93a5;
+  color: #636b7f;
 }
 .habits-content {
   width: 100%;
@@ -2833,27 +2820,6 @@ a.friend-view-btn {
 
 
 
-.friends-nav-icon {
-  background: #dff7ed;
-  color: #23a77a;
-}
-
-
-.profile-nav-btn.active {
-  background: #e8edff;
-  border-color: #dce4ff;
-
-  color: #193bb2;
-}
-
-.profile-nav-btn.active .friends-nav-icon {
-  background: #d6f6e9;
-  color: #20a675;
-}
-
-.profile-nav-btn.active .nav-arrow {
-  color: #193bb2;
-}
 
 
 @media (max-width: 900px) {
@@ -3183,6 +3149,65 @@ a.friend-view-btn {
   font-size: 12px;
 }
 
+/* Suggested professions, interests and goals in Edit profile (profile-options.js). */
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #D9DEE8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #334155;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.preset-chip:hover {
+  border-color: #b9aef8;
+}
+
+.preset-chip:focus-visible {
+  outline: 3px solid #7c5cfa;
+  outline-offset: 2px;
+}
+
+.preset-chip[aria-pressed="true"] {
+  border-color: #7c5cfa;
+  background: #f1ecff;
+  color: #4c2fc4;
+}
+
+.preset-chip[aria-pressed="true"]::before {
+  content: "✓";
+  font-weight: 700;
+}
+
+#editGoals + .edit-profile-hint {
+  margin-top: 6px;
+}
+
+/* The username rules sit just under their field, with clear space before Profession. */
+#editUsername + .edit-profile-hint {
+  margin: 6px 0 0;
+  line-height: 1.45;
+}
+
+#editUsername + .edit-profile-hint + label {
+  margin-top: 22px;
+}
+
 .edit-profile-error {
   margin: 10px 0 0;
   padding: 10px 12px;
@@ -3476,13 +3501,44 @@ a.friend-view-btn {
 
 }
 
-/* AI Assistant section (assistant.js, lifestyle-matches.js). */
-.ai-nav-icon {
-  background: #efe9ff;
-  color: #6a3fd6;
+/* ---------- Profile sidebar card colours ----------
+   Each card has its own soft background, a matching border and a stronger accent for
+   the icon and, when selected, the outline. Size and layout stay in .profile-nav-btn.
+   The Autumn theme still uses its own warm colours (theme.css). */
+#calendarNav     { --nav-bg: #ECEEFF; --nav-border: #DADDFB; --nav-border-strong: #C3C8F6; --nav-accent: #5B5FE0; }
+#myRoutinesNav   { --nav-bg: #FFF3D8; --nav-border: #F5E1B0; --nav-border-strong: #EDCF88; --nav-accent: #C98A0E; }
+#myHabitsNav     { --nav-bg: #F1EBFF; --nav-border: #E0D4FB; --nav-border-strong: #CDBBF5; --nav-accent: #8B56DD; }
+#progressNav     { --nav-bg: #E9F4FF; --nav-border: #D2E6FA; --nav-border-strong: #B6D5F4; --nav-accent: #3F7FD6; }
+#aiAssistantNav  { --nav-bg: #FCEAFF; --nav-border: #F1D3F6; --nav-border-strong: #E5B9EE; --nav-accent: #A53FC2; }
+#friendsNav      { --nav-bg: #E8F8EE; --nav-border: #CDEEDA; --nav-border-strong: #AEE0C2; --nav-accent: #23A77A; }
+#creatorStatsNav { --nav-bg: #E5F7F6; --nav-border: #C9ECE9; --nav-border-strong: #A6DDD8; --nav-accent: #159A8C; }
+#rewardsNav      { --nav-bg: #FFF2E4; --nav-border: #FBDDBC; --nav-border-strong: #F5C68F; --nav-accent: #D9782A; }
+#todoListsNav    { --nav-bg: #F3F9E4; --nav-border: #E0EEC0; --nav-border-strong: #CCE29C; --nav-accent: #6A9A1F; }
+#postsNav        { --nav-bg: #FFF0F3; --nav-border: #FBD6DF; --nav-border-strong: #F5BAC8; --nav-accent: #D2466F; }
+#settingsNav     { --nav-bg: #E9F8FC; --nav-border: #CDEDF6; --nav-border-strong: #AEDFEE; --nav-accent: #1F94B5; }
+
+.profile-nav-btn .profile-nav-icon {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--nav-accent, #5b5fe0);
+  box-shadow: 0 1px 3px rgba(23, 27, 77, 0.06);
 }
 
-.profile-nav-btn.active .ai-nav-icon {
-  background: #e4dbff;
-  color: #5a2fc7;
+.profile-nav-btn .nav-arrow {
+  color: var(--nav-accent, #8f9aaf);
+  opacity: 0.55;
+}
+
+/* Selected: the card's own colour with a stronger outline in its accent. */
+.profile-nav-btn.active {
+  border-color: var(--nav-accent, #193bb2);
+  box-shadow: inset 0 0 0 1px var(--nav-accent, #193bb2), 0 8px 20px rgba(23, 27, 77, 0.1);
+  color: #171b4d;
+}
+
+.profile-nav-btn.active .profile-nav-icon {
+  background: #ffffff;
+}
+
+.profile-nav-btn.active .nav-arrow {
+  opacity: 1;
 }

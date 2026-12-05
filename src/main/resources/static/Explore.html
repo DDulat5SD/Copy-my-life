@@ -1,20 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore routines on CopyMyLife: search by person, category or habit and copy the routines that fit your life.">
   <title>Explore routines — CopyMyLife</title>
   <script src="safe-dom.js"></script>
+  <script src="user-cosmetics.js"></script>
   <script src="session.js"></script>
   <script defer src="reminders.js"></script>
+  <script defer src="rewards-notices.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="site-rating.css">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital@1&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="notice.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital@1&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="Explore_Style.css?v=20261106">
+<link rel="stylesheet" href="site-header.css?v=20261106">
 <link rel="stylesheet" href="mobile.css?v=20261106">
+<link rel="stylesheet" href="user-cosmetics.css">
 <link rel="stylesheet" href="theme.css?v=20261106">
 <style>
 
@@ -31,12 +38,19 @@ body.halloween-mode .featured-img img {object-position: center 18%;}
 
 body.halloween-mode .filters { scrollbar-color: #6b3f4c transparent; }
 .halloween-filters > .chip { flex-shrink: 0; white-space: nowrap; }
-.halloween-btn { color: #ba5b16; }
+.halloween-btn { color: #974a0f; }
+/* QA2-013: the Halloween chip's light-theme brown is too dark on the dark themes (3.1 to 4.0:1). */
+html:is([data-theme="dark"], [data-theme="aurora"], [data-theme="ocean"], [data-theme="cyberpunk"], [data-theme="nebula"]) body:not(.halloween-mode) .halloween-btn { color: #ffae56; }
 .halloween-btn .halloween-pumpkin { flex: 0 0 16px; width: 16px; height: 16px; }
 .halloween-btn:hover { box-shadow: 0 0 12px rgba(255,122,32,.22); border-color: #ec9a53; }
 body.halloween-transition-ready { transition: background-color .35s ease, color .35s ease; }
-body.halloween-mode { --bg:#130d1b; --white:#1e1427; --navy:#f9eef6; --text:#d3c1d6; --gray:#bdacc1; --border:#4b3346; --placeholder:#392538; background-color:#130d1b; color:#f9eef6; }
-body.halloween-mode .explore-hero { background: radial-gradient(ellipse at 75% 12%,rgba(255,103,35,.2),transparent 42%),radial-gradient(ellipse at 15% 85%,rgba(121,49,139,.25),transparent 55%),#160e1e; }
+body.halloween-mode { --bg:#130d1b; --white:#1e1427; --navy:#f9eef6; --text:#d3c1d6; --gray:#bdacc1; --border:#4b3346; --placeholder:#392538; color:#f9eef6; }
+/* One Halloween background for the whole page, header to bottom, whatever the site theme:
+   the orange and purple glows sit on the page itself and the hero is transparent, so
+   nothing starts again below the filters, and a longer page (View all) just continues. */
+html:has(> body.halloween-mode) { background:#130d1b; }
+html body.halloween-mode { min-height:100vh; background:radial-gradient(900px 560px at 75% 110px,rgba(255,103,35,.2),transparent 70%),radial-gradient(1100px 700px at 15% 470px,rgba(121,49,139,.25),transparent 70%),#130d1b !important; }
+body.halloween-mode .explore-hero { background:transparent; }
 body.halloween-mode .halloween-btn.chip-active { background:#48231e; color:#ffae56; border-color:#bb6b38; box-shadow:0 0 18px rgba(255,116,32,.13); }
 body.halloween-mode .featured,body.halloween-mode .card,body.halloween-mode .mini-card,body.halloween-mode .promo { border-color:#583847; }
 body.halloween-mode .featured-btn,body.halloween-mode .card-btn { background:#fb832e; color:#21131b; }
@@ -98,16 +112,19 @@ body.halloween-mode #viewAllGrid .view-all-link { color: #ffae75; }
 body.halloween-mode #viewAllGrid .view-all-description,
 body.halloween-mode #viewAllGrid .view-all-meta { color: #d3c1d6; }
 body.halloween-mode #viewAllGrid .view-all-image { background: #170e1b; }
-/* The site header keeps its own colors while the Halloween page below is dark. */
+/* The header lies on the same Halloween background, in the page's light Halloween colours. */
 body.halloween-mode .header {
-  --white:#FFFFFF;
-  --navy:#15213B;
-  --text:#334155;
-  --gray:#64748B;
-  --border:#E6EAF1;
-  --placeholder:#E8ECF3;
-  color:#15213B;
+  background:transparent;
+  border-bottom-color:rgba(249, 238, 246, .10);
 }
+/* Its text is set in fixed light-theme colours (Explore_Style.css) and, in Autumn, with
+   !important; on the dark Halloween header it uses the light Halloween colours instead. */
+body.halloween-mode .header :is(.logo-text, .user-trigger, .user-name, .chevron) { color:#F9EEF6 !important; }
+body.halloween-mode .header .nav-link { color:#E6D6E8 !important; }
+body.halloween-mode .header .nav-link-active { color:#FFAE56 !important; font-weight:600; }
+body.halloween-mode .header .nav-link:is(:hover, :focus-visible) { color:#FFAE56 !important; }
+body.halloween-mode .header .user-trigger:is(:hover, .open) { background:rgba(249, 238, 246, .12); }
+body.halloween-mode .header :is(.nav-link, .user-trigger):focus-visible { outline:2px solid #FFAE56; outline-offset:3px; }
 body.halloween-mode .view-all-btn { background:#FB832E; border-color:#FB832E; color:#21131B; }
 body.halloween-mode .view-all-btn:hover { background:#FFAA59; border-color:#FFAA59; color:#21131B; }
 body.halloween-mode .view-all-btn span { color:inherit; }
@@ -188,7 +205,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
     <div class="container header-inner">
       <a href="main.html" class="logo">
         <span class="logo-icon">
-          <img src="https://i.ibb.co/chRY80xC/image.png" alt="">
+          <img src="img/brand/logo-128.png" alt="">
         </span>
         <span class="logo-text">CopyMyLife</span>
       </a>
@@ -203,6 +220,10 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
         <a href="top-routines.html" class="nav-link">
           Top Routines
+        </a>
+
+        <a href="community.html" class="nav-link">
+          Posts
         </a>
 
         <div id="authArea">
@@ -276,16 +297,27 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
           <p id="exploreSearchStatus" class="explore-search-status" role="status" aria-live="polite" hidden></p>
 
-          <!-- Every AI feature (routine assistant, similar people, summaries) lives in the profile. -->
-          <a id="aiAssistantButton" class="explore-ai-button" href="profile.html#ai-generate">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
-              <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
-              <path d="M5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6z"/>
-            </svg>
-            AI Assistant
-          </a>
+          <div class="explore-actions">
+            <!-- Every AI feature (routine assistant, similar people, summaries) lives in the profile. -->
+            <a id="aiAssistantButton" class="explore-ai-button" href="profile.html#ai-generate">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>
+                <path d="M5 2l.6 1.4L7 4l-1.4.6L5 6l-.6-1.4L3 4l1.4-.6z"/>
+              </svg>
+              AI Assistant
+            </a>
+
+            <!-- The profile opens its Create Routine form, sending signed-out visitors to login first. -->
+            <a id="createRoutineButton" class="explore-ai-button" href="profile.html#create-routine">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              Create routine
+            </a>
+          </div>
 
         </div>
 
@@ -602,7 +634,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
         promoText: "Explore how real people structure their days — and find what works for you.",
         promoNote: "Small steps.<br>Big change.",
 
-        accent: "#5B6BF0",
+        accent: "#4E5CE0",
         soft: "#EEF0FE",
         promo: "#FCEFE6",
         circle: "#F9DCC8",
@@ -872,6 +904,10 @@ body.halloween-mode #viewAllGrid .view-all-image {
     let activeCategory = "all";
 
     let isViewAllOpen = false;
+
+    // BUG-004: while a search is typed the full list (View all) is open, so every match shows at
+    // once; clearing the search puts View all back the way it was.
+    let viewAllBeforeSearch = null;
 
     let publicRoutines = [];
     // "loading", "done" or "failed" for each routine list Explore shows.
@@ -1260,7 +1296,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
         if (routine.image) {
           return `
-        <img src="${routine.image}" alt="${routine.name}">
+        <img src="${routine.image}" alt="${routine.name}" loading="lazy" decoding="async">
       `;
         }
 
@@ -1275,10 +1311,14 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
         const value = Math.max(0, Math.min(5, Number(rating) || 0));
 
-        const percent = (value / 5) * 100;
+        // Whole stars only: the rounded rating fills that many; the number keeps its decimal.
+        const percent = Math.round(value) * 20;
+
+        // D-05: "No ratings yet" instead of "0.0 (0)"; the stars carry a spoken summary.
+        const rated = Number(count) > 0;
 
         return `
-      <div class="routine-rating-display">
+      <div class="routine-rating-display" role="img" aria-label="${rated ? `Rated ${value.toFixed(1)} out of 5 from ${Number(count)} rating${Number(count) === 1 ? "" : "s"}` : "No ratings yet"}">
 
         <span
             class="routine-rating-stars"
@@ -1286,11 +1326,11 @@ body.halloween-mode #viewAllGrid .view-all-image {
         </span>
 
         <span class="routine-rating-value">
-          ${value.toFixed(1)}
+          ${rated ? value.toFixed(1) : "No ratings yet"}
         </span>
 
         <span class="routine-rating-count">
-          (${count || 0})
+          ${rated ? `(${Number(count)})` : ""}
         </span>
 
       </div>
@@ -1298,18 +1338,15 @@ body.halloween-mode #viewAllGrid .view-all-image {
     }
 
 
+    // Five whole stars: the rounded rating fills that many, the rest stay empty.
     function renderStars(averageRating) {
-      const value = Number(averageRating || 0);
+      const filled = Math.round(Math.max(0, Math.min(5, Number(averageRating) || 0)));
       let starsHtml = "";
 
       for (let i = 1; i <= 5; i++) {
-        if (value >= i) {
-          starsHtml += `<span class="star filled">★</span>`;
-        } else if (value >= i - 0.5) {
-          starsHtml += `<span class="star half">★</span>`;
-        } else {
-          starsHtml += `<span class="star empty">★</span>`;
-        }
+        starsHtml += i <= filled
+            ? `<span class="star filled">★</span>`
+            : `<span class="star empty">★</span>`;
       }
 
       return starsHtml;
@@ -1321,13 +1358,19 @@ body.halloween-mode #viewAllGrid .view-all-image {
       const averageRating = Number(routine.averageRating || 0).toFixed(1);
       const ratingCount = Number(routine.ratingCount || 0);
 
+      // D-05: "No ratings yet" instead of "0.0 (0)"; the stars carry a spoken summary.
+      const rated = ratingCount > 0;
+      const summary = rated
+          ? `Rated ${averageRating} out of 5 from ${ratingCount} rating${ratingCount === 1 ? "" : "s"}`
+          : "No ratings yet";
+
       return `
-    <div class="routine-rating-display">
+    <div class="routine-rating-display" role="img" aria-label="${summary}">
       <div class="rating-stars">
         ${renderStars(Number(routine.averageRating || 0))}
       </div>
-      <span class="rating-value">${averageRating}</span>
-      <span class="rating-count">(${ratingCount})</span>
+      <span class="rating-value">${rated ? averageRating : "No ratings yet"}</span>
+      <span class="rating-count">${rated ? `(${ratingCount})` : ""}</span>
     </div>
   `;
     }
@@ -1384,8 +1427,8 @@ body.halloween-mode #viewAllGrid .view-all-image {
           </p>
 
           <div class="meta">
-            <span>✓ ${featured.habits} habits</span>
-            <span>◷ ${featured.hours}</span>
+            <span>✓ ${habitsText(featured)}</span>
+            <span>◷ ${hoursText(featured)}</span>
           </div>
 
         ${featuredDbRoutine
@@ -1466,8 +1509,8 @@ body.halloween-mode #viewAllGrid .view-all-image {
           </p>
 
           <div class="meta card-meta">
-            <span>✓ ${routine.habits} habits</span>
-            <span>◷ ${routine.hours}</span>
+            <span>✓ ${habitsText(routine)}</span>
+            <span>◷ ${hoursText(routine)}</span>
           </div>
 
           ${dbRoutine ? renderRatingDisplay(dbRoutine) : ""}
@@ -1517,11 +1560,11 @@ body.halloween-mode #viewAllGrid .view-all-image {
             <div class="meta mini-meta">
 
               <span>
-                ✓ ${routine.habits} habits
+                ✓ ${habitsText(routine)}
               </span>
 
               <span>
-                ◷ ${routine.hours}
+                ◷ ${hoursText(routine)}
               </span>
 
             </div>
@@ -1811,7 +1854,8 @@ body.halloween-mode #viewAllGrid .view-all-image {
         renderShowcase(activeCategory);
 
 
-        isViewAllOpen = false;
+        // A search in progress keeps its full list open (BUG-004).
+        isViewAllOpen = viewAllBeforeSearch !== null;
 
         updateViewAllButton();
 
@@ -2010,15 +2054,17 @@ body.halloween-mode #viewAllGrid .view-all-image {
               .filter(Boolean)
               .map(escapeHtml)
               .join(" · ");
+      // Rewards 1.0: the member's equipped cosmetics.
+      const frame = CopyMyLifeCosmetics.avatarClass(person.cosmetics);
       const avatar = SafeDom.imageSrc(person.avatarUrl)
-              ? `<img class="person-avatar" src="${SafeDom.imageSrc(person.avatarUrl)}" alt="">`
-              : `<span class="person-avatar person-initial" aria-hidden="true">${escapeHtml((person.name || "U").charAt(0).toUpperCase())}</span>`;
+              ? `<img class="person-avatar${frame}" src="${SafeDom.imageSrc(person.avatarUrl)}" alt="">`
+              : `<span class="person-avatar person-initial${frame}" aria-hidden="true">${escapeHtml((person.name || "U").charAt(0).toUpperCase())}</span>`;
 
       return `
     <a class="person-result" href="user-profile.html?id=${Number(person.id)}">
       ${avatar}
       <span class="person-text">
-        <span class="person-name">${name}</span>
+        <span class="person-name">${CopyMyLifeCosmetics.nameHtml(name, person.cosmetics)}</span>
         <span class="person-detail">${details}</span>
       </span>
     </a>
@@ -2028,6 +2074,18 @@ body.halloween-mode #viewAllGrid .view-all-image {
     function applyFilters() {
 
       const query = normalizeSearchText(searchInput.value);
+
+      if (query !== "" && viewAllBeforeSearch === null) {
+        viewAllBeforeSearch = isViewAllOpen;
+        isViewAllOpen = true;
+        updateViewAllButton();
+        renderViewAll();
+      } else if (query === "" && viewAllBeforeSearch !== null) {
+        isViewAllOpen = viewAllBeforeSearch;
+        viewAllBeforeSearch = null;
+        updateViewAllButton();
+        renderViewAll();
+      }
 
       const routineResults = document.getElementById("routineResults");
 
@@ -2221,7 +2279,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
       const imageHtml = routine.image
                   ? `
-                <img
+                <img loading="lazy" decoding="async"
                     src="${routine.image}"
                     alt="${routine.name}">
               `
@@ -2261,11 +2319,11 @@ body.halloween-mode #viewAllGrid .view-all-image {
               <div class="view-all-meta">
 
                   <span>
-                      ✓ ${routine.habits} habits
+                      ✓ ${habitsText(routine)}
                   </span>
 
                   <span>
-                      ◷ ${routine.hours}
+                      ◷ ${hoursText(routine)}
                   </span>
 
                   ${dbRoutine ? renderSaveButton(dbRoutine) : ""}
@@ -2300,7 +2358,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
       const imageHtml = SafeDom.imageSrc(routine.imageUrl)
 
                       ? `
-                    <img
+                    <img loading="lazy" decoding="async"
                         src="${SafeDom.imageSrc(routine.imageUrl)}"
                         alt="${title}">
                   `
@@ -2500,7 +2558,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
         console.error(error);
 
-        alert(
+        cmlNotice(
                 "Failed to update saved routine"
         );
 
@@ -2576,7 +2634,7 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
         console.error(error);
 
-        alert(
+        cmlNotice(
                 "Failed to update liked routine"
         );
 
@@ -2719,8 +2777,6 @@ body.halloween-mode #viewAllGrid .view-all-image {
         builtInRoutines = await response.json();
         exploreLoads.builtIn = "done";
 
-        console.log("BUILT-IN ROUTINES:", builtInRoutines);
-
         renderShowcase(activeCategory);
 
         if (isViewAllOpen) {
@@ -2742,6 +2798,27 @@ body.halloween-mode #viewAllGrid .view-all-image {
               .trim();
     }
 
+
+    // BUG-003: a card shows its routine's real number of activities and length once the
+    // built-in routines are loaded; the written-in values are only a first guess until then.
+    function habitsText(card) {
+      const routine = findBuiltInRoutine(card.name);
+      const count = routine && Number.isInteger(routine.habitCount) ? routine.habitCount : card.habits;
+      return count + (count === 1 ? " habit" : " habits");
+    }
+
+    function hoursText(card) {
+      const routine = findBuiltInRoutine(card.name);
+      const minutes = routine && Number(routine.durationMinutes);
+      if (!minutes) {
+        return card.hours;
+      }
+      if (minutes < 60) {
+        return "~ " + minutes + " min";
+      }
+      const hours = Math.round(minutes / 60);
+      return "~ " + hours + (hours === 1 ? " hour" : " hours");
+    }
 
     function findBuiltInRoutine(name) {
 
@@ -2811,12 +2888,6 @@ body.halloween-mode #viewAllGrid .view-all-image {
         publicRoutines =
                 await response.json();
         exploreLoads.public = "done";
-
-
-        console.log(
-                "PUBLIC ROUTINES:",
-                publicRoutines
-        );
 
 
         if (isViewAllOpen) {
@@ -2967,6 +3038,13 @@ body.halloween-mode #viewAllGrid .view-all-image {
         message = "Searching…";
       } else if (typed && searchState === "failed") {
         message = "The search could not reach the server, so only what is shown on this page was searched. Please try again.";
+      } else if (typed) {
+        // BUG-004: how many routines the search found, featured and listed together.
+        const shown = [...document.getElementById("routineResults").querySelectorAll(".featured, .card, .mini-card")]
+                .filter(card => card.style.display !== "none").length;
+        const { filteredStatic, filteredPublic } = viewAllMatches();
+        const found = shown + filteredStatic.length + filteredPublic.length;
+        message = found === 0 ? "" : found + (found === 1 ? " routine found" : " routines found");
       }
 
       status.textContent = message;
@@ -3055,6 +3133,33 @@ body.halloween-mode #viewAllGrid .view-all-image {
       });
     }
 
+    // Accessibility: the category chips are toggle buttons; aria-pressed follows chip-active, also for
+    // chips added later, and Space presses one as it would a button.
+    (function () {
+      const firstChip = document.querySelector(".chip");
+      const row = firstChip && firstChip.parentElement;
+      if (!row) return;
+      const sync = chip => {
+        chip.setAttribute("role", "button");
+        chip.setAttribute("aria-pressed", String(chip.classList.contains("chip-active")));
+      };
+      row.querySelectorAll(".chip").forEach(sync);
+      new MutationObserver(records => records.forEach(record => {
+        if (record.type === "attributes" && record.target.classList.contains("chip")) {
+          sync(record.target);
+        }
+        record.addedNodes.forEach(node => {
+          if (node.nodeType === 1 && node.classList.contains("chip")) sync(node);
+        });
+      })).observe(row, {subtree: true, childList: true, attributes: true, attributeFilter: ["class"]});
+      row.addEventListener("keydown", event => {
+        if (event.key === " " && event.target.classList.contains("chip")) {
+          event.preventDefault();
+          event.target.click();
+        }
+      });
+    })();
+
     // A category added by an administrator has no showcase of its own: its routines are under View all.
     function selectAddedCategory(event) {
       event.preventDefault();
@@ -3087,6 +3192,8 @@ body.halloween-mode #viewAllGrid .view-all-image {
 
   </script>
   <script src="site-rating.js"></script>
+<script src="notice.js"></script>
+<script src="dialogs.js"></script>
 <script defer src="mobile.js"></script>
 <script src="theme.js"></script>
 </body>

@@ -489,7 +489,9 @@ class TodaysRoutineRunRegressionTest {
             assertFalse(view.path("startDisabled").asBoolean(), name + " " + view);
             assertEquals("Start routine", view.path("startText").asString(), name + " " + view);
             assertEquals("", view.path("hint").asString(), name + " " + view);
-            assertEquals(List.of(message), texts(view.path("dialogs")), name + " " + view);
+            // QA2-008: the reason is in the page's own notice dialog; no native alert opens.
+            assertEquals(List.of(message), texts(view.path("notices")), name + " " + view);
+            assertTrue(view.path("dialogs").isEmpty(), name + " " + view);
             assertFalse(view.path("leftPage").asBoolean(), name + " stays on the routine page");
         });
     }
