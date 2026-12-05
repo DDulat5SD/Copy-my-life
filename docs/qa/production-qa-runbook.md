@@ -40,3 +40,6 @@ python docs/qa/evidence/production-qa-signed-in.py <credentials-file> <results.j
 - Record every result in [test-cases.md](test-cases.md) as **production** results with the run date and deployment id (`railway deployment list --service CopyMyLife`), separate from staging.
 - **Cleanup:** an account with activity cannot be deleted by its owner. Ask an administrator to ban or remove the QA account after the defense, or leave it clearly named `QA Week14 Tester`.
 - Any FAIL: open a GitHub Issue with a severity label (see the issue review), fix through a reviewed PR, retest on staging, then on production.
+
+## TC-41: finishing the Shop purchase
+The Rewards and Shop run (`production-qa-rewards.py`, 14 steps: 13 PASS, 1 BLOCKED) found the cheapest item to be **Streak Freeze at 400 Points** and the QA account **390 Points short**. The purchase itself needs one of: (1) an administrator grant of at least 390 Points to the QA account (`POST /admin-api/rewards/users/{id}/grants`, maximum 1,000 per grant; needs an administrator account and explicit authorization), or (2) about six days of normal use (daily check-in 10 Points plus up to two routines a day at 30). Then buy exactly one Streak Freeze, check the Points deduction, the `PURCHASE` ledger row and the inventory, and repeat the same request with the same `Idempotency-Key` to prove it is not charged twice.
