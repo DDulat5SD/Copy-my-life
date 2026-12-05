@@ -16,19 +16,20 @@ Everything here is verified against the repository, GitHub and the running servi
 ### Manual results by environment
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| **Production**, Week 13 table (48 cases, first run `1fbd518`; TC-10 and the QA-account run on `042aefdc`) | 40 (29 + TC-10 + 10 unblocked) | 0 now (TC-10 FAIL at the first run, kept in the table) | 3 | 0 |
+| **Production**, Week 13 table (48 cases, first run `1fbd518`; TC-10 and the QA-account run on `042aefdc`) | 42 (29 + TC-10 + 12 unblocked) | 0 now (TC-10 FAIL at the first run, kept in the table) | 1 | 0 |
 | **Production**, 21 read-only guest checks (`042aefdc`) | 21 | 0 | 0 | 0 |
 | **Production**, signed-in QA-account run (36 steps, TC-198 to TC-233, own data only, no optional flags) | 31 | 0 | 5 (not authorized in that run) | 0 |
 | **Production**, visibility, copy of a QA-owned routine and read-only Rewards (23 steps, TC-234 to TC-256) | 23 | 0 | 0 | 0 |
+| **Production**, follow, like, comment, reply and removal between two QA accounts (40 steps, TC-257 to TC-296) | 40 | 0 | 0 | 0 |
 | **Staging**, first signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | **Staging**, Week 14 story checks | 100 | 0 | 0 | 0 |
 | **Staging**, gap-closing checks and Chrome checks (TC-170 to TC-197) | 28 | 0 | 0 | 0 |
 | Original Week 10 table (production, Week 10) | 15 cases, all marked PASS on the PDF | - | - | only the first pages could be transcribed: [week10-original-test-cases.md](../qa/week10-original-test-cases.md) |
 
-The 3 production cases still BLOCKED are TC-30 follow, TC-32 like and comment on others and TC-41 Rewards writes and Shop purchase; TC-34 copy and TC-38 visibility are PASS with limited scope (a QA-owned routine and a guest visitor). Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **staging**, because no unauthenticated write request is sent to production. They are counted as staging passes, not production passes.
+The 1 production case still BLOCKED is TC-41 (Rewards writes: check-in, Points, Shop purchase; read-only Rewards evidence exists). TC-34 copy and TC-38 visibility are PASS with limited scope (a QA-owned routine and a guest visitor); TC-30 follow and TC-32 likes and comments are PASS between two dedicated QA accounts. Five cases (TC-17, 29, 33, 37, 39: guest write protection) passed only on **staging**, because no unauthenticated write request is sent to production. They are counted as staging passes, not production passes.
 
 ### Evidence files
-`docs/qa/evidence/`: `production-api-tests.py` and results, `production-readonly-checks.py` and results (21 checks), `staging-auth-tests.py` (47), `staging-week14-tests.py` and `staging-week14-guest-checks.py` (100), `staging-gap-tests.py` and `staging-status-level.py`, and `production-qa-signed-in.py`, the safe runner for the signed-in production run ([runbook](../qa/production-qa-runbook.md)), validated on staging (36 PASS, 0 FAIL, 3 BLOCKED by design).
+`docs/qa/evidence/`: `production-api-tests.py` and results, `production-readonly-checks.py` and results (21 checks), `staging-auth-tests.py` (47), `staging-week14-tests.py` and `staging-week14-guest-checks.py` (100), `staging-gap-tests.py` and `staging-status-level.py`, and `production-qa-signed-in.py`, the safe runner for the signed-in production run ([runbook](../qa/production-qa-runbook.md)), validated on staging (36 PASS, 0 FAIL, 3 BLOCKED by design). Also `production-qa-visibility.py` (public/private and copy of a QA-owned routine) and `production-qa-social.py` (follow, like, comment between two QA accounts), both with a `finally` cleanup that was proven on staging with a forced failure.
 
 ## 2. Defect tracking story: TC-10 (use as the one bug "from report to fix")
 | Step | Evidence |
@@ -60,14 +61,14 @@ The 3 production cases still BLOCKED are TC-30 follow, TC-32 like and comment on
 
 **SRS and acceptance criteria.** 47 stories in the standard format with Given/When/Then criteria; status is Done, Partial or Deferred (45/1/1) and is kept apart from QA status; the traceability matrix links each story to its evidence and tests.
 
-**Known limitations (say them first).** Signed-in production coverage is partial (QA-account runs passed 54 steps; 3 original cases and the cases needing another member, Rewards writes, mail or admin are BLOCKED); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows, admin functions and Rewards purchases not exercised end to end on production; no recorded GitHub reviews; no severity labels yet; Chrome only; the CSP is report-only.
+**Known limitations (say them first).** Signed-in production coverage is strong but not complete (QA-account runs passed 94 steps; the Rewards writes and Shop purchase, mail and admin cases are BLOCKED); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows, admin functions and Rewards purchases not exercised end to end on production; no recorded GitHub reviews; no severity labels yet; Chrome only; the CSP is report-only.
 
 **Original Milestone 2 scope.** The original charter and tier were not found in either repository or the local files (searched in detail: [CHARTER.md](../CHARTER.md)). We therefore do not claim a tier or approved scope changes. The SRS's 28 original stories are implemented; the later stories are listed separately and are not presented as agreed requirements.
 
 **Who answers what (suggested).** Backend, security and database: backend developer. Pages, themes and UI checks: frontend developers and designer. Tests, issues, evidence: QA owner. Branches, PRs, freeze, release, README: project manager.
 
 ## 4. What could reduce the Milestone 3 score (be ready)
-1. Production signed-in coverage is partial: 54 steps passed with a QA account, but follow, likes and comments on others, Rewards writes and Shop purchases, mail and admin cases are still BLOCKED, and copy and visibility were tested on a QA-owned routine only.
+1. Production signed-in coverage is strong for the Must-have flows (94 steps across three QA-account runs) but not complete: Rewards writes and Shop purchases, mail and administrator cases are BLOCKED, interaction with real members was avoided by design, and copy and visibility were tested on QA-owned routines only.
 2. The Charter page is provisional and its tier is unknown.
 3. PR history shows one account opening and merging everything with no reviews, and no severity labels exist.
 4. Features outside the documented scope do not count towards "Case Delivery vs Charter".

@@ -26,7 +26,7 @@ Links that point to `main` for the defense documents work only after the PR cont
 Login is needed for most features, and **no shared test account exists**: the defense demo starts from a clean account created live. Sign-up needs only a name, an e-mail address and a strong password (no e-mail confirmation). If the instructor wants a pre-made account, create one dedicated QA account with an address controlled by a team member, save its credentials outside the repository, and write them **only** in the Moodle text box, never in Git.
 
 ## Known limitations to list in the submission
-1. Signed-in features were verified on staging and by automated tests; on production a dedicated QA account passed 54 steps (TC-198 to TC-256) and 3 original cases remain BLOCKED (follow, like and comment on others, Rewards writes and Shop purchase); copy and visibility were tested on a QA-owned routine only; see `docs/qa/production-qa-runbook.md`.
+1. Signed-in features were verified on staging and by automated tests; on production dedicated QA accounts passed 94 steps (TC-198 to TC-296), including follow, like and comment between two QA accounts. One original case remains BLOCKED (TC-41 Rewards writes and Shop purchase); mail and administrator cases were not run; copy and visibility were tested on QA-owned routines only; see `docs/qa/production-qa-runbook.md`.
 2. The Milestone 2 Charter and tier have not been located; `/docs/CHARTER.md` is provisional and states no tier.
 3. User stories US-29 to US-46 were implemented beyond the documented SRS and are not claimed as agreed scope; US-47 (video posts) is Deferred; US-41 (Halloween covers) is Partial.
 4. Mail-dependent flows, administrator functions and Rewards purchases were not exercised end to end on production.
