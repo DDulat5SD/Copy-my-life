@@ -1,6 +1,6 @@
 # Manual test table, Week 13 rerun on production
 
-**Environment:** production, https://copymylife-production.up.railway.app, commit `1fbd518` (Railway deployment `c131c959`).
+**Environment:** production, https://copymylife-production.up.railway.app. The 48 cases below were run on commit `1fbd518` (Railway deployment `c131c959`). After the sign-in fix was deployed (merge `a69a8e2`, deployment `042aefdc`, 2026-12-05) TC-10 and 21 read-only checks (TC-149 to TC-169) were run again; they are marked with their own commit.
 **Date:** 2026-12-05. **Tester:** project member with Claude Code assistance (scripted HTTP calls and Chrome).
 **Basis:** no Week 10 manual table exists in either repository, so these cases are built from the 13 Must-have stories of `docs/SRS.md` (US-01, 02, 03, 04, 06, 08, 09, 13, 15, 17, 20, 23, 27), with a normal case and at least one edge case for each, plus Rewards, Shop and Admin access. If the team has the original Week 10 table, map its IDs and rerun any missing rows.
 
@@ -19,7 +19,7 @@
 | TC-07 | US-02 | Sign in, normal case | Approved QA account | Valid e-mail and password | Token, redirect | Not run (needs credentials) | BLOCKED |
 | TC-08 | US-02 | Wrong password | Guest | Unknown e-mail and wrong password (UI and API) | Generic message that does not say which part is wrong | 401 "Invalid email or password. Please try again."; shown under the form | PASS |
 | TC-09 | US-02 | Empty sign-in fields | Guest | Submit the empty form | "Please enter your email address / password" | Messages shown on a fresh page; API 400 | PASS |
-| TC-10 | US-02 | Earlier error does not persist | Guest | Wrong password, then submit the empty form | Only the new field errors | The old "Invalid email or password" stayed beside the new errors on production (`1fbd518`). **Retest on staging `c927eb8` (deployment `b1a2245f`, 2026-12-05): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message.** Issue #12, PR #13. | **FAIL on production (fix not deployed there); PASS on staging** |
+| TC-10 | US-02 | Earlier error does not persist | Guest | Wrong password, then submit the empty form | Only the new field errors | The old "Invalid email or password" stayed beside the new errors on production (`1fbd518`). **Retest on staging `c927eb8` (deployment `b1a2245f`, 2026-12-05): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message.** Issue #12, PR #13. **Retest on production after the fix was deployed (merge `a69a8e2`, deployment `042aefdc`, 2026-12-05, Chrome): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message; the old message is gone.** (The original run above was on `1fbd518`.) | **FAIL on production at the first run (`1fbd518`); PASS on production after the fix (`042aefdc`, 2026-12-05); PASS on staging** |
 | TC-11 | US-02 | Logged-out access to protected pages | Guest | Open `profile.html`, `todo-lists.html`, `posts.html`, `community.html`, `routine-run.html`, `onboarding.html` | Redirect to sign-in | All redirect to `/login.html` (profile and run keep `?next=`) | PASS |
 | TC-12 | US-02 | Forged or missing token | Guest | `GET /users/me` with no token and with `Bearer not.a.token` | Refused | 403 and 403 | PASS |
 | TC-13 | US-02 | Sign out | Approved QA account | Sign out, reuse the token | Token refused | Not run | BLOCKED |
@@ -61,7 +61,7 @@
 
 ## Week 14 additions: coverage of every user story (staging run, 100 checks)
 
-The 48 production cases above are unchanged and keep their original results (TC-10 stays FAIL on production). The Week 14 audit found that the table covered only the 13 Must-have stories, so the cases below were added for the other 15 original stories and for the 19 stories added in Week 14. They were **run on staging only**, on 2026-12-05, against `main` `c927eb8` (deployment `b1a2245f`), with throwaway `@invalid.test` accounts (script `evidence/staging-week14-tests.py` and `evidence/staging-week14-guest-checks.py`, results `evidence/staging-week14-results.json`). **A staging PASS is not a production PASS.** Production is not tested for these cases: signed-in ones are BLOCKED (no production QA account), and no write request is sent to production.
+The 48 production cases above are unchanged and keep their original results (TC-10 was FAIL on production at the first run and is PASS on production after the fix, see its row). The Week 14 audit found that the table covered only the 13 Must-have stories, so the cases below were added for the other 15 original stories and for the 19 stories added in Week 14. They were **run on staging only**, on 2026-12-05, against `main` `c927eb8` (deployment `b1a2245f`), with throwaway `@invalid.test` accounts (script `evidence/staging-week14-tests.py` and `evidence/staging-week14-guest-checks.py`, results `evidence/staging-week14-results.json`). **A staging PASS is not a production PASS.** Production is not tested for these cases: signed-in ones are BLOCKED (no production QA account), and no write request is sent to production.
 
 | ID | Story | Criterion | Script ID | What was checked | Expected | Actual on staging | Staging | Production |
 |---|---|---|---|---|---|---|---|---|
@@ -179,13 +179,43 @@ These are recorded as **NOT RUN** or **BLOCKED**, never as passed. Their automat
 | US-42 Profile setup, US-43 theme switching in the browser | Browser-driven flows | NOT RUN manually (automated browser tests; Week 13 Chrome checks for layout) |
 | US-47 Video posts | Not implemented | NOT APPLICABLE |
 
+## Week 14 production read-only checks (TC-149 to TC-169)
+
+Run on **production** on 2026-12-05 after the sign-in fix was deployed (commit `a69a8e2`, deployment `042aefdc`). They send **GET requests only and need no account**; nothing can be created, changed or deleted. Script `evidence/production-readonly-checks.py`, results `evidence/production-readonly-results.json`. They do not change any BLOCKED case: every signed-in case remains BLOCKED on production.
+
+| ID | Story | Criterion | Script ID | What was checked | Expected | Actual on production | Production | Staging |
+|---|---|---|---|---|---|---|---|---|
+| TC-149 | US-41 | US-41-AC1 | P-01 | built-in routines include the Halloween category | Halloween listed | (200, 43, True) | PASS | PASS (TC-143) |
+| TC-150 | US-45 | US-45-AC1 | P-02 | 43 built-in starter routines | 43 | 43 | PASS | PASS (TC-148) |
+| TC-151 | US-45/US-35 | US-45-AC1 | P-03 | site statistics are public | rating, routines, users, creators | (200, ['creators', 'rating', 'routines', 'users']) | PASS | PASS (TC-147) |
+| TC-152 | US-42 | US-42-AC3 | P-04 | the profile-setup page is served without signing in | 200 | 200 | PASS | PASS (TC-144) |
+| TC-153 | US-43 | US-43-AC3 | P-05 | stylesheets of all eight themes are served | all 200 | {'theme': 200, 'aurora': 200, 'ocean': 200, 'sakura': 200, 'cyberpunk': 200, 'nebula': 200} | PASS | PASS (TC-145) |
+| TC-154 | US-29/30/31/33/39 | - | P-06 | the pages of the added stories are served | all 200 | {'forgot-password': 200, 'reset-password': 200, 'confirm-email': 200, 'community': 200, 'posts': 200, 'todo-lists': 200, 'user-profile': 200 | PASS | not repeated |
+| TC-155 | US-04 | - | P-07 | category list | 6 categories | (200, ['Morning', 'Fitness', 'Study', 'Wellness', 'Productivity', 'Creators']) | PASS | not repeated |
+| TC-156 | US-06 | US-06-AC1 | P-08 | public routine details readable by a visitor | 200 with habits | (200, 'Task') | PASS | not repeated |
+| TC-157 | US-39 | US-39-AC1 | P-09 | a visitor can open a public profile (found through the people search; no personal data recorded) | 200 | 200 | PASS | not repeated |
+| TC-158 | US-39 | US-39-AC1 | P-10 | public routines are listed; the member's posts need sign-in | 200 list / posts 403 | (200, 403) | PASS | not repeated |
+| TC-159 | US-05 | US-05-AC1 | P-11 | keyword search | 200 list | (200, '[2,7,11,12,13,43,51,80]') | PASS | not repeated |
+| TC-160 | US-05 | US-05-AC2 | P-12 | no match gives an empty list | [] | [] | PASS | not repeated |
+| TC-161 | US-05 | US-04-AC3 | P-13 | search over 100 characters refused | 400 | (400, '{"message":"Please keep the search to at most 100 characters"}') | PASS | not repeated |
+| TC-162 | US-05 | - | P-14 | people search without a query refused with a message | 400 message | (400, '{"message":"Missing required parameter: query"}') | PASS | not repeated |
+| TC-163 | US-11 | US-11-AC3 | P-15-all | Top Routines time=all | 200 list | (200, 5) | PASS | not repeated |
+| TC-164 | US-11 | US-11-AC2 | P-15-morning | Top Routines time=morning | 200 list | (200, 0) | PASS | not repeated |
+| TC-165 | US-11 | US-11-AC2 | P-15-evening | Top Routines time=evening | 200 list | (200, 0) | PASS | not repeated |
+| TC-166 | US-02/03/13/14/16/20/21/22/27/28/31-33/36/38 | - | P-16 | member-only read endpoints refuse a guest | 403 each | {'/users/me': 403, '/rewards/me': 403, '/rewards/shop': 403, '/rewards/inventory': 403, '/posts': 403, '/posts/feed': 403, '/todo-lists': 40 | PASS | not repeated |
+| TC-167 | US-25/44/46 | US-44-AC3 | P-17 | admin read endpoints refuse a guest | 401/403 each | {'/admin-api/reports': 403, '/admin-api/users': 403, '/admin-api/rewards/overview': 401, '/admin-api/routines': 403, '/admin-api/categories' | PASS | PASS (TC-146) |
+| TC-168 | security | - | P-18 | security headers present | HSTS, X-Frame-Options, nosniff, Referrer-Policy | {'strict-transport-security': True, 'x-frame-options': True, 'x-content-type-options': True, 'referrer-policy': True} | PASS | not repeated |
+| TC-169 | UI | - | P-19 | a missing page answers 404 | 404 | 404 | PASS | not repeated |
+
+Static files: the deployed `login.html` contains the fix and all 94 static files equal `main` of this repository (0 differences). The whole application source of production (`a69a8e2`) equals this repository except the 12 intentional files (10 Halloween images, `.gitignore`, `ai/README.md`).
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
 |---|---|
-| PASS on production | 29 |
+| PASS on production (first run, `1fbd518`) | 29 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
-| FAIL on production, fixed and PASS on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13; the production repository is not changed) |
+| FAIL at the first run, now PASS on production and on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13 here; production repository PR #1, deployment `042aefdc`). The historical FAIL is kept in the row |
 | BLOCKED on production | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41: every normal case that needs a signed-in member) |
 | NOT TESTED | 0 |
 
@@ -217,7 +247,8 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Production (48 cases, `1fbd518`) | 29 (+5 PASS on staging only) | 1 (TC-10) | 13 | 0 |
+| Production (48 cases): first run `1fbd518`, then TC-10 retest `042aefdc` | 30 (29 + TC-10 after the fix; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 13 | 0 |
+| Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
-| Production, Week 14 stories | 0 | 0 | all signed-in cases (no QA account) | read-only guest cases not repeated |
+| Production, Week 14 signed-in story cases (TC-49 to TC-148 on production) | 0 | 0 | all (no QA account) | 0 |
