@@ -211,7 +211,7 @@ Railway hosts two separate environments, each with its own backend, AI service, 
 and secrets. **Verified on 2026-12-05 (read-only):**
 
 - **Staging** deploys automatically from **this repository's** `main` (service `CopyMyLife-staging`, trigger on `DDulat5SD/Copy-my-life`). It currently runs `a26bd08` (deployment `57dd9785`), whose application code is identical to the commit `c927eb8` (deployment `b1a2245f`) on which all staging tests were run; the commits in between changed documentation only. Every later merge to `main` redeploys staging.
-- **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's commit `1fbd518` (deployment `c131c959`), whose application source is the baseline this repository was aligned to in PR #10 (12 intentional differences, see [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md)). Production does **not** run this repository's `main` and does not contain the sign-in fix of PR #13.
+- **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's merge commit `a69a8e2` (deployment `042aefdc`, SUCCESS), which equals commit `1fbd518` (deployment `c131c959`, the QA baseline) plus the sign-in fix. Its application source is identical to this repository's `main` except 12 intentional files (see [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md)); all 94 static files match.
 - The tag-based release workflow (`.github/workflows/release.yml`) still exists here, but the only run of that workflow so far was for `v0.9.0` on 2026-11-21. **Creating a Beta tag such as `v0.9.2-beta` deploys nothing:** the workflow runs only for `vMAJOR.MINOR.PATCH` tags and `-beta` does not match.
 
 Deployment, the release process and rollback are described in [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -230,7 +230,7 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - **Beta release:** [v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta), a published GitHub pre-release on commit `c927eb8` (the code aligned with production `1fbd518`, plus the sign-in fix);
   release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The tag `v0.9.1-beta` (on `c905736`) is an earlier, unpublished tag and was left unchanged.
 - **Test results (Week 13 and 14):** [test table](docs/qa/test-cases.md) and
-  [summary](docs/qa/week13-production-results.md): on production 29 PASS, 5 PASS on staging only, 1 FAIL (Minor, fixed and PASS on staging), 13 BLOCKED of 48 cases; staging 47 of 47 signed-in checks PASS.
+  [summary](docs/qa/week13-production-results.md): on production 30 PASS (including TC-10, PASS after the fix was deployed), 5 PASS on staging only, 13 BLOCKED of 48 cases, plus 21 read-only production checks all PASS; staging 47 of 47 signed-in checks PASS.
 - **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
 
 ## Documentation

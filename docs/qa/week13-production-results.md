@@ -5,9 +5,9 @@ Date: 2026-12-05. Full table and evidence: [test-cases.md](test-cases.md), `docs
 ## Production (https://copymylife-production.up.railway.app, commit `1fbd518`, deployment `c131c959`)
 | Result | Count |
 |---|---|
-| PASS on production | 29 |
+| PASS on production (first run, commit `1fbd518`) | 29 |
 | PASS on staging only (guest write requests; wrong paths in the first production pass corrected) | 5 |
-| FAIL on production | 1 (TC-10: stale sign-in error message, Minor). Fixed in this repository (Issue #12, PR #13) and **retested PASS on staging**; production runs the other repository and is unchanged |
+| FAIL at the first run | 1 (TC-10: stale sign-in error message, Minor). Fixed in this repository (Issue #12, PR #13) and on production (production repository PR #1, merge `a69a8e2`, deployment `042aefdc`); **retested PASS on production on 2026-12-05** and PASS on staging. The historical FAIL is kept in the test table |
 | BLOCKED | 13 (signed-in cases; no production QA account) |
 | NOT TESTED | 0 |
 | Total | 48 |
@@ -28,3 +28,9 @@ No production data was created, changed or deleted; no real account, e-mail or p
 ## Week 14 update (2026-12-05)
 
 The 48 production cases above are unchanged. The Week 14 audit added 100 staging checks for the 15 original stories and 19 added stories that the table did not cover (all PASS on staging `c927eb8`; production not tested for them) and numbered every acceptance criterion. See the end of [test-cases.md](test-cases.md) and [../Traceability_Table.md](../Traceability_Table.md). The signed-in cases remain BLOCKED on production.
+
+## Update after the production fix (2026-12-05)
+
+- **Production** now runs `a69a8e2` (deployment `042aefdc`, SUCCESS, started in 7.2 s, 0 errors, no data writes). The deployed `login.html` has the fix; all 94 static files equal this repository's `main`.
+- **TC-10: PASS on production** (Chrome). **21 read-only production checks: 21 of 21 PASS** (TC-149 to TC-169, GET only, no account).
+- **Production status now:** 30 PASS (29 + TC-10), 13 BLOCKED, 5 PASS on staging only, 0 FAIL; plus the 21 read-only checks. The 13 BLOCKED cases and every signed-in Week 14 case still need a dedicated production QA account.
