@@ -40,3 +40,240 @@ This table maps the user interface fields and actions to the corresponding datab
 | Forgot Password | Reset token | password_reset_token | token |
 | Forgot Password | Token owner | password_reset_token | user_id |
 | Forgot Password | Expiration | password_reset_token | expires_at |
+
+---
+
+## User story traceability matrix (Week 14)
+
+Generated from the code of `main` (`c927eb8`), `docs/SRS.md` and the test evidence in [qa/test-cases.md](qa/test-cases.md). **Implementation status** and **QA execution status** are separate: a story can be Done and still have BLOCKED production tests. Environments are never mixed: *Production* = the Week 13 table (48 cases, commit `1fbd518`), *Staging* = the signed-in runs on `c927eb8` (100 + 47 checks), *Local* = the automated suite of the team repository (1,210 tests, 0 failed, 2 skipped live-AI tests, run before PR #10; the only later change is `login.html` and one static test).
+
+| Story | Title | Role | Impl. status | Implementation evidence | ACs | Test case IDs | QA: Production | QA: Staging | QA: Local (automated) | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| US-01 | Create Account | visitor | Done | `POST /auth/register`. `AccountIdentityRegressionTest`: new account with server-assigned id, duplicate e-mail rejected and the original untouched, invalid data refused. `UiPolishRegressionTest`: the sign-up form explains... | 4 | TC-02, S-01, TC-06, S-02, TC-03, TC-04, TC-05 | BLOCKED 1, PASS 5 | PASS 2 of 2 checks | Automated: AccountIdentityRegressionTest, UiPolishRegressionTest | every AC has a manual test case |
+| US-02 | Sign In and Sign Out | registered user | Done | `POST /auth/login` and `/auth/logout` (the token is revoked). `AuthProfilePrivacyRegressionTest`, `JwtTokenIntegrityRegressionTest`. | 5 | TC-07, S-04, S-05, TC-08, TC-09, TC-10, S-03, TC-13, TC-11, TC-12, S-43, S-44 | BLOCKED 2, FAIL 1, PASS 4 | PASS 5 of 5 checks | Automated: AuthProfilePrivacyRegressionTest, JwtTokenIntegrityRegressionTest | 2 of 5 ACs have no manual test (automated only or untested): AC4, AC5 |
+| US-03 | Personal Profile | user | Done | Name, username, profession, bio, interests, goals and photo (`ProfileUpdateRequest`). `AuthProfilePrivacyRegressionTest`: the whole profile is saved and survives a refresh, the browser edits with Save, Cancel and refresh... | 3 | TC-14, S-06, S-07, S-08 | BLOCKED 1, PASS 1 | PASS 3 of 3 checks | Automated: AuthProfilePrivacyRegressionTest | 1 of 3 ACs have no manual test (automated only or untested): AC2 |
+| US-04 | Explore Public Routines | visitor or user | Done | `ExplorePublicRoutinesRegressionTest`: only public routines are listed; the empty case. `explore-empty-check.mjs`. | 3 | TC-18, S-16, TC-21 | PASS 1 | PASS 1 of 1 checks | Automated: ExplorePublicRoutinesRegressionTest | 1 of 3 ACs have no manual test (automated only or untested): AC2 |
+| US-05 | Search and Filter | visitor or user | Done | `SearchAndFilterRegressionTest`: search by keyword, the author's profession and goal, and the habits in a routine; no-results message and reset. | 2 | TC-19, TC-115, TC-116, TC-20 | PASS 5 | PASS 2 of 2 checks | Automated: SearchAndFilterRegressionTest | every AC has a manual test case |
+| US-06 | Routine Details and Timeline | visitor or user | Done | `GuestRoutineViewRegressionTest`: a visitor sees the timeline; an empty routine shows an empty state. | 2 | TC-24, S-15 | PASS 2 | PASS 1 of 1 checks | Automated: GuestRoutineViewRegressionTest | 1 of 2 ACs have no manual test (automated only or untested): AC2 |
+| US-07 | Progress Status | user | Done | Status levels from completed habits. `ProgressStatusServiceTest`, `ProgressAndStreaksRegressionTest`; `docs/us-07-progress-status.md`. | 3 | TC-126 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 1 of 1 checks | Automated: ProgressStatusServiceTest, ProgressAndStreaksRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC2, AC3 |
+| US-08 | Create Personal Routine | user | Done | `RoutineScheduleRegressionTest`: a routine is created with every field and survives a refresh; invalid routines are refused with a reason. | 3 | TC-26, S-09, TC-27, S-10, S-11 | BLOCKED 1, PASS 1 | PASS 3 of 3 checks | Automated: RoutineScheduleRegressionTest | every AC has a manual test case |
+| US-09 | Manage Habits and Activities | user | Done | `ManageActivitiesRegressionTest`, `HabitManagementRegressionTest`: edit, reorder, pause and delete; changes survive a refresh. | 3 | TC-28, S-12, S-13, S-14, S-45 | BLOCKED 1, PASS (staging only) 1 | PASS 3 of 4 checks | Automated: ManageActivitiesRegressionTest, HabitManagementRegressionTest | every AC has a manual test case |
+| US-10 | Community-Based Routine Categorization | user | Done | `CommunityCategoryVotingRegressionTest`: the first vote opens a seven-day period, the category with the most votes is assigned when it ends, one vote per user. | 3 | TC-120, TC-121, TC-122 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 4 of 4 checks | Automated: CommunityCategoryVotingRegressionTest | 1 of 3 ACs have no manual test (automated only or untested): AC2 |
+| US-11 | Routine Leaderboard | user | Done | Top Routines overall, by category and by time of day. `RoutineLeaderboardRegressionTest`. | 4 | TC-118, TC-44, TC-117 | PASS 1 | PASS 2 of 2 checks | Automated: RoutineLeaderboardRegressionTest | 2 of 4 ACs have no manual test (automated only or untested): AC1, AC4 |
+| US-12 | Creator Statistics | creator | Done | Follower count and copies per public routine, zero values without errors. `CreatorStatisticsRegressionTest`; `docs/us-12-creator-statistics.md`. | 2 | TC-131 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 1 of 1 checks | Automated: CreatorStatisticsRegressionTest | 1 of 2 ACs have no manual test (automated only or untested): AC1 |
+| US-13 | Follow a Creator | user | Done | `UserFollowRegressionTest`, `FollowingListRegressionTest`: follow and unfollow update the list and the follower count. | 2 | TC-30, S-22, S-23, S-24 | BLOCKED 1, PASS 1 | PASS 3 of 3 checks | Automated: UserFollowRegressionTest, FollowingListRegressionTest | every AC has a manual test case |
+| US-14 | Friend System | user | Done | `FriendSystemRegressionTest`: send, accept (both lists), decline (request removed), remove a friend for both. | 4 | TC-108, TC-109, TC-110, TC-111, TC-113, TC-114, TC-112 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 7 of 7 checks | Automated: FriendSystemRegressionTest | every AC has a manual test case |
+| US-15 | Like and Comment | user | Done | Likes and comments on routines and posts. `LikeAndCommentRegressionTest`: a like adds one, pressing Like again removes it (the browser check `like-comment-check.mjs` unlikes both a post and a routine), comments are store... | 3 | TC-32, S-17, S-18, S-19, S-20, S-21, TC-103, TC-33 | BLOCKED 1, PASS (staging only) 1 | PASS 6 of 6 checks | Automated: LikeAndCommentRegressionTest | every AC has a manual test case |
+| US-16 | Save Routines | user | Done | Saved routines and saved posts. `SavedPostsRegressionTest`: a saved post made private is no longer accessible. Saved routines are filtered through the same access rule (`SavedRoutineService` uses `RoutineAccessService.ca... | 2 | TC-72, TC-73, TC-74, TC-68, TC-69, TC-70 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 6 of 6 checks | Automated: SavedPostsRegressionTest | every AC has a manual test case |
+| US-17 | Copy Full Routine | user | Done | `RoutineCopyRegressionTest`: a public routine is copied with its habits as the copier's own records; a private or deleted routine cannot be copied. | 3 | TC-34, S-25, S-36, TC-35, S-26 | BLOCKED 1, PASS 1 | PASS 3 of 3 checks | Automated: RoutineCopyRegressionTest | every AC has a manual test case |
+| US-18 | Copy a Single Habit | user | Done | `CopySingleHabitRegressionTest`: only that activity is copied into the chosen routine; Cancel adds nothing. | 2 | TC-123, TC-124 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 3 of 3 checks | Automated: CopySingleHabitRegressionTest | 1 of 2 ACs have no manual test (automated only or untested): AC2 |
+| US-19 | Adapt a Copied Routine | user | Done | `AdaptCopiedRoutineRegressionTest`: adjusted values are saved in the copy, the source never changes, invalid times and durations are refused. | 2 | none | NOT RUN (no production QA account; signed-in cases BLOCKED) | NOT RUN | Automated: AdaptCopiedRoutineRegressionTest | 2 of 2 ACs have no manual test (automated only or untested): AC1, AC2 |
+| US-20 | Daily Habit Tracking | user | Done | `TodaysRoutineRunRegressionTest`: Completed, Skipped and Postponed are stored and survive a reload. `DailyHabitTrackingRegressionTest`. | 3 | TC-36, S-30, S-31, S-32, S-29 | BLOCKED 1, PASS (staging only) 1 | PASS 6 of 6 checks | Automated: TodaysRoutineRunRegressionTest, DailyHabitTrackingRegressionTest | every AC has a manual test case |
+| US-21 | Progress and Streaks | user | Done | `ProgressAndStreaksRegressionTest`, `ProgressHistoryTest`: completion percentage, per-habit and overall streaks, empty state. | 2 | S-33, TC-127 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 2 of 2 checks | Automated: ProgressAndStreaksRegressionTest, ProgressHistoryTest | every AC has a manual test case |
+| US-22 | Routine Reminders | user | Done | In-app reminders before timed activities and calendar routines (`reminders.js`, `POST /reminders/due`); none while reminders are off. `RoutineRemindersRegressionTest`, `ReminderScheduleTest`; `docs/us-22-routine-reminder... | 2 | TC-128, TC-129, TC-130 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 3 of 3 checks | Automated: RoutineRemindersRegressionTest, ReminderScheduleTest | every AC has a manual test case |
+| US-23 | Privacy Settings | user | Done | `PrivacySettingsRegressionTest`: a routine made private can no longer be viewed or copied by others but still by its owner; only the owner can change visibility. Also to-do lists and posts. | 2 | TC-38, S-34, S-35, TC-39, S-37, S-38 | BLOCKED 1, PASS (staging only) 1 | PASS 4 of 4 checks | Automated: PrivacySettingsRegressionTest | every AC has a manual test case |
+| US-24 | Report Content | user | Done | Reports on users, comments, routines, posts and post comments; a second report says it was already reported. `ReportContentRegressionTest`; `docs/us-24-report-content.md`. | 3 | TC-132, TC-133, TC-134 | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 3 of 3 checks | Automated: ReportContentRegressionTest | every AC has a manual test case |
+| US-25 | Admin Content Management | administrator | Done | Administrator area (`/admin-api/**`, role `ADMIN`) for profiles, routines, posts, categories and reports. `AdminContentManagementRegressionTest`. | 3 | TC-42 | PASS 2 | NOT RUN (BLOCKED: no staging admin account / Rewards off) | Automated: AdminContentManagementRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC1, AC3 |
+| US-26 | AI-Powered Lifestyle Matching | user | Done | Python AI service (`ai/`, `POST /match`). `LifestyleMatchingRegressionTest`: changed interests or routines change the recommendations; `LifestyleMatchingAiIntegrationTest` runs against the real Python service. Needs the ... | 3 | none | NOT RUN (no production QA account; signed-in cases BLOCKED) | PASS 1 of 1 checks | Automated: LifestyleMatchingRegressionTest, LifestyleMatchingAiIntegrationTest | 3 of 3 ACs have no manual test (automated only or untested): AC1, AC2, AC3 |
+| US-27 | Weekly Routine Calendar | user | Done | Calendar events with repeats and single-occurrence changes. `WeeklyCalendarRegressionTest`. | 3 | TC-16, S-39, S-40 | BLOCKED 1, PASS (staging only) 1 | PASS 2 of 2 checks | Automated: WeeklyCalendarRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC2, AC3 |
+| US-28 | Rewards and Shop | user | Done | Rewards section in the profile (`rewards.js`); the server decides prices, levels and limits (`RewardRules`). `GET /rewards/me`, `GET /rewards/streak`, `GET /rewards/shop`, `POST /rewards/shop/{code}/purchase` (idempotent... | 6 | TC-41 | BLOCKED 1, PASS 1 | PASS 1 of 1 checks | Automated: RewardsRegressionTest, RewardsShopV2RegressionTest, RewardsPurchaseConcurrencyRegressionTest, RewardRulesTest, RewardServiceTest, RewardShopServiceTest | 5 of 6 ACs have no manual test (automated only or untested): AC1, AC2, AC3, AC4, AC6. Rewards are off on staging (flags unset) |
+| US-29 | Reset a Forgotten Password | registered user | Done | `POST /auth/forgot-password`, `POST /auth/reset-password` (`AuthController`, `PasswordResetService`, entity `PasswordResetToken`); pages `forgot-password.html`, `reset-password.html`; e-mail through Mailjet | 4 | TC-49, TC-50, TC-51, TC-52 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: AuthProfilePrivacyRegressionTest, JwtTokenIntegrityRegressionTest, WebsiteRemediationRegressionTest, AccountIdentityRegressionTest | 1 of 4 ACs have no manual test (automated only or untested): AC4. Added Week 14, outside the documented SRS |
+| US-30 | Change the Sign-in E-mail with Confirmation | user | Done | `POST /users/me/email-change`, `POST /auth/confirm-email-change` (`UserController`, `AuthController`, `EmailChangeService`, entity `EmailChangeRequest`); page `confirm-email.html` | 4 | TC-53, TC-56, TC-54, TC-55 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: AccountIdentityRegressionTest, WebsiteRemediationRegressionTest | 1 of 4 ACs have no manual test (automated only or untested): AC4. Added Week 14, outside the documented SRS |
+| US-31 | Publish and Manage Posts | user | Done | `POST/PUT/DELETE /posts`, `GET /posts`, `GET /posts/{id}`, `GET /posts/{id}/image` (`PostController`, `PostService`, entity `Post`); pages `posts.html`, `community.html` | 5 | TC-57, TC-58, TC-59, TC-61, TC-62, TC-71, TC-63, TC-60 | NOT RUN (BLOCKED: no production QA account) | PASS 8 of 8 checks | Automated: SavedPostsRegressionTest, ProfileSectionsRegressionTest, UserProfilePublicContentRegressionTest, AdminContentManagementRegressionTest, PostFeedServiceTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-32 | Community Feed and Post Likes | user | Done | `GET /posts/feed` (sort latest, popular or following; pages of at most 20), `POST/DELETE /posts/{id}/like`, post comments (`PostController`, `PostService`, entities `PostLike`, `PostComment`); page `community.html` | 4 | TC-64, TC-65, TC-66, TC-67 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: PostFeedServiceTest, LikeAndCommentRegressionTest, SavedPostsRegressionTest | 1 of 4 ACs have no manual test (automated only or untested): AC4. Added Week 14, outside the documented SRS |
+| US-33 | To-do Lists | user | Done | `/todo-lists` and `/todo-lists/{id}/tasks` (`TodoListController`, `TodoListService`, entities `TodoList`, `TodoTask`); page `todo-lists.html` | 4 | TC-75, TC-76, TC-77, TC-79, TC-78, TC-80, TC-81, TC-82 | NOT RUN (BLOCKED: no production QA account) | PASS 8 of 8 checks | Automated: ProfileSectionsRegressionTest, PrivacySettingsRegressionTest, UserProfilePublicContentRegressionTest, SearchAndFilterRegressionTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-34 | Rate a Routine | user | Done | `POST/GET /routine-ratings/{routineId}` (`RoutineRatingController`, `RoutineRatingService`, entity `RoutineRating`); stars on `routine.html` | 3 | TC-83, TC-86, TC-84, TC-85, TC-87 | NOT RUN (BLOCKED: no production QA account) | PASS 5 of 5 checks | Automated: CommunityCategoryVotingRegressionTest, RoutineLeaderboardRegressionTest, CreatorStatisticsRegressionTest, Qa2AuditFixesStaticTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-35 | Rate the Website | user | Done | `GET/POST /site-ratings`, `GET /site-stats` (`SiteRatingController`, `SiteStatsController`, entity `SiteRating`); rating widget `site-rating.js`; the home page shows the average and counts | 2 | TC-88, TC-90, TC-89 | NOT RUN (BLOCKED: no production QA account) | PASS 3 of 3 checks | Automated: AdminContentManagementRegressionTest | every AC has a manual test case. Added Week 14, outside the documented SRS. No automated test of /site-ratings |
+| US-36 | Reusable Habit Library and Saved Habits | user | Done | `/habit-library` (`HabitLibraryController`, `HabitLibraryService`), `/saved-habits/{habitId}` (`SavedHabitController`), entities `Habit`, `SavedHabit`; profile sections My Habits and Saved habits | 3 | TC-91, TC-92, TC-93, TC-95, TC-94, TC-96, TC-97, TC-98 | NOT RUN (BLOCKED: no production QA account) | PASS 8 of 8 checks | Automated: HabitManagementRegressionTest, RoutineCopyRegressionTest, RoutineScheduleRegressionTest, PrivateRoutineAccessRegressionTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-37 | Reply to and Like Comments | user | Done | `POST /routine-comments/{routineId}` (with `parentId`), `POST/DELETE /routine-comments/{commentId}/like`, `DELETE /routine-comments/{commentId}` (`RoutineCommentController`, entity `RoutineCommentLike`) | 3 | TC-99, TC-100, TC-101, TC-102 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: RoutineCommentLikeServiceTest, LikeAndCommentRegressionTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-38 | Personal AI Routine Assistant | user | Done | `/assistant/*` (`RoutineAssistantController`; quick fill by word patterns, not an LLM; similar-routine ranking calls the private AI service); `assistant.js`; profile sections `#ai-*`; see `docs/ai-routine-assistant-v1.md` | 3 | TC-104, TC-105, TC-106, TC-107 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: RoutineAssistantRegressionTest, RequestParserTest, RoutinePlanningEngineTest, RoutineReviewEngineTest, HabitDurationAnalyzerTest, DailySummaryEngineTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-39 | View a Public Profile | visitor or user | Done | `GET /users/{id}/profile`, `GET /users/{id}/routines/public`, `GET /users/{id}/posts`, `GET /users/{id}/todo-lists` (`UserController`); page `user-profile.html` | 2 | TC-137, TC-138 | NOT RUN (BLOCKED: no production QA account) | PASS 2 of 2 checks | Automated: UserProfilePublicContentRegressionTest, UserFollowRegressionTest, FollowingListRegressionTest | 1 of 2 ACs have no manual test (automated only or untested): AC2. Added Week 14, outside the documented SRS |
+| US-40 | Delete My Account | user | Done | `DELETE /users/{id}` (`UserController`, `UserService`: refused with 409 when the account has routines, posts or other activity) | 3 | TC-141, TC-142, TC-139, TC-140 | NOT RUN (BLOCKED: no production QA account) | PASS 4 of 4 checks | Automated: AuthProfilePrivacyRegressionTest, FollowingListRegressionTest, ProfileSectionsRegressionTest, UserFollowRegressionTest | every AC has a manual test case. Added Week 14, outside the documented SRS |
+| US-41 | Seasonal Halloween Routines | visitor or user | Partial | Built-in category "Halloween" (`HalloweenRoutineCatalog`, `ExploreRoutineSeeder`), `halloween-routine.html`, `halloween-theme.css`, Explore chip | 3 | TC-143 | NOT RUN (BLOCKED: no production QA account) | PASS 1 of 1 checks | Automated: HalloweenRoutineCatalogTest, ExplorePublicRoutinesRegressionTest, GuestRoutineViewRegressionTest, Qa2AuditFixesStaticTest | 2 of 3 ACs have no manual test (automated only or untested): AC2, AC3. Added Week 14, outside the documented SRS. Cover images removed from this repository on purpose |
+| US-42 | Profile Setup after Sign-up | new user | Done | `onboarding.html`, `onboarding.css`, profile presets in `profile-options.js`; home page create card (`main.html`) | 3 | TC-144 | NOT RUN (BLOCKED: no production QA account) | PASS 1 of 1 checks | Automated: OnboardingProfileHomeRegressionTest, UiPolishRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC1, AC2. Added Week 14, outside the documented SRS |
+| US-43 | Choose a Website Theme | user | Done | `theme.js`, `theme.css` (Original, Autumn, Dark); the five premium themes (Aurora, Ocean, Sakura, Cyberpunk, Nebula) are Shop items, see US-28 | 3 | TC-145 | NOT RUN (BLOCKED: no production QA account) | PASS 1 of 1 checks | Automated: Qa2AuditFixesStaticTest, AuroraThemeServiceTest, UiPolishRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC1, AC2. Added Week 14, outside the documented SRS |
+| US-44 | Administrator Rewards Management | administrator | Done | `/admin-api/rewards/*` (`AdminRewardController`, `AdminRewardService`, entity `AdminRewardAction`); page `admin-rewards.html`; switched on only by `app.rewards.admin.grants.enabled` | 3 | TC-146 | NOT RUN (BLOCKED: no production QA account) | PASS 1 of 1 checks | Automated: AdminRewardsRegressionTest, AdminRewardsGrantsOffRegressionTest, AdminRewardsSwitchedOffRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC1, AC2. Added Week 14, outside the documented SRS |
+| US-45 | Home Page with Starter Routines and Site Statistics | visitor or user | Done | `main.html`, `index.html`, `GET /site-stats` (rating, routines, users, creators), `GET /routines/built-in` (43 built-in routines) | 2 | TC-147, TC-148 | NOT RUN (BLOCKED: no production QA account) | PASS 2 of 2 checks | Automated: OnboardingProfileHomeRegressionTest, AdminContentManagementRegressionTest | 1 of 2 ACs have no manual test (automated only or untested): AC2. Added Week 14, outside the documented SRS |
+| US-46 | Ban and Unban Members | administrator | Done | `GET /admin-api/users`, `PUT /admin-api/users/{id}/ban` and `/unban` (`AdminUserController`); a banned user cannot sign in (`UserService`) and the routines of banned authors are hidden (`RoutineAccessService`) | 3 | TC-146 | NOT RUN (BLOCKED: no production QA account) | PASS 1 of 1 checks | Automated: AdminContentManagementRegressionTest, BannedAuthorRoutineVisibilityRegressionTest, AuthProfilePrivacyRegressionTest | 2 of 3 ACs have no manual test (automated only or untested): AC1, AC2. Added Week 14, outside the documented SRS |
+| US-47 | Publish Video Posts | user | Deferred | Not implemented. Posts accept images up to 5 MB only (`PostService`); NFR-03 (video up to 50 MB) is not met. | 1 | none | NOT APPLICABLE (not implemented) | NOT APPLICABLE (not implemented) | no automated test | Not implemented; no test exists |
+
+## Acceptance-criteria coverage
+
+Every acceptance criterion is listed with its manual test cases (production `TC-01` to `TC-48`; staging `S-nn` from the first signed-in run and `TC-49` onward from the Week 14 staging run) or an explicit coverage gap. Automated tests are listed per story above; the suite maps to stories at class level, not criterion by criterion.
+
+| Criterion | Manual test cases | Coverage |
+|---|---|---|
+| US-01-AC1 | TC-02, S-01 | manual test |
+| US-01-AC2 | TC-06, S-02 | manual test |
+| US-01-AC3 | TC-03, TC-04, TC-05 | manual test |
+| US-01-AC4 | TC-04, TC-05 | manual test |
+| US-02-AC1 | TC-07, S-04, S-05 | manual test |
+| US-02-AC2 | TC-08, TC-09, TC-10, S-03 | manual test |
+| US-02-AC3 | TC-13, TC-11, TC-12, S-43, S-44 | manual test |
+| US-02-AC4 | - | **GAP: no manual test.** Automated only (`RequestRateLimiterTest`, `WebsiteRemediationRegressionTest`); manual gap (would lock real accounts) |
+| US-02-AC5 | - | **GAP: no manual test.** Automated only; see US-46 |
+| US-03-AC1 | TC-14, S-06, S-07 | manual test |
+| US-03-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-03-AC3 | S-08 | manual test |
+| US-04-AC1 | TC-18, S-16 | manual test |
+| US-04-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-04-AC3 | TC-21 | manual test |
+| US-05-AC1 | TC-19, TC-115, TC-116 | manual test |
+| US-05-AC2 | TC-20 | manual test |
+| US-06-AC1 | TC-24, S-15 | manual test |
+| US-06-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-07-AC1 | TC-126 | manual test |
+| US-07-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-07-AC3 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-08-AC1 | TC-26, S-09 | manual test |
+| US-08-AC2 | TC-27, S-10, S-11 | manual test |
+| US-08-AC3 | S-10, S-11 | manual test |
+| US-09-AC1 | TC-28, S-12, S-13, S-14 | manual test |
+| US-09-AC2 | S-45 | manual test |
+| US-09-AC3 | S-12 | manual test; Observed on staging; automated tests cover scheduling rules |
+| US-10-AC1 | TC-120 | manual test |
+| US-10-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-10-AC3 | TC-121, TC-122 | manual test |
+| US-11-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-11-AC2 | TC-118, TC-44 | manual test |
+| US-11-AC3 | TC-117 | manual test |
+| US-11-AC4 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-12-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-12-AC2 | TC-131 | manual test |
+| US-13-AC1 | TC-30, S-22, S-23 | manual test |
+| US-13-AC2 | S-24 | manual test |
+| US-14-AC1 | TC-108, TC-109 | manual test |
+| US-14-AC2 | TC-110, TC-111 | manual test |
+| US-14-AC3 | TC-113, TC-114 | manual test |
+| US-14-AC4 | TC-112 | manual test |
+| US-15-AC1 | TC-32, S-17, S-18, S-19 | manual test |
+| US-15-AC2 | S-20, S-21, TC-103 | manual test |
+| US-15-AC3 | TC-33 | manual test |
+| US-16-AC1 | TC-72, TC-73, TC-74, TC-68, TC-69 | manual test |
+| US-16-AC2 | TC-70 | manual test |
+| US-17-AC1 | TC-34, S-25 | manual test |
+| US-17-AC2 | S-36, TC-35 | manual test |
+| US-17-AC3 | S-26 | manual test |
+| US-18-AC1 | TC-123, TC-124 | manual test |
+| US-18-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-19-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-19-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-20-AC1 | TC-36, S-30 | manual test |
+| US-20-AC2 | S-31, S-32 | manual test |
+| US-20-AC3 | S-29 | manual test |
+| US-21-AC1 | S-33 | manual test |
+| US-21-AC2 | TC-127 | manual test |
+| US-22-AC1 | TC-128, TC-129 | manual test |
+| US-22-AC2 | TC-130 | manual test |
+| US-23-AC1 | TC-38, S-34, S-35 | manual test |
+| US-23-AC2 | TC-39, S-37, S-38 | manual test |
+| US-24-AC1 | TC-132 | manual test |
+| US-24-AC2 | TC-133 | manual test |
+| US-24-AC3 | TC-134 | manual test |
+| US-25-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-25-AC2 | TC-42 | manual test |
+| US-25-AC3 | - | **GAP: no manual test.** Automated only (`AdminContentManagementRegressionTest`); admin account needed: BLOCKED |
+| US-26-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-26-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-26-AC3 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-27-AC1 | TC-16, S-39, S-40 | manual test |
+| US-27-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-27-AC3 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-28-AC1 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-28-AC2 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-28-AC3 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-28-AC4 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-28-AC5 | TC-41 | manual test |
+| US-28-AC6 | - | **GAP: no manual test.** Covered by the automated tests of the story only |
+| US-29-AC1 | TC-49, TC-50 | manual test |
+| US-29-AC2 | TC-51 | manual test; Expiry: automated only |
+| US-29-AC3 | TC-52 | manual test; On staging the invalid token was refused first; the password rule itself is covered by automated tests only |
+| US-29-AC4 | - | **GAP: no manual test.** Needs real e-mail delivery (staging mail is disabled): manual gap; automated tests cover it |
+| US-30-AC1 | TC-53, TC-56 | manual test |
+| US-30-AC2 | TC-54 | manual test; "That is already your email": automated only |
+| US-30-AC3 | TC-55 | manual test |
+| US-30-AC4 | - | **GAP: no manual test.** Needs real e-mail delivery: manual gap; automated tests cover it |
+| US-31-AC1 | TC-57 | manual test; Photo upload: automated only |
+| US-31-AC2 | TC-58, TC-59 | manual test |
+| US-31-AC3 | TC-61, TC-62, TC-71 | manual test |
+| US-31-AC4 | TC-63 | manual test |
+| US-31-AC5 | TC-60 | manual test |
+| US-32-AC1 | TC-64 | manual test |
+| US-32-AC2 | TC-65 | manual test |
+| US-32-AC3 | TC-66, TC-67 | manual test |
+| US-32-AC4 | - | **GAP: no manual test.** Post comments: automated only (`LikeAndCommentRegressionTest`); manual gap |
+| US-33-AC1 | TC-75 | manual test |
+| US-33-AC2 | TC-76, TC-77, TC-79 | manual test; Over 200 characters and the 100-task limit: automated only |
+| US-33-AC3 | TC-78, TC-80 | manual test |
+| US-33-AC4 | TC-81, TC-82 | manual test |
+| US-34-AC1 | TC-83, TC-86 | manual test |
+| US-34-AC2 | TC-84, TC-85 | manual test |
+| US-34-AC3 | TC-87 | manual test |
+| US-35-AC1 | TC-88, TC-90 | manual test; One rating per user is enforced by the schema; no automated test |
+| US-35-AC2 | TC-89 | manual test |
+| US-36-AC1 | TC-91, TC-92, TC-93 | manual test |
+| US-36-AC2 | TC-95, TC-94, TC-96, TC-97 | manual test |
+| US-36-AC3 | TC-98 | manual test; Refusal rules: automated only |
+| US-37-AC1 | TC-99 | manual test |
+| US-37-AC2 | TC-100, TC-101 | manual test |
+| US-37-AC3 | TC-102 | manual test |
+| US-38-AC1 | TC-104 | manual test |
+| US-38-AC2 | TC-105, TC-106 | manual test; Plan generation, review and apply: automated only |
+| US-38-AC3 | TC-107 | manual test |
+| US-39-AC1 | TC-137, TC-138 | manual test |
+| US-39-AC2 | - | **GAP: no manual test.** Automated only (`UserProfilePublicContentRegressionTest`); manual gap |
+| US-40-AC1 | TC-141, TC-142 | manual test |
+| US-40-AC2 | TC-139 | manual test; Limitation: such an account can only be removed by an administrator |
+| US-40-AC3 | TC-140 | manual test |
+| US-41-AC1 | TC-143 | manual test |
+| US-41-AC2 | - | **GAP: no manual test.** Automated only; manual gap |
+| US-41-AC3 | - | **GAP: no manual test.** NOT MET in this repository: the ten cover images were removed on purpose (not redistributable); letter placeholders are shown. Production serves its own copies |
+| US-42-AC1 | - | **GAP: no manual test.** Automated browser test only; manual gap |
+| US-42-AC2 | - | **GAP: no manual test.** Automated only; manual gap |
+| US-42-AC3 | TC-144 | manual test |
+| US-43-AC1 | - | **GAP: no manual test.** Browser behaviour: automated and Week 13 Chrome checks; no new manual case |
+| US-43-AC2 | - | **GAP: no manual test.** Shop rule, see US-28 |
+| US-43-AC3 | TC-145 | manual test |
+| US-44-AC1 | - | **GAP: no manual test.** Administrator and Rewards flags needed: BLOCKED on production, NOT RUN on staging (no admin account, flags off); automated tests cover it |
+| US-44-AC2 | - | **GAP: no manual test.** Same limitation; automated only |
+| US-44-AC3 | TC-146 | manual test; Guest refusal checked on staging; the switched-off case is automated |
+| US-45-AC1 | TC-147, TC-148 | manual test |
+| US-45-AC2 | - | **GAP: no manual test.** Automated only; manual gap |
+| US-46-AC1 | - | **GAP: no manual test.** BLOCKED on production, NOT RUN on staging (no admin account); automated only |
+| US-46-AC2 | - | **GAP: no manual test.** Automated only (`BannedAuthorRoutineVisibilityRegressionTest`) |
+| US-46-AC3 | TC-146 | manual test |
+| US-47-AC1 | - | **GAP: no manual test.** Not implemented; no test exists. Documented in the SRS scope (1.2) and NFR-03 but never built; accepted limitation K-7 |
+
+**Totals:** 140 acceptance criteria in 47 stories; 98 have at least one manual test case, 42 are recorded gaps (automated tests only, or not testable without e-mail delivery, an administrator account or the Rewards switches, or not implemented).
+
+## Interface-to-database additions (Week 14)
+
+The table at the top of this file is the Milestone 1 mapping. These rows were added from the current entities in `src/main/java/com/copymylife/copymylife/model`; the full current diagram is in [ERD_CURRENT.md](ERD_CURRENT.md).
+
+| Screen / UI | Interface field / action | Database table | Database attribute |
+|---|---|---|---|
+| Profile / Edit Profile | Profession, interests, goals | users | profession, interests, goals |
+| Create Post | Text | posts | text |
+| Create Post | Photo | posts | image_url |
+| Create Post | Public checkbox | posts | is_public |
+| Post | Like | post_likes | user_id, post_id |
+| Post | Comment | post_comments | text |
+| Post | Save | saved_posts | user_id, post_id |
+| To-do Lists | List title | todo_lists | title |
+| To-do Lists | Public checkbox | todo_lists | is_public |
+| To-do Lists | Task text / done | todo_tasks | text, done |
+| Routine Details | Reply to a comment | routine_comments | parent_comment_id |
+| Routine Details | Like a comment | routine_comment_likes | user_id, comment_id |
+| Friends | Send / accept / decline request | friendships | sender_id, receiver_id, status |
+| Follow | Follow / unfollow | user_follows | follower_id, following_id |
+| Routine Details | Category vote | routine_category_votes | user_id, routine_id, category_id |
+| Report | Reason and details | reports | reason, details, status |
+| Reminders | On/off and lead time | reminder_settings | enabled, lead_minutes |
+| Change e-mail | New address, confirmation link | email_change_requests | new_email, token_hash, expires_at |
+| Rewards | Points and XP | reward_accounts | points_balance, xp_total |
+| Rewards | History | reward_transactions | type, points_delta, xp_delta, item_code |
+| Rewards | Smart Streak and Freezes | reward_accounts | streak_current, streak_best, freeze_count |
+| Shop | Purchase / equip | user_reward_items | item_code, equipped, slot |
+| Admin Rewards | Grant / gift / correct | admin_reward_actions | action_type, reason, points_delta, xp_delta |
+| Assistant | Planning preferences | assistant_preferences | wake_time, sleep_time, intensity, focus_block_minutes, commitments |
+| Admin | Ban / unban | users | banned |

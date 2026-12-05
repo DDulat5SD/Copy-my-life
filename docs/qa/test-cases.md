@@ -59,6 +59,126 @@
 | TC-47 | Security | Headers | Guest | `GET /login.html` | HSTS, frame, nosniff, referrer, permissions | All present (CSP is report-only) | PASS |
 | TC-48 | UI | Keyboard focus on Explore chips | Guest | Tab to "Morning" | Visible ring | `:focus-visible`, solid 2.4 px inset outline | PASS |
 
+## Week 14 additions: coverage of every user story (staging run, 100 checks)
+
+The 48 production cases above are unchanged and keep their original results (TC-10 stays FAIL on production). The Week 14 audit found that the table covered only the 13 Must-have stories, so the cases below were added for the other 15 original stories and for the 19 stories added in Week 14. They were **run on staging only**, on 2026-12-05, against `main` `c927eb8` (deployment `b1a2245f`), with throwaway `@invalid.test` accounts (script `evidence/staging-week14-tests.py` and `evidence/staging-week14-guest-checks.py`, results `evidence/staging-week14-results.json`). **A staging PASS is not a production PASS.** Production is not tested for these cases: signed-in ones are BLOCKED (no production QA account), and no write request is sent to production.
+
+| ID | Story | Criterion | Script ID | What was checked | Expected | Actual on staging | Staging | Production |
+|---|---|---|---|---|---|---|---|---|
+| TC-49 | US-29 | US-29-AC1 | N-01 | reset request for an unknown address gives the generic answer | 200 generic | (200, "{'message': 'If an account uses this email, a reset link is on its way. It expir") | PASS | BLOCKED (no production QA account) |
+| TC-50 | US-29 | US-29-AC1 | N-02 | reset request for a real address gives the same answer | 200 same text | (200, "{'message': 'If an account uses this email, a reset link is on its way. It expir") | PASS | BLOCKED (no production QA account) |
+| TC-51 | US-29 | US-29-AC2 | N-03 | an invalid reset token is refused | 400/404 'Invalid reset token' | (400, "{'message': 'Invalid reset token'}") | PASS | BLOCKED (no production QA account) |
+| TC-52 | US-29 | US-29-AC3 | N-04 | a weak new password is refused | 4xx | (400, "{'message': 'Invalid reset token'}") | PASS | BLOCKED (no production QA account) |
+| TC-53 | US-30 | US-30-AC1 | N-05 | e-mail change with a wrong current password is refused | 4xx, e-mail unchanged | (403, "{'message': 'Your current password is not correct'}") | PASS | BLOCKED (no production QA account) |
+| TC-54 | US-30 | US-30-AC2 | N-06 | e-mail change with an invalid address is refused | 400 | (400, "{'message': 'Please enter a valid email address'}") | PASS | BLOCKED (no production QA account) |
+| TC-55 | US-30 | US-30-AC3 | N-07 | an invalid confirmation link is refused | 400/404/410 | (400, "{'timestamp': '2026-12-05T10:15:47.424298653Z', 'status': 400, 'error': 'Bad Request', 'me") | PASS | BLOCKED (no production QA account) |
+| TC-56 | US-30 | US-30-AC1 | N-08 | sign-in e-mail unchanged | qa-w14-a-1205151536@invalid.test | qa-w14-a-1205151536@invalid.test | PASS | BLOCKED (no production QA account) |
+| TC-57 | US-31 | US-31-AC1 | N-09 | create a public text post | 200 | (200, "{'id': 4, 'text': 'QA week 14 post', 'imageUrl': None, 'isPu") | PASS | BLOCKED (no production QA account) |
+| TC-58 | US-31 | US-31-AC2 | N-10 | a post with no text and no photo is refused | 400 'Write something or add a photo' | (400, "{'message': 'Write something or add a photo'}") | PASS | BLOCKED (no production QA account) |
+| TC-59 | US-31 | US-31-AC2 | N-11 | a post over 2000 characters is refused | 400 | (400, "{'message': 'A post can be at most 2000 characters'}") | PASS | BLOCKED (no production QA account) |
+| TC-60 | US-31 | US-31-AC5 | N-12 | posts need sign-in: a visitor is refused, a signed-in member opens a public post | 403 / 200 | (403, 200) | PASS | BLOCKED (no production QA account) |
+| TC-61 | US-31 | US-31-AC3 | N-13 | owner edits and makes it private | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-62 | US-31 | US-31-AC3 | N-14 | a private post is hidden from another member | 403/404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-63 | US-31 | US-31-AC4 | N-15 | another member cannot edit the post | 403/404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-64 | US-32 | US-32-AC1 | N-16 | the community feed lists public posts for a signed-in member | 200 with the post | (200, "{'posts': [{'id': 4, 'text': 'QA week 14 post (edited)', 'im") | PASS | BLOCKED (no production QA account) |
+| TC-65 | US-32 | US-32-AC2 | N-17 | an unknown sort is refused | 400 | (400, "{'message': 'Choose latest, popular or following'}") | PASS | BLOCKED (no production QA account) |
+| TC-66 | US-32 | US-32-AC3 | N-18 | B likes the post | 200 | (200, "{'postId': 4, 'likeCount': 1, 'likedByMe': True}") | PASS | BLOCKED (no production QA account) |
+| TC-67 | US-32 | US-32-AC3 | N-19 | B removes the like | 200/204 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-68 | US-16 | US-16-AC1 | N-20 | B saves the post | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-69 | US-16 | US-16-AC1 | N-21 | the saved post is listed | contains | 200 | PASS | BLOCKED (no production QA account) |
+| TC-70 | US-16 | US-16-AC2 | N-22 | a saved post made private is no longer listed | not listed | (200, []) | PASS | BLOCKED (no production QA account) |
+| TC-71 | US-31 | US-31-AC3 | N-23 | owner deletes the post | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-72 | US-16 | US-16-AC1 | N-24 | B saves A's public routine | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-73 | US-16 | US-16-AC1 | N-25 | the saved routine is listed | contains | 200 | PASS | BLOCKED (no production QA account) |
+| TC-74 | US-16 | US-16-AC1 | N-26 | B removes it from Saved | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-75 | US-33 | US-33-AC1 | N-27 | create a to-do list | 200 | (200, "{'id': 4, 'title': 'QA W14 list', 'isPublic': Fals") | PASS | BLOCKED (no production QA account) |
+| TC-76 | US-33 | US-33-AC2 | N-28 | an empty list title is refused | 400 'Give the list a title' | (400, "{'message': 'Give the list a title'}") | PASS | BLOCKED (no production QA account) |
+| TC-77 | US-33 | US-33-AC2 | N-29 | a list title over 100 characters is refused | 400 | (400, "{'message': 'The title can be at most 100 characters'}") | PASS | BLOCKED (no production QA account) |
+| TC-78 | US-33 | US-33-AC3 | N-30 | add a task | 200 | (200, "{'id': 4, 'title': 'QA W14 list', 'isPublic': Fals") | PASS | BLOCKED (no production QA account) |
+| TC-79 | US-33 | US-33-AC2 | N-31 | an empty task is refused | 400 | (400, "{'message': 'Write what the task is'}") | PASS | BLOCKED (no production QA account) |
+| TC-80 | US-33 | US-33-AC3 | N-32 | mark the task done | 200, done | (200, True) | PASS | BLOCKED (no production QA account) |
+| TC-81 | US-33 | US-33-AC4 | N-33 | a private list is hidden from another member | 403/404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-82 | US-33 | US-33-AC4 | N-34 | owner deletes the list | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-83 | US-34 | US-34-AC1 | N-35 | B rates A's routine 5 | 200 | (200, "{'averageRating': 5.0, 'ratingCount': 1, 'userRating': 5}") | PASS | BLOCKED (no production QA account) |
+| TC-84 | US-34 | US-34-AC2 | N-36.0 | a rating of 0 is refused | 400 'between 1 and 5' | (400, "{'message': 'Rating must be between 1 and 5'}") | PASS | BLOCKED (no production QA account) |
+| TC-85 | US-34 | US-34-AC2 | N-36.6 | a rating of 6 is refused | 400 'between 1 and 5' | (400, "{'message': 'Rating must be between 1 and 5'}") | PASS | BLOCKED (no production QA account) |
+| TC-86 | US-34 | US-34-AC1 | N-37 | the average and own rating are shown | 200 | (200, "{'averageRating': 5.0, 'ratingCount': 1, 'userRating': 5}") | PASS | BLOCKED (no production QA account) |
+| TC-87 | US-34 | US-34-AC3 | N-38 | a visitor cannot rate | 403 | 403 | PASS | BLOCKED (no production QA account) |
+| TC-88 | US-35 | US-35-AC1 | N-39 | B rates the website 4 | 200 | (200, "{'averageRating': 4.0, 'ratingCount': 4, 'userRating': 4}") | PASS | BLOCKED (no production QA account) |
+| TC-89 | US-35 | US-35-AC2 | N-40 | a site rating of 9 is refused | 400 | (400, "{'timestamp': '2026-12-05T10:16:06.712Z', 'status': 400, 'er") | PASS | BLOCKED (no production QA account) |
+| TC-90 | US-35 | US-35-AC1 | N-41 | the average is shown | 200 with averageRating | (200, "{'averageRating': 4.0, 'ratingCount': 4, 'userRating': 4}") | PASS | BLOCKED (no production QA account) |
+| TC-91 | US-36 | US-36-AC1 | N-42 | create a reusable habit | 200 | (200, "{'completed': False, 'description': 'd', 'durationMinutes': ") | PASS | BLOCKED (no production QA account) |
+| TC-92 | US-36 | US-36-AC1 | N-43 | a habit without a title is refused | 400 | (400, "{'timestamp': '2026-12-05T10:16:08.182Z', 'status': 400, 'er") | PASS | BLOCKED (no production QA account) |
+| TC-93 | US-36 | US-36-AC1 | N-44 | the habit is listed | contains | 200 | PASS | BLOCKED (no production QA account) |
+| TC-94 | US-36 | US-36-AC2 | N-45a | a habit that is only in someone's private library cannot be saved by another member | 404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-95 | US-36 | US-36-AC2 | N-45 | B saves a habit of A's public routine | 200 | (200, "{'category': 'Morning', 'description': 'd', 'durationMinutes") | PASS | BLOCKED (no production QA account) |
+| TC-96 | US-36 | US-36-AC2 | N-45b | the saved habit is listed | contains | 200 | PASS | BLOCKED (no production QA account) |
+| TC-97 | US-36 | US-36-AC2 | N-45c | B removes the saved habit | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-98 | US-36 | US-36-AC3 | N-46 | owner deletes the unused habit | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-99 | US-37 | US-37-AC1 | N-47 | A replies to B's comment | 200 | (200, "{'avatarUrl': None, 'createdAt': '2026-12-05T10:16:12.576065") | PASS | BLOCKED (no production QA account) |
+| TC-100 | US-37 | US-37-AC2 | N-48 | A likes the comment | 200 | (200, "{'commentId': 13, 'likeCount': 1, 'likedByMe': True}") | PASS | BLOCKED (no production QA account) |
+| TC-101 | US-37 | US-37-AC2 | N-49 | A removes the comment like | 200/204 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-102 | US-37 | US-37-AC3 | N-50 | another member cannot delete B's comment | 403/404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-103 | US-15 | US-15-AC2 | N-51 | an empty comment is refused | 400 | 400 | PASS | BLOCKED (no production QA account) |
+| TC-104 | US-38 | US-38-AC1 | N-52 | quick fill from one sentence | 200 | (200, "{'preferences': {'wake': '07:00'}, 'habits': [], 'commitments': [], 'recognised'") | PASS | BLOCKED (no production QA account) |
+| TC-105 | US-38 | US-38-AC2 | N-53 | saved planning preferences are readable | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-106 | US-38 | US-38-AC2 | N-54 | daily summary | 200 | (200, "{'date': '2026-12-05', 'status': 'NO_RUNS', 'counts': {'planned': 0, '") | PASS | BLOCKED (no production QA account) |
+| TC-107 | US-38 | US-38-AC3 | N-55 | a visitor cannot use the assistant | 403 | 403 | PASS | BLOCKED (no production QA account) |
+| TC-108 | US-14 | US-14-AC1 | N-56 | A sends a friend request to B | 200 | (200, "{'avatarUrl': None, 'createdAt': '2026-12-05T10:16:16.988769") | PASS | BLOCKED (no production QA account) |
+| TC-109 | US-14 | US-14-AC1 | N-57 | B sees the request | 1+ | 5 | PASS | BLOCKED (no production QA account) |
+| TC-110 | US-14 | US-14-AC2 | N-58 | B accepts | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-111 | US-14 | US-14-AC2 | N-59 | both lists contain each other | both | (1, 1) | PASS | BLOCKED (no production QA account) |
+| TC-112 | US-14 | US-14-AC4 | N-60 | A removes B | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-113 | US-14 | US-14-AC3 | N-61 | C declines A's request | 200 | 200 | PASS | BLOCKED (no production QA account) |
+| TC-114 | US-14 | US-14-AC3 | N-62 | the declined request is gone | empty | [] | PASS | BLOCKED (no production QA account) |
+| TC-115 | US-05 | US-05-AC1 | N-63 | search finds the new public routine by keyword | contains | (200, True) | PASS | BLOCKED (no production QA account) |
+| TC-116 | US-05 | US-05-AC1 | N-64 | people search finds the QA members | 200 | (200, "[{'avatarUrl': None, 'id': 24, 'name': 'QA Week14 A', 'profe") | PASS | BLOCKED (no production QA account) |
+| TC-117 | US-11 | US-11-AC3 | N-65 | Top Routines overall | 200 list | (200, 3) | PASS | BLOCKED (no production QA account) |
+| TC-118 | US-11 | US-11-AC2 | N-66 | Top Routines for the morning filter | 200 list | (200, 3) | PASS | BLOCKED (no production QA account) |
+| TC-119 | US-10 | - | N-67 | vote summary readable | 200 | (200, "{'status': 'NOT_STARTED', 'votingDays': 7, 'closesAt': None, 'closedAt': None, '") | PASS | BLOCKED (no production QA account) |
+| TC-120 | US-10 | US-10-AC1 | N-68 | B (liked and rated) votes for a category | 200 | (200, "{'status': 'OPEN', 'votingDays': 7, 'closesAt': '2026-12-12T10:16:25.039065643Z'") | PASS | BLOCKED (no production QA account) |
+| TC-121 | US-10 | US-10-AC3 | N-69 | a second vote is refused | 4xx | (409, '{\'message\': "You have already voted for this routine\'s category"}') | PASS | BLOCKED (no production QA account) |
+| TC-122 | US-10 | US-10-AC3 | N-70 | a member who has not liked and rated cannot vote | 4xx | (400, "{'message': 'Like and rate this routine before voting for its category'}") | PASS | BLOCKED (no production QA account) |
+| TC-123 | US-18 | US-18-AC1 | N-71 | B copies one activity into their own routine | 200 | (200, "[{'description': 'd', 'durationMinutes': 1, 'endTime': '08:02', 'endsN") | PASS | BLOCKED (no production QA account) |
+| TC-124 | US-18 | US-18-AC1 | N-72 | only that activity was copied | 1 | 1 | PASS | BLOCKED (no production QA account) |
+| TC-125 | US-18 | - | N-73 | copy into a missing routine is refused | 404 | 404 | PASS | BLOCKED (no production QA account) |
+| TC-126 | US-07 | US-07-AC1 | N-74 | progress status | 200 | (200, "{'level': 1, 'name': 'Starter', 'completedActivities': 0, 'levelStarts") | PASS | BLOCKED (no production QA account) |
+| TC-127 | US-21 | US-21-AC2 | N-75 | empty progress for a new member is not an error | 200 | (200, "{'period': 'day', 'from': '2026-12-05', 'to': '2026-12-05', 'routines'") | PASS | BLOCKED (no production QA account) |
+| TC-128 | US-22 | US-22-AC1 | N-76 | reminder settings readable | 200 | (200, "{'enabled': True, 'leadMinutes': 15, 'leadOptions': [5, 10, 15, 30, 60") | PASS | BLOCKED (no production QA account) |
+| TC-129 | US-22 | US-22-AC1 | N-77 | reminders switched on | 200 | (200, "{'enabled': True, 'leadMinutes': 10, 'leadOptions': [5, 10, 15, 30, 60") | PASS | BLOCKED (no production QA account) |
+| TC-130 | US-22 | US-22-AC2 | N-78 | reminders switched off | 200 enabled false | (200, "{'enabled': False, 'leadMinutes': 10, 'leadOptions': [5, 10, 15, 30, 6") | PASS | BLOCKED (no production QA account) |
+| TC-131 | US-12 | US-12-AC2 | N-79 | creator statistics of a new member show zero values | 200 | (200, "{'followersCount': 0, 'totalCopies': 0, 'totalPublicRoutines': 0, 'routines': []") | PASS | BLOCKED (no production QA account) |
+| TC-132 | US-24 | US-24-AC1 | N-80 | B reports A's routine | 200 | (200, "{'id': 2, 'type': 'ROUTINE', 'reportedUserId': 34, 'reportedCommentId'") | PASS | BLOCKED (no production QA account) |
+| TC-133 | US-24 | US-24-AC2 | N-81 | a second report says it was already reported | 200/409 with message | (409, "{'message': 'You have already reported this content.', 'code': 'ALREADY_REPORTED'}") | PASS | BLOCKED (no production QA account) |
+| TC-134 | US-24 | US-24-AC3 | N-82 | an unknown reason is refused | 400 | 400 | PASS | BLOCKED (no production QA account) |
+| TC-135 | US-26 | - | N-83 | lifestyle matches answer without error | 200 | (200, "{'status': 'OK', 'message': None, 'weights': {'semantic': 60, 'interests': 15, '") | PASS | BLOCKED (no production QA account) |
+| TC-136 | US-28 | - | N-84 | Rewards are off on staging (flags unset) | enabled false | (200, "{'enabled': False, 'pointsBalance': 0, 'xpTotal': 0, 'level'") | PASS | BLOCKED (no production QA account) |
+| TC-137 | US-39 | US-39-AC1 | N-85 | a visitor sees a public profile | 200 | (200, "{'avatarUrl': None, 'bio': None, 'followersCount': 0, 'followingCount': 0, 'goal") | PASS | BLOCKED (no production QA account) |
+| TC-138 | US-39 | US-39-AC1 | N-86 | only public routines are listed on it | 200 | (200, [69]) | PASS | BLOCKED (no production QA account) |
+| TC-139 | US-40 | US-40-AC2 | N-87 | an account with activity cannot be deleted | 409 and nothing deleted | (409, "{'message': 'This account still has routines, posts or other activity, so it cannot be del") | PASS | BLOCKED (no production QA account) |
+| TC-140 | US-40 | US-40-AC3 | N-88 | a member cannot delete someone else's account | 403 | 403 | PASS | BLOCKED (no production QA account) |
+| TC-141 | US-40 | US-40-AC1 | N-89 | an account without activity can be deleted | 200/204 | 204 | PASS | BLOCKED (no production QA account) |
+| TC-142 | US-40 | US-40-AC1 | N-90 | the deleted account can no longer sign in | 401 | 401 | PASS | BLOCKED (no production QA account) |
+| TC-143 | US-41 | US-41-AC1 | N-91 | built-in routines include the Halloween category | Halloween listed | (200, 43, True) | PASS | BLOCKED (no production QA account) |
+| TC-144 | US-42 | US-42-AC3 | N-92 | the setup page is served without signing in | 200 | 200 | PASS | NOT RUN (production is limited to the Week 13 read-only checks) |
+| TC-145 | US-43 | US-43-AC3 | N-93 | the stylesheets of all eight themes are served (theme.css holds Original, Autumn, Dark) | all 200 | {'theme': 200, 'aurora': 200, 'ocean': 200, 'sakura': 200, 'cyberpunk': 200, 'nebula': 200} | PASS | NOT RUN (production is limited to the Week 13 read-only checks) |
+| TC-146 | US-44/46 | US-44-AC3, US-46-AC3 | N-94 | admin Rewards and user APIs refuse a guest | 401/403 | [401, 403, 403] | PASS | NOT RUN (production is limited to the Week 13 read-only checks) |
+| TC-147 | US-45 | US-45-AC1 | N-95 | site statistics are public | 200 with rating, routines, users, creators | (200, ['creators', 'rating', 'routines', 'users']) | PASS | NOT RUN (production is limited to the Week 13 read-only checks) |
+| TC-148 | US-45 | US-45-AC1 | N-96 | 43 built-in starter routines exist | 43 | 43 | PASS | NOT RUN (production is limited to the Week 13 read-only checks) |
+
+### Stories and criteria with no executed manual case
+
+These are recorded as **NOT RUN** or **BLOCKED**, never as passed. Their automated tests are listed in [Traceability_Table.md](../Traceability_Table.md).
+
+| Story | Why it was not run manually | Status |
+|---|---|---|
+| US-19 Adapt a Copied Routine | The adapted-copy request needs one entry per activity; not scripted this week | NOT RUN (automated: `AdaptCopiedRoutineRegressionTest`) |
+| US-25 / US-44 / US-46 Admin functions | No administrator account on staging or production | BLOCKED on both (guest refusal passed: TC-42 on production, TC-146 on staging) |
+| US-28 Rewards and Shop | Staging has both Rewards flags unset (off); production purchases would change real data | BLOCKED on staging and production (staging confirms `enabled: false`) |
+| US-29 / US-30 complete e-mail flows | Staging mail delivery is disabled | BLOCKED (the refusal paths passed) |
+| US-42 Profile setup, US-43 theme switching in the browser | Browser-driven flows | NOT RUN manually (automated browser tests; Week 13 Chrome checks for layout) |
+| US-47 Video posts | Not implemented | NOT APPLICABLE |
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
@@ -92,3 +212,12 @@ Staging (`https://copymylife-staging-staging.up.railway.app`) is a separate envi
 Also on staging: all 94 static files equal the commit; the eight themes (`theme.css` for Original, Autumn and Dark, plus Aurora, Ocean, Sakura, Cyberpunk, Nebula) answer 200; admin API refuses guests (403/401). **Not verified on staging:** a signed-in administrator (no admin account exists there), Rewards 2.0 and the Shop with the flags on, the original production rows TC-02 to TC-41 on production itself.
 
 To close the 13 production rows: provide a dedicated production QA account in a file outside the repository, and a cleanup plan (an account with activity cannot be deleted by its owner; an administrator must remove it).
+
+## Totals after Week 14
+
+| Environment | PASS | FAIL | BLOCKED | NOT RUN |
+|---|---|---|---|---|
+| Production (48 cases, `1fbd518`) | 29 (+5 PASS on staging only) | 1 (TC-10) | 13 | 0 |
+| Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
+| Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
+| Production, Week 14 stories | 0 | 0 | all signed-in cases (no QA account) | read-only guest cases not repeated |

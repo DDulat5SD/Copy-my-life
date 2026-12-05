@@ -81,3 +81,21 @@ Routines → sees all the routines they have interacted with → can open any of
 23. Log Out
 The user opens the profile menu → clicks `Log Out` → signs out of the account → the header
 shows `Sign in` and `Sign up` again
+
+---
+ADDENDUM (Week 14 audit, 2026-12-05). The 23 flows above are the Milestone 1 design and are kept unchanged. Compared with the implemented application:
+
+Differences in existing flows
+- Flow 2 (Sign Up): after the account is created the user is taken to a two-step profile setup (`onboarding.html`: goals and interests, with Skip), and then to the home page.
+- Flow 3 (Sign In): a wrong password shows "Invalid email or password. Please try again." and, since PR #13, the message is cleared when the form is submitted again.
+- Flow 10 (Reply to a Comment) and flow 8 (Rating) exist in the design but had no user story until US-37 and US-34.
+
+Flows that exist in the application but are not in the design above
+- Forgot password and reset password by e-mail (US-29); change the sign-in e-mail with a confirmation link (US-30); delete an account without activity (US-40).
+- Posts, the community feed and post likes (US-31, US-32); to-do lists (US-33); the habit library and saved habits (US-36).
+- Friends: send, accept, decline and remove (US-14); follow creators (US-13); lifestyle matching (US-26); the AI Routine Assistant (US-38).
+- Report content (US-24); community category voting (US-10); Top Routines (US-11); creator statistics (US-12); reminders (US-22).
+- Rewards: daily check-in, Points, XP, levels, Smart Streak and Freezes, the Shop and inventory, premium themes (US-28); free themes Original, Autumn and Dark (US-43).
+- Administrator area: content, reports, banning, Rewards grants (US-25, US-44, US-46).
+- A public profile page for other members (US-39); the website rating and home statistics (US-35, US-45).
+The Figma file was not re-checked against these flows (no access); the mismatches above come from the code.

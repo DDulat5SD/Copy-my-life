@@ -1,8 +1,14 @@
 # CopyMyLife 0.9.0 beta — Release Notes
 
-**Status: prepared, not yet published.** The tag `v0.9.0` has not been pushed and production has not
+> **Historical document (written 2026-11-21).** The original text below is kept unchanged. What happened afterwards, verified on 2026-12-05 against GitHub and Railway:
+> - `v0.9.0` **was** tagged and published as a GitHub pre-release on 2026-11-21 (the *Release* workflow run for `v0.9.0` succeeded).
+> - Production has since been deployed from the separate repository `Elsico12/CopyMyLife` (currently `1fbd518`), not from this repository's tags.
+> - The current Beta is **[v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta)** (published pre-release, commit `c927eb8`); its notes are in [releases/v0.9-beta.md](releases/v0.9-beta.md). The tag `v0.9.1-beta` is an unpublished earlier tag.
+> - The SRS now has 47 user stories (28 original); the "27 of 27" statistic below is the historical count of 2026-11-21.
+
+**Status (as written on 2026-11-21): prepared, not yet published.** The tag `v0.9.0` had not been pushed and production had not
 been redeployed from this repository yet. See [WEEK13_RELEASE.md](WEEK13_RELEASE.md#5-beta-release-readiness)
-for what remains.
+for what remained.
 
 | | |
 |---|---|
@@ -66,7 +72,7 @@ checks were allowed. Before deploying, the release workflow runs the full automa
 No Critical or Major defects are open. Minor items and their release decisions are listed in
 [WEEK13_RELEASE.md](WEEK13_RELEASE.md#3-bug-and-issue-summary).
 
-## How to release
+## How to release (historical instructions of 2026-11-21)
 
 ```bash
 git switch main && git pull

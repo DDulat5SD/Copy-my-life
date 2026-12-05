@@ -1,9 +1,18 @@
-# Code freeze: meeting agenda and announcement (draft, nothing has been sent)
+# Code freeze: meeting agenda and announcement template
 
-No team meeting has been held as far as Claude can verify, and nothing may be written in the README as "agreed" until the team confirms. The date below is a proposal.
+## Verified status
+
+- **Freeze date: 5 December 2026.** The project owner reported on 2026-12-05 that the team confirmed this date; it is recorded in the README.
+- **Evidence:** no meeting minutes, chat export or signed announcement exists in the repository, and GitHub shows no review or comment on the related pull requests. The confirmation is therefore *reported*, not documented. If the instructor asks for proof, attach the team message or minutes here.
+- **Release of the freeze rules in practice:** from 2026-12-05 the repository received the baseline synchronisation (PR #10), documentation (PRs #11 and #14) and one logged bug fix (Issue #12, PR #13). No other feature work was merged.
+
+The text below is the original template and agenda, kept as prepared (the placeholders `<confirmed date>` mean 5 December 2026).
+
+---
+
 
 ## Meeting agenda (15 minutes)
-1. Confirm the freeze date (proposed: **5 December 2026**).
+1. Confirm the freeze date (**5 December 2026**).
 2. Read the freeze rules (below).
 3. Walk through `docs/qa/week13-issue-review.md`: every open issue, Fix now or Accepted.
 4. Decide where the Beta is tagged (the repositories differ, see the issue review, section 4).
