@@ -1,18 +1,23 @@
-# Week 13 production test summary
+# Week 13 test summary
 
-Date: 2026-12-05 · URL: https://copymylife-production.up.railway.app · Commit `1fbd518` · Deployment `c131c959` (SUCCESS).
-Full table: [test-cases.md](test-cases.md). Raw evidence: `production-api-run-2026-12-05.txt`, `production-api-results-2026-12-05.json`.
+Date: 2026-12-05. Full table and evidence: [test-cases.md](test-cases.md), `docs/qa/evidence/`.
 
+## Production (https://copymylife-production.up.railway.app, commit `1fbd518`, deployment `c131c959`)
 | Result | Count |
 |---|---|
-| PASS | 34 |
-| FAIL | 1 (TC-10: stale sign-in error message, Minor) |
-| BLOCKED | 13 (need an approved QA account) |
+| PASS on production | 29 |
+| PASS on staging only (guest write requests; wrong paths in the first production pass corrected) | 5 |
+| FAIL | 1 (TC-10: stale sign-in error message, Minor; fix `e4b02f0` is a separate PR) |
+| BLOCKED | 13 (signed-in cases; no production QA account) |
 | NOT TESTED | 0 |
 | Total | 48 |
 
-- All 13 Must-have stories have at least one passing edge case on production (empty fields, wrong format, very long text, duplicate e-mail, wrong password, logged-out access to protected pages).
-- No production data was created, changed or deleted. No real user account was used; no e-mail was sent; no paid AI call was made.
-- The 13 BLOCKED rows are the normal signed-in cases. They are covered by the automated suite (1,209 tests: 1,207 passed, 0 failed, 2 skipped) and by browser checks on an isolated local copy, but have not been run on production.
-- Post-deployment checks on 2026-12-05: 94 of 94 deployed static files match the commit; no database change (row counts equal the pre-release backup apart from one ordinary first check-in); no startup errors.
-- Only failure: TC-10. Fix prepared (`0b6f321`, branch `fix/login-stale-error-banner`), not yet pushed, reviewed or deployed.
+No production data was created, changed or deleted; no real account, e-mail or paid AI call was used.
+
+## Staging (https://copymylife-staging-staging.up.railway.app, commit `c905736`, deployment `fc538d7e`)
+- Deployment SUCCESS (08:31:44Z), started in 7.2 s, 0 errors, no data writes at startup. The staging AI service was skipped (no `ai/` change).
+- Signed-in suite with dedicated QA accounts: **47 of 47 PASS**. All 94 static files match the commit; the eight themes load; admin API refuses guests.
+- Rewards flags (`APP_REWARDS_ENABLED`, `APP_REWARDS_ADMIN_GRANTS_ENABLED`) are **not set** on staging, so Rewards and the Shop are off there (they answer `enabled: false`). Retesting Rewards 2.0 needs a project owner to set both to `true` on the staging service.
+
+## Automated tests
+- Team repository after the synchronisation (PR #10): 1,210 tests, 0 failures, 0 errors, 2 skipped (live AI service), BUILD SUCCESS, Java 21, isolated PostgreSQL 18.

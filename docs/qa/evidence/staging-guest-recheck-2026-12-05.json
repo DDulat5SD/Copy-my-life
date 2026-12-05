@@ -1,0 +1,22 @@
+{
+ "US-03 PUT /users/me": 403,
+ "US-27 GET /calendar-events": 403,
+ "US-27 POST /calendar-events": 403,
+ "US-08 POST /routines (multipart)": 403,
+ "US-09 POST /routines/34/habits": 403,
+ "US-09 DELETE /routines/34/routine-habits/1": 403,
+ "US-13 POST /users/1/follow": 403,
+ "US-13 GET /users/me/followers": 403,
+ "US-15 POST /liked-routines/34": 403,
+ "US-15 POST /routine-comments/34": 403,
+ "US-17 POST /routines/34/copy": 403,
+ "US-20 POST /routine-runs/34/start": 403,
+ "US-20 GET /progress": 403,
+ "US-23 PUT /routines/34 (visibility)": 403,
+ "US-23 DELETE /routines/34": 403,
+ "Rewards GET /rewards/shop": 403,
+ "Rewards POST purchase": 403,
+ "Rewards POST check-in": 403,
+ "GET /routine-comments/routine/34 (guest)": 403,
+ "GET /routines/34 (guest)": 404
+}
