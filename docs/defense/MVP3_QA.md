@@ -63,7 +63,7 @@ No original production case is BLOCKED any more. TC-41 was BLOCKED until the pro
 
 **SRS and acceptance criteria.** 47 stories in the standard format with Given/When/Then criteria; status is Done, Partial or Deferred (45/1/1) and is kept apart from QA status; the traceability matrix links each story to its evidence and tests.
 
-**Known limitations (say them first).** Signed-in production coverage is strong but not complete (QA-account runs passed 113 steps; mail, administrator and further Rewards cases were not run); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows, admin functions and Rewards purchases not exercised end to end on production; no recorded GitHub reviews; no severity labels yet; Chrome only; the CSP is report-only.
+**Known limitations (say them first).** Signed-in production coverage is strong but not complete (QA-account runs passed 113 steps; mail, administrator and further Rewards cases were not run); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows and admin functions not exercised end to end on production (the Shop purchase was verified once with one item); no recorded GitHub reviews (0 reviews on 21 PRs); only the `Minor` label exists (no Critical or Major issue exists); Chrome only; the CSP is report-only.
 
 **Original Milestone 2 scope.** The original charter and tier were not found in either repository or the local files (searched in detail: [CHARTER.md](../CHARTER.md)). We therefore do not claim a tier or approved scope changes. The SRS's 28 original stories are implemented; the later stories are listed separately and are not presented as agreed requirements.
 
@@ -72,6 +72,7 @@ No original production case is BLOCKED any more. TC-41 was BLOCKED until the pro
 ## 4. What could reduce the Milestone 3 score (be ready)
 1. Production signed-in coverage is strong for the Must-have flows (113 steps across the QA-account runs) but not complete: mail and administrator cases were not run, interaction with real members was avoided by design, copy and visibility were tested on QA-owned routines only, and the Shop purchase was verified once (one item, one account).
 2. The Charter page is provisional and its tier is unknown.
-3. PR history shows one account opening and merging everything with no reviews, and no severity labels exist.
+3. PR history shows one account (`Elsico12`) opening 20 of 21 PRs and merging them, with **0 recorded reviews** (GitHub API, 2026-12-05); `surgern32` has 30 commits and `DDulat5SD` 14 but opened no PR, and PR #2 (`Add Zamanbek role description`) is still open. The rubric asks for reviewed PRs from every member.
+3a. **22 of 140 acceptance criteria have no manual test case** (listed with reasons in [the traceability matrix](../Traceability_Table.md) and [coverage-gap-closure.md](../qa/coverage-gap-closure.md)); the rubric asks that the table covers every criterion. Say so before being asked.
 4. Features outside the documented scope do not count towards "Case Delivery vs Charter".
 5. A defect found live that the table did not declare lowers Beta Stability: rehearse the demo on production first.

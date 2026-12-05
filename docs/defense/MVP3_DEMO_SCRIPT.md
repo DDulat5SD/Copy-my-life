@@ -2,6 +2,8 @@
 
 Official format: **10 minutes of demonstration + 5 minutes of questions**. Product 4 min, Quality 3 min, Repository 3 min, then Q&A 5 min ([MVP3_QA.md](MVP3_QA.md) has the answers). Everything below is based on verified behaviour; where something is **not** verified or **not** available, the script says what to say instead of pretending.
 
+**Timing at a glance:** Product 4:00 + Quality 3:00 + Repository 3:00 = 10:00 of demonstration, then 5:00 of questions = 15:00. The practical step-by-step list for the clean-account demo is in [LIVE_DEMO_CHECKLIST.md](LIVE_DEMO_CHECKLIST.md).
+
 **Before the defense (the human checklist)**
 - [ ] Production is up: open https://copymylife-production.up.railway.app and check the Railway deployment is `042aefdc` (commit `a69a8e2`) or newer and SUCCESS.
 - [ ] Decide who speaks: Product (frontend / designer), Quality (QA owner), Repository (project manager), backend questions (backend developer). Each member must be able to explain their own area.
@@ -38,9 +40,9 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 197 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story." |
-| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 43 PASS, 0 BLOCKED (TC-41 passed after one authorized purchase), plus 21 read-only checks and signed-in QA-account runs (113 PASS). Staging: 47 + 100 + 28 checks all PASS. The BLOCKED ones are signed-in cases; we did not run them on production because no dedicated production QA account existed, and we do not count staging as production." |
-| 1:30 | Issue #12 and the label situation. | "GitHub issues: one, Minor, closed. No Critical and no Major is open. The severity labels still have to be created by a repository admin; the title carries the severity." |
+| 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 316 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story: 118 of the 140 acceptance criteria have a manual test, 22 are listed as gaps with the reason." |
+| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 43 PASS, 0 BLOCKED (TC-41 passed after one authorized purchase), plus 21 read-only checks and signed-in QA-account runs (113 PASS). Staging: 47 + 100 + 28 checks all PASS. Nothing in the 48-case table is BLOCKED any more: the cases that were blocked in Week 13 for lack of a production QA account were run with dedicated QA accounts, and five cases passed on staging only and are counted that way. Mail flows and administrator functions were not run end to end, and we do not count staging as production." |
+| 1:30 | Issue #12 and the label situation. | "GitHub issues: one, #12, severity Minor (label `Minor`, title `[Minor]`), closed by PR #13. No Critical and no Major exists. Only the `Minor` label was created because no other severity is in use." |
 | 2:00 | **Bug story TC-10**, in order (below). | "One real bug from discovery to production." |
 
 **TC-10, discovery to production (all verified):**
@@ -58,7 +60,7 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 | Time | Show | Say |
 |---|---|---|
 | 0:00 | README: description, features, screenshots, stack, run instructions, deployment table. | "A stranger can run the project from the README; it also lists the verified production and staging deployment sources." |
-| 0:45 | Branches and Pull Requests (`#1` to `#16` and later). | "Work goes through branches and pull requests: the baseline synchronisation (#10), documentation, the bug fix (#13). Being honest: the PRs were opened and merged by the same account and GitHub shows no recorded reviews; the team approval happened outside GitHub." |
+| 0:45 | Branches and Pull Requests (`#1` to `#22`: 21 PRs, one still open). | "Work goes through branches and pull requests: the baseline synchronisation (#10), documentation, the bug fix (#13). Being honest: the PRs were opened and merged by the same account and GitHub shows no recorded reviews; the team approval happened outside GitHub." |
 | 1:30 | Code freeze record: README section, `docs/qa/code-freeze-announcement.md`. | "Freeze date 5 December 2026. After it only a baseline alignment, documentation and one logged bug fix were merged. The date is reported as team-confirmed; we do not have minutes." |
 | 2:00 | Release page `v0.9.2-beta` (published pre-release) and its notes. | "The Beta is tagged and published with notes that list the blocked tests and known limitations. Tags do not deploy anything." |
 | 2:30 | Architecture: README diagram, `docs/ERD_CURRENT.md`, `docs/BASELINE_SYNC.md`. | "Spring Boot backend serving static HTML/CSS/JS, PostgreSQL (40 tables), a private Python AI service, Railway production and staging. The original ERD image shows 13 tables and is outdated; the current model is generated from the live schema." |
@@ -76,7 +78,7 @@ Questions go to any member about their own area. See [MVP3_QA.md](MVP3_QA.md) fo
 2. **Milestone 2 Charter and tier**: not located; `docs/CHARTER.md` is provisional. No tier is claimed.
 3. **Features beyond the documented SRS** (US-29 to US-46) are documented but are not claimed as agreed Milestone 2 scope.
 4. **Video posts** (US-47) are not implemented (accepted limitation); Halloween cover images were removed on purpose (US-41 Partial).
-5. **Mail-dependent flows** (password reset, e-mail change), **administrator functions** and **Rewards purchases** were not exercised end to end on production.
+5. **Mail-dependent flows** (password reset, e-mail change) and **administrator functions** were not exercised end to end on production. The Shop purchase was verified once (one Streak Freeze, QA account) and a grant was needed to afford it.
 6. **Rewards are off on staging** (flags unset); on production they are on.
-7. **No recorded GitHub reviews** and **no severity labels** yet.
+7. **No recorded GitHub reviews** (0 on 21 PRs) and **22 of 140 acceptance criteria without a manual test case**. Only the `Minor` severity label exists (no other severity has an issue).
 8. Firefox and Safari were not tested.
