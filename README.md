@@ -210,7 +210,7 @@ for a production release ([`.github/workflows/release.yml`](.github/workflows/re
 Railway hosts two separate environments, each with its own backend, AI service, PostgreSQL database
 and secrets. **Verified on 2026-12-05 (read-only):**
 
-- **Staging** deploys automatically from **this repository's** `main` (service `CopyMyLife-staging`, trigger on `DDulat5SD/Copy-my-life`). It runs `c927eb8` (deployment `b1a2245f`).
+- **Staging** deploys automatically from **this repository's** `main` (service `CopyMyLife-staging`, trigger on `DDulat5SD/Copy-my-life`). It currently runs `a26bd08` (deployment `57dd9785`), whose application code is identical to the commit `c927eb8` (deployment `b1a2245f`) on which all staging tests were run; the commits in between changed documentation only. Every later merge to `main` redeploys staging.
 - **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's commit `1fbd518` (deployment `c131c959`), whose application source is the baseline this repository was aligned to in PR #10 (12 intentional differences, see [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md)). Production does **not** run this repository's `main` and does not contain the sign-in fix of PR #13.
 - The tag-based release workflow (`.github/workflows/release.yml`) still exists here, but the only run of that workflow so far was for `v0.9.0` on 2026-11-21. **Creating a Beta tag such as `v0.9.2-beta` deploys nothing:** the workflow runs only for `vMAJOR.MINOR.PATCH` tags and `-beta` does not match.
 
