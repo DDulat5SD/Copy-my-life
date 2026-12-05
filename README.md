@@ -79,7 +79,9 @@ Taken on 2026-12-05. The first two are the production site as a visitor (no acco
 | `src/test/java/`, `src/test/e2e/` | unit, integration and browser regression tests |
 | `ai/` | Python AI service, its Dockerfile and tests |
 | `db/manual/` | hand-written SQL for the schema changes the application also makes itself |
-| `docs/` | SRS, ERD, traceability table, user flow and Figma link, technical notes |
+| `docs/` | requirements, architecture, database, operations, security, QA evidence, releases, defense (index: [docs/README.md](docs/README.md)) |
+| `scripts/` | helper scripts: `generate_dark_theme.py`, `generate_api_reference.py` |
+| `.github/` | the tag-based release workflow and its helper scripts |
 | `*.html`, `*.css`, `static/` (repository root) | earlier frontend prototypes, kept for reference and **not** served (see [docs/INTEGRATION.md](docs/INTEGRATION.md)) |
 
 ## Requirements
@@ -211,7 +213,7 @@ Railway hosts two separate environments, each with its own backend, AI service, 
 and secrets. **Verified on 2026-12-05 (read-only):**
 
 - **Staging** deploys automatically from **this repository's** `main` (service `CopyMyLife-staging`, trigger on `DDulat5SD/Copy-my-life`). It currently runs `a26bd08` (deployment `57dd9785`), whose application code is identical to the commit `c927eb8` (deployment `b1a2245f`) on which all staging tests were run; the commits in between changed documentation only. Every later merge to `main` redeploys staging.
-- **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's merge commit `a69a8e2` (deployment `042aefdc`, SUCCESS), which equals commit `1fbd518` (deployment `c131c959`, the QA baseline) plus the sign-in fix. Its application source is identical to this repository's `main` except 12 intentional files (see [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md)); all 94 static files match.
+- **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's merge commit `a69a8e2` (deployment `042aefdc`, SUCCESS), which equals commit `1fbd518` (deployment `c131c959`, the QA baseline) plus the sign-in fix. Compared again on 2026-12-06 (`git ls-tree` of `src`, `ai` and `db` in both repositories), its application source is identical to this repository's `main` except the ten Halloween cover images (present only in production) and `ai/README.md`. The 12 intentional differences of the original baseline are described in [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md) (historical). **A code change merged here does not reach production by itself**; see [docs/operations/OPERATIONS.md](docs/operations/OPERATIONS.md).
 - The tag-based release workflow (`.github/workflows/release.yml`) still exists here, but the only run of that workflow so far was for `v0.9.0` on 2026-11-21. **Creating a Beta tag such as `v0.9.2-beta` deploys nothing:** the workflow runs only for `vMAJOR.MINOR.PATCH` tags and `-beta` does not match.
 
 Deployment, the release process and rollback are described in [docs/DEPLOY.md](docs/DEPLOY.md).
@@ -230,28 +232,21 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - **Beta release:** [v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta), a published GitHub pre-release on commit `c927eb8` (the code aligned with production `1fbd518`, plus the sign-in fix);
   release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The tag `v0.9.1-beta` (on `c905736`) is an earlier, unpublished tag and was left unchanged.
 - **Test results (Week 13 and 14):** [test table](docs/qa/test-cases.md) and
-  [summary](docs/qa/week13-production-results.md): on production 43 PASS (including TC-10 after the fix and 13 signed-in cases run with dedicated QA accounts on 2026-12-05), 5 PASS on staging only, 0 BLOCKED of 48 cases (TC-41 passed after one authorized Streak Freeze purchase: 1010 -> 610 Points), plus 21 read-only checks and four signed-in QA-account runs (36 steps: 31 PASS, 5 BLOCKED; 23 steps: 23 PASS; 40 steps between two QA accounts: 40 PASS; 14 Rewards and Shop refusal steps: 13 PASS, 1 BLOCKED before the grant; 6 purchase steps: 6 PASS), no failure; staging 47 of 47 signed-in checks PASS.
+  [summary](docs/qa/week13-production-results.md): on production 43 PASS (including TC-10 after the fix and 13 signed-in cases run with dedicated QA accounts on 2026-12-05), 5 PASS on staging only, 0 BLOCKED of 48 cases (TC-41 passed after one authorized Streak Freeze purchase: 1010 -> 610 Points), plus 21 read-only checks and six signed-in QA-account runs on production (**125 steps PASS in total** across the runs of 31, 23, 40, 13, 6 and 12 steps; five steps of the first run and one of the Rewards run were BLOCKED when first run and were closed later, see the runbook), no failure; staging 47 of 47 signed-in checks PASS.
 - **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
 
 ## Documentation
 
-- [Software Requirements Specification](docs/SRS.md), with the implementation status of every user story
-- [ERD](docs/CopyMyLife%20ERD.png)
-- [Traceability table](docs/Traceability_Table.md)
-- [User flow and Figma link](docs/UserFlowAndFigma)
-- [Deployment, releases and rollback](docs/DEPLOY.md)
-- Quality assurance: [Running tests](#running-tests), the tests run by the
-  [release workflow](.github/workflows/release.yml), the per-story notes in `docs/us-*.md` and the
-  [Week 13 final QA](docs/WEEK13_RELEASE.md)
-- [Release notes for 0.9.0 beta (historical, 2026-11-21)](docs/RELEASE_NOTES.md) and for [v0.9.2-beta](docs/releases/v0.9-beta.md)
-- [Feature inventory (Week 14): every implemented feature, its user story and where it is deployed](docs/FEATURE_INVENTORY.md)
-- [Current database model](docs/ERD_CURRENT.md) (the original ERD image is outdated)
-- [Case status page: project-derived Charter (the original Milestone 2 Charter and tier are not available)](docs/CHARTER.md)
-- Milestone 3 defense package: [demo script](docs/defense/MVP3_DEMO_SCRIPT.md), [QA evidence and prepared answers](docs/defense/MVP3_QA.md), [submission information](docs/defense/MVP3_SUBMISSION.md)
-- QA extras: [coverage-gap closure](docs/qa/coverage-gap-closure.md), [production QA runbook](docs/qa/production-qa-runbook.md), [original Week 10 test evidence](docs/qa/week10-original-test-cases.md)
-- [Week 13/14 code freeze, issue review, test table (production and staging results kept separate) and Beta release notes](docs/qa/week13-issue-review.md)
-- [How the application was integrated into this repository](docs/INTEGRATION.md)
-- [AI service](ai/README.md)
+**Start at the [documentation index](docs/README.md).** It groups every document by purpose and marks which ones are historical. The main entry points:
+
+- **Requirements:** [Software Requirements Specification](docs/SRS.md) (implementation status of every user story), [Traceability table](docs/Traceability_Table.md), [Feature inventory](docs/FEATURE_INVENTORY.md), [user flow and Figma link](docs/UserFlowAndFigma), [case status page: project-derived Charter](docs/CHARTER.md) (the original Milestone 2 Charter and tier are not available)
+- **Architecture and API:** [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md), [API reference](docs/architecture/API_REFERENCE.md), [configuration and environment variables](docs/architecture/CONFIGURATION.md), [AI service](ai/README.md), [how the application was integrated](docs/INTEGRATION.md)
+- **Database:** [Database guide](docs/database/DATABASE_GUIDE.md), [current ERD](docs/ERD_CURRENT.md) (the [original ERD image](docs/CopyMyLife%20ERD.png) is outdated), [manual SQL scripts](docs/database/MANUAL_SQL_SCRIPTS.md), [backup and recovery](docs/database/BACKUP_AND_RECOVERY.md), [migration strategy (proposal)](docs/database/MIGRATION_STRATEGY.md)
+- **Operations and security:** [Deployment, releases and rollback](docs/DEPLOY.md), [operations, health and incidents](docs/operations/OPERATIONS.md), [security and privacy](docs/security/SECURITY_AND_PRIVACY.md)
+- **Quality assurance:** [Running tests](#running-tests), the [test table (328 cases)](docs/qa/test-cases.md), [Week 13 production summary](docs/qa/week13-production-results.md), [issue review and known limitations](docs/qa/week13-issue-review.md), [coverage-gap closure](docs/qa/coverage-gap-closure.md), [production QA runbook](docs/qa/production-qa-runbook.md), [original Week 10 test evidence](docs/qa/week10-original-test-cases.md), the per-story notes in `docs/us-*.md`, the tests run by the [release workflow](.github/workflows/release.yml)
+- **Releases:** [v0.9.2-beta notes](docs/releases/v0.9-beta.md), [0.9.0 beta notes (historical, 2026-11-21)](docs/RELEASE_NOTES.md), [Week 13 final QA (historical)](docs/WEEK13_RELEASE.md), [baseline synchronisation (historical)](docs/BASELINE_SYNC.md)
+- **Milestone 3 defense and submission:** [demo script](docs/defense/MVP3_DEMO_SCRIPT.md), [QA evidence and prepared answers](docs/defense/MVP3_QA.md), [submission information](docs/defense/MVP3_SUBMISSION.md), [live-demo checklist](docs/defense/LIVE_DEMO_CHECKLIST.md)
+- **Repository audit:** [audit report of 2026-12-06](docs/audit/REPO_AUDIT_2026-12-06.md)
 
 ## Team
 
