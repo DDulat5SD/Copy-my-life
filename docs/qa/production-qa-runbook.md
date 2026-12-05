@@ -30,7 +30,7 @@ python docs/qa/evidence/production-qa-signed-in.py <credentials-file> <results.j
 | TC-14 profile, TC-26 create routine, TC-28 activities, TC-16 calendar, TC-36 tracking, TC-32 like and comment (own content) | PQ-02 to PQ-20 | the QA account only |
 | TC-38 privacy, TC-34 copy | PQ-29 to PQ-31 | `--allow-public` |
 | TC-41 check-in | PQ-32, PQ-33 | `--allow-rewards` |
-| TC-41 Shop purchase | not automated | Points beyond a new account's (an administrator grant) and explicit authorization: **stays BLOCKED** |
+| TC-41 Shop purchase | not automated | Points beyond a new account's (an administrator grant) and explicit authorization: **BLOCKED until 2026-12-05, then PASS** with an owner grant and one authorized purchase (`production-qa-purchase.py`) |
 | TC-30 follow, TC-34 copy of another member's routine, TC-32 comment on another member's content | not automated | a **second QA account** (otherwise real members would be affected) |
 | US-29 password reset, US-30 e-mail change | manual | a mailbox the project owner controls |
 | US-25, US-44, US-46 administrator cases | not automated | an administrator account **and** explicit authorization for grants, bans or removals |
@@ -42,4 +42,6 @@ python docs/qa/evidence/production-qa-signed-in.py <credentials-file> <results.j
 - Any FAIL: open a GitHub Issue with a severity label (see the issue review), fix through a reviewed PR, retest on staging, then on production.
 
 ## TC-41: finishing the Shop purchase
+**Done on 2026-12-05 (`production-qa-purchase.py`, 6 steps, 6 PASS):** after the project owner granted 1000 Points, one Streak Freeze was bought (1010 -> 610), with one PURCHASE row and one Freeze, and a same-key replay changed nothing. What follows is the original plan, kept as history.
+
 The Rewards and Shop run (`production-qa-rewards.py`, 14 steps: 13 PASS, 1 BLOCKED) found the cheapest item to be **Streak Freeze at 400 Points** and the QA account **390 Points short**. The purchase itself needs one of: (1) an administrator grant of at least 390 Points to the QA account (`POST /admin-api/rewards/users/{id}/grants`, maximum 1,000 per grant; needs an administrator account and explicit authorization), or (2) about six days of normal use (daily check-in 10 Points plus up to two routines a day at 30). Then buy exactly one Streak Freeze, check the Points deduction, the `PURCHASE` ledger row and the inventory, and repeat the same request with the same `Idempotency-Key` to prove it is not charged twice.
