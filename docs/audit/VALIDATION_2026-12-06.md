@@ -6,7 +6,7 @@ What was run for the [repository audit](REPO_AUDIT_2026-12-06.md), where, and wh
 
 | # | Check | How | Result |
 |---|---|---|---|
-| V1 | Markdown relative links and images (`README.md` and every `docs/**/*.md`, `ai/README.md`) | script (below) over the tracked and new files | **290 links checked, 0 broken** after the change; **97 links, 3 broken before** (the three `docs/defense/` links in `README.md` on `origin/main` at `f10516b`) |
+| V1 | Markdown relative links and images (`README.md` and every `docs/**/*.md`, `ai/README.md`) | script (below) over the tracked and new files | **289 links checked, 0 broken** after the change; **97 links, 3 broken before** (the three `docs/defense/` links in `README.md` on `origin/main` at `f10516b`) |
 | V2 | Restored defense documents identical to history | `git checkout 5a02b71 -- docs/defense`; restore commit contains exactly four files | 4 files, byte-identical to `5a02b71` |
 | V3 | Fresh-database schema vs `ERD_CURRENT.md` | jar from the audited commit started once on an **empty** local database; `information_schema.columns` compared with every table block of the ERD | 40 tables, 284 columns, **0 differences** |
 | V4 | Fresh-database constraint inventory | `pg_constraint`, `pg_indexes` | 68 foreign keys (29 CASCADE, 4 SET NULL, 35 NO ACTION), 27 unique constraints, 17 checks, 93 indexes, 6 unique indexes from startup classes; **no** `users_email_lower_uq`, **no** `ux_user_reward_items_equipped_slot`, **no** triggers |
@@ -22,7 +22,7 @@ What was run for the [repository audit](REPO_AUDIT_2026-12-06.md), where, and wh
 | V14 | Git state | `git status`, `git diff --stat` | only documentation, one helper script pair under `scripts/` and the generated reference changed; no application code, no resources, no SQL under `db/` changed |
 | V15 | Production source comparison | `git ls-tree` of `src`, `ai`, `db` in both repositories (production `origin/main` `a69a8e2`) | identical except ten Halloween JPEGs (production only) and `ai/README.md` |
 
-**V13 result:** the run was still in progress when this commit was made; the final result is recorded in the next commit.
+**V13 result:** `BUILD SUCCESS` in 57 min 18 s: **1,211 tests, 0 failures, 0 errors, 2 skipped** (the two skipped tests are `LifestyleMatchingAiIntegrationTest`, which needs the live AI service and is the one class the report check allows to skip). `python .github/scripts/check_test_reports.py target/surefire-reports src/test/java --allow-skip LifestyleMatchingAiIntegrationTest` then confirmed: 77 test classes, every class ran. The browser (headless Chrome) scripts are part of this run. Earlier notes cite 1,210 tests for the Beta; the one extra test was added with the sign-in fix.
 
 ## Not run, and why
 - The browser UI of production, the administrator pages and mail flows (need a person, an administrator account or a mailbox; unchanged from [coverage-gap-closure.md](../qa/coverage-gap-closure.md)).

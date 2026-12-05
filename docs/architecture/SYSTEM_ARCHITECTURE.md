@@ -89,7 +89,7 @@ Refusals: 400 (missing or malformed key), 404 (unknown item), 409 (not enough Po
 - Startup tasks: Hibernate DDL, the three constraint classes, the category and routine seeders (see the database guide).
 
 ## 7. Testing architecture
-- 76 Java test classes (unit, Spring integration against a **local `*_test` PostgreSQL only**, static regression tests) and 38 Node.js browser scripts in `src/test/e2e` driven through headless Chrome, plus 4 Python test modules and a `conftest.py` in `ai/tests`. Full suite: `./mvnw verify` with `TEST_DB_URL` (README, *Running tests*); it runs automatically only for a release tag.
+- 77 Java test classes (unit, Spring integration against a **local `*_test` PostgreSQL only**, static regression tests) and 38 Node.js browser scripts in `src/test/e2e` driven through headless Chrome, plus 4 Python test modules and a `conftest.py` in `ai/tests`. Full suite: `./mvnw verify` with `TEST_DB_URL` (README, *Running tests*); it runs automatically only for a release tag.
 
 ## 8. Known architectural limitations
 - Single backend instance assumed (in-memory rate limits and caches).
