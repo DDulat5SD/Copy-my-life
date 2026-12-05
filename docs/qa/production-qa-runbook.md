@@ -1,6 +1,6 @@
 # Production QA runbook: finishing the signed-in tests safely
 
-Status on 2026-12-05: **no dedicated production QA account exists**, so every signed-in production case is BLOCKED (never counted as passed). This runbook is the shortest safe path to close them. Nothing in it needs a code change or a deployment.
+Status on 2026-12-05 (updated): the dedicated account `QA Week14 Tester` now exists and the runner was executed on production **without** the optional flags (36 steps: 31 PASS, 0 FAIL, 5 BLOCKED, see [test-cases.md](test-cases.md)). The steps that need `--allow-public`, `--allow-rewards`, a second QA account, a mailbox or an administrator are still BLOCKED. This runbook is the path to close them. Nothing in it needs a code change or a deployment.
 
 ## What a human must do (about 15 minutes)
 1. **Choose a QA identity that is not a real member:** name `QA Week14 Tester`, an e-mail address **controlled by the project owner** (a plus-alias or a spare mailbox). Never use a teammate's or a real user's details.
