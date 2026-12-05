@@ -2,6 +2,11 @@
 
 Date: 2026-11-21 · Branch checked: `main` at `a392597` (after pull requests #4–#7)
 
+> **Historical snapshot of 2026-11-21.** Everything below is kept as written (dates, test counts and the statement that 14 cases passed and 8 were not verified). It was superseded on **2026-12-05**:
+> - **Code freeze:** the team's freeze date is **5 December 2026** (reported as confirmed by the project owner; no recorded meeting minutes exist in the repository). The 2026-11-21 "freeze" below was a first declaration that this report made.
+> - **Week 13 evidence:** [qa/test-cases.md](qa/test-cases.md) (production and staging results kept separate), [qa/week13-production-results.md](qa/week13-production-results.md), [qa/week13-issue-review.md](qa/week13-issue-review.md), [BASELINE_SYNC.md](BASELINE_SYNC.md), and the published pre-release [v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta).
+> - The statements below that the SRS has 27 stories, that no GitHub issues exist, and that production deploys from this repository's tags no longer describe the current state.
+
 ## 1. Feature freeze
 
 **Status: in effect from 2026-11-21.** The functionality on `main` at `a392597` is frozen:

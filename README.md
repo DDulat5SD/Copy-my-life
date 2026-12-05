@@ -21,15 +21,27 @@ The full requirements are in the [Software Requirements Specification](docs/SRS.
 
 ## Main features
 
-- **Accounts and profiles:** sign up, sign in, sign out; profile with photo, profession, interests, goals and bio.
+- **Accounts and profiles:** sign up with a short two-step profile setup, sign in, sign out; profile with photo, profession, interests, goals and bio; reset a forgotten password by e-mail; change the sign-in e-mail only after confirming it; delete an account that has no activity; Original, Autumn and Dark themes.
 - **Discovery:** Explore public routines; search and filter by keyword, profession, goal, category or habit; routine details on a timeline; a Top Routines leaderboard by category and time of day.
 - **Creating:** personal routines with timed activities, durations, repeat days and notes; add, edit, reorder, pause and delete activities; a weekly calendar.
 - **Copying:** copy a full public routine, copy a single habit into one of your routines, adapt a copied routine's times, durations and days before saving.
-- **Social:** follow and unfollow creators, friend requests, likes and comments on routines and posts, saved routines and saved posts, community voting on a routine's category.
+- **Social:** follow and unfollow creators, friend requests, likes, comments (with replies and comment likes) and 1 to 5 star ratings on routines, photo posts with a community feed and post likes, saved routines, habits and posts, community voting on a routine's category, a rating for the website itself.
 - **Tracking:** mark today's activities completed, skipped or postponed; completion percentage, streaks and weekly progress; status levels; in-app reminders before timed activities.
 - **Creators:** follower count and how often each public routine was copied.
-- **Privacy and moderation:** public or private routines, to-do lists and posts; report a post, comment, routine or user; an administrator area for profiles, routines, posts, categories and reports.
+- **To-do lists and habits:** public or private to-do lists with tasks; a personal habit library.
+- **Rewards and Shop:** Points, XP and 50 levels, a daily check-in, a Smart Streak with Streak Freezes, and a Shop of 30 items (frames, badges, name effects, backgrounds and five premium themes) bought only with Points. Controlled by the switch `APP_REWARDS_ENABLED` (off by default; **off on staging**); administrator grants need `APP_REWARDS_ADMIN_GRANTS_ENABLED`.
+- **Privacy and moderation:** public or private routines, to-do lists and posts; report a post, comment, routine or user; an administrator area for profiles, routines, posts, categories, reports, banning members and Rewards grants.
 - **AI (separate Python service):** *Find Similar People* (lifestyle matching) and a routine assistant that plans a day and suggests similar public routines. Without the service, the rest of the site keeps working.
+
+## Screenshots
+
+Taken on 2026-12-05. The first two are the production site as a visitor (no account, no private data); the third is a **local test instance with a synthetic account** (the Rewards Shop is off on staging and was not exercised on production).
+
+| Production home page | Production sign-in page |
+|---|---|
+| ![Production home page](docs/images/production-home.png) | ![Production sign-in page](docs/images/production-login.png) |
+
+![Rewards Shop in the Dark theme (local test instance)](docs/images/local-rewards-shop-dark-theme.png)
 
 ## Technology stack
 
@@ -196,9 +208,13 @@ for a production release ([`.github/workflows/release.yml`](.github/workflows/re
 ## Deployment
 
 Railway hosts two separate environments, each with its own backend, AI service, PostgreSQL database
-and secrets. Merged pull requests deploy to staging; pushing a version tag (`v1.2.0`) tests that commit
-and, if every test passes, deploys it to production. Deployment, the release process and rollback are
-described in [docs/DEPLOY.md](docs/DEPLOY.md).
+and secrets. **Verified on 2026-12-05 (read-only):**
+
+- **Staging** deploys automatically from **this repository's** `main` (service `CopyMyLife-staging`, trigger on `DDulat5SD/Copy-my-life`). It runs `c927eb8` (deployment `b1a2245f`).
+- **Production** currently deploys from the **separate repository `Elsico12/CopyMyLife`**, branch `main` (trigger `654be313`, no CI gate). It runs that repository's commit `1fbd518` (deployment `c131c959`), whose application source is the baseline this repository was aligned to in PR #10 (12 intentional differences, see [docs/BASELINE_SYNC.md](docs/BASELINE_SYNC.md)). Production does **not** run this repository's `main` and does not contain the sign-in fix of PR #13.
+- The tag-based release workflow (`.github/workflows/release.yml`) still exists here, but the only run of that workflow so far was for `v0.9.0` on 2026-11-21. **Creating a Beta tag such as `v0.9.2-beta` deploys nothing:** the workflow runs only for `vMAJOR.MINOR.PATCH` tags and `-beta` does not match.
+
+Deployment, the release process and rollback are described in [docs/DEPLOY.md](docs/DEPLOY.md).
 
 | Environment | URL |
 |---|---|
@@ -211,11 +227,9 @@ described in [docs/DEPLOY.md](docs/DEPLOY.md).
   [announcement and agenda](docs/qa/code-freeze-announcement.md)). No new features, no unrelated
   refactoring. Only fixes for bugs logged as GitHub Issues are merged, each through a pull request
   that names its issue, a review by another member and a retest on staging before production.
-- **Beta release:** tag `v0.9.2-beta` on commit `c927eb8` (the code aligned with production `1fbd518`);
-  release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The GitHub release page
-  (https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta) exists only once a project owner
-  publishes it.
-- **Production test results (Week 13):** [test table](docs/qa/test-cases.md) and
+- **Beta release:** [v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta), a published GitHub pre-release on commit `c927eb8` (the code aligned with production `1fbd518`, plus the sign-in fix);
+  release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The tag `v0.9.1-beta` (on `c905736`) is an earlier, unpublished tag and was left unchanged.
+- **Test results (Week 13 and 14):** [test table](docs/qa/test-cases.md) and
   [summary](docs/qa/week13-production-results.md): on production 29 PASS, 5 PASS on staging only, 1 FAIL (Minor, fixed and PASS on staging), 13 BLOCKED of 48 cases; staging 47 of 47 signed-in checks PASS.
 - **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
 
@@ -229,8 +243,11 @@ described in [docs/DEPLOY.md](docs/DEPLOY.md).
 - Quality assurance: [Running tests](#running-tests), the tests run by the
   [release workflow](.github/workflows/release.yml), the per-story notes in `docs/us-*.md` and the
   [Week 13 final QA](docs/WEEK13_RELEASE.md)
-- [Release notes for 0.9.0 beta](docs/RELEASE_NOTES.md)
-- [Week 13 code freeze, issue review, production test table and Beta release notes](docs/qa/week13-issue-review.md)
+- [Release notes for 0.9.0 beta (historical, 2026-11-21)](docs/RELEASE_NOTES.md) and for [v0.9.2-beta](docs/releases/v0.9-beta.md)
+- [Feature inventory (Week 14): every implemented feature, its user story and where it is deployed](docs/FEATURE_INVENTORY.md)
+- [Current database model](docs/ERD_CURRENT.md) (the original ERD image is outdated)
+- [Milestone 2 Charter status (provisional)](docs/CHARTER.md)
+- [Week 13/14 code freeze, issue review, test table (production and staging results kept separate) and Beta release notes](docs/qa/week13-issue-review.md)
 - [How the application was integrated into this repository](docs/INTEGRATION.md)
 - [AI service](ai/README.md)
 

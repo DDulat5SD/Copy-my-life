@@ -10,6 +10,8 @@ fully separate environments. Code reaches them only through GitHub:
 | Database | its own PostgreSQL 18 | its own PostgreSQL 18 (`Postgres-oBp5`) |
 | Secrets | its own | its own, never copied from production |
 
+> **Status note (Week 14 audit, verified read-only on 2026-12-05).** The "Deploys" cell for production describes the *designed* tag-based workflow of this repository. In practice production is deployed by a Railway trigger on `Elsico12/CopyMyLife` `main` (running `1fbd518`), not by a tag from this repository; staging follows this repository's `main` as described. See the README's Deployment section.
+
 ## Architecture
 
 Each environment has three Railway services that talk over the environment's private network

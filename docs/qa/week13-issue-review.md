@@ -2,7 +2,24 @@
 
 Date: 2026-12-05 · Production commit: `1fbd518` · Team `main`: `c927eb8` (staging deployment `b1a2245f`) · Assignment: sort every open issue into **Fix now** or **Accepted known limitation**; no open Critical; no Major without a written decision.
 
-## 1. What GitHub says (checked 2026-12-05 through the public API)
+## 0. Corrections and verified state on 2026-12-05 (Week 14 audit)
+
+Section 1 below is the state when it was first written (before PR #10) and is kept for history. Verified against the GitHub API and Railway on 2026-12-05:
+
+| Item | Verified state |
+|---|---|
+| Issues in `DDulat5SD/Copy-my-life` | **1**: #12 `[Minor] Login keeps stale error after empty submit`, **closed** 2026-12-05 09:16:46Z by merge commit `c927eb8` of **PR #13** (`Closes #12`). Its only label is `bug`. |
+| Severity and area labels | **Missing.** The Week 10 convention needs a severity label (`Critical`/`Major`/`Minor`) and an area label (`frontend`/`backend`/`auth`). The repository has no such labels (existing: accessibility, bug, documentation, duplicate, enhancement, good first issue, help wanted, invalid, question, wontfix). The title carries `[Minor]`. **Exact action needed (requires repository write access, not available to Claude):** create the labels `Critical`, `Major`, `Minor`, `frontend`, `backend`, `auth` and add `Minor` and `frontend` to #12. |
+| PR #10 (baseline synchronisation) | Merged 2026-12-05 08:31:42Z as `c905736`. Opened and merged by `Elsico12`. |
+| PR #11 (Week 13 docs) | Merged 08:55:31Z as `038befe`. Opened and merged by `Elsico12`. |
+| PR #13 (login fix) | Merged 09:16:44Z as `c927eb8`. Opened and merged by `Elsico12`. |
+| PR #14 (Week 13 retest and notes) | Merged 09:46:35Z as `a26bd08`. Opened and merged by `Elsico12`. |
+| Reviews | **GitHub records no review and no comment on PRs #10, #11, #13 or #14.** The project owner reported that the team approved the synchronisation and the freeze; that approval happened outside GitHub and is not verifiable from the repository. The freeze rule "every fix needs a review by another member" is therefore **not evidenced in GitHub** for these PRs. |
+| Production vs this repository | Production runs `Elsico12/CopyMyLife` `1fbd518` (deployment `c131c959`); staging runs this repository's `c927eb8` (deployment `b1a2245f`). The two application sources were aligned by PR #10 except for 12 intentional files. The sign-in fix (PR #13) is on staging only. |
+| Published releases | `v0.9.0` (pre-release, 2026-11-21) and `v0.9.2-beta` (pre-release). The tag `v0.9.1-beta` exists without a release and was not moved. |
+| Issues in the private `Elsico12/CopyMyLife` | Not readable without a token: **NOT VERIFIED**. |
+
+## 1. What GitHub said when this file was first written (before PR #10; historical)
 
 | Repository | Issues | Pull requests | Result |
 |---|---|---|---|

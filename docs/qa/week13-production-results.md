@@ -24,3 +24,7 @@ No production data was created, changed or deleted; no real account, e-mail or p
 
 ## Automated tests
 - Team repository after the synchronisation (PR #10): 1,210 tests, 0 failures, 0 errors, 2 skipped (live AI service), BUILD SUCCESS, Java 21, isolated PostgreSQL 18.
+
+## Week 14 update (2026-12-05)
+
+The 48 production cases above are unchanged. The Week 14 audit added 100 staging checks for the 15 original stories and 19 added stories that the table did not cover (all PASS on staging `c927eb8`; production not tested for them) and numbered every acceptance criterion. See the end of [test-cases.md](test-cases.md) and [../Traceability_Table.md](../Traceability_Table.md). The signed-in cases remain BLOCKED on production.
