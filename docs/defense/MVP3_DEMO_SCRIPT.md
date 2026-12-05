@@ -26,7 +26,7 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 | 3:15 | Open **Rewards**, claim the **daily check-in** (production has Rewards on), glance at the Shop (30 items, themes bought with Points only). | "Points and XP come only from using the app; the Shop is never paid for with money." |
 | 3:45 | Switch the theme (Original, Autumn, Dark). | "Eight themes in total: three free, five unlockable in the Shop." |
 
-**Only use steps whose result you have seen work.** The signed-in journey above was verified on **staging** (47 + 100 + 28 checks) and, for sign-in, profile, routine and activities, tracking, calendar and a few other steps, on **production** with a dedicated QA account on 2026-12-05 (TC-198 to TC-233). The Rewards check-in, copying and making a routine public have **not** been run on production: rehearse them once beforehand with the clean account and record the result in `docs/qa/test-cases.md`.
+**Only use steps whose result you have seen work.** The signed-in journey above was verified on **staging** (47 + 100 + 28 checks) and, for sign-in, profile, routine and activities, tracking, calendar and a few other steps, on **production** with a dedicated QA account on 2026-12-05 (TC-198 to TC-233). Making a routine public and back, and copying a QA-owned routine, were also run on production (TC-234 to TC-256). The Rewards check-in has **not** been run by the testers: rehearse it once beforehand with the clean account and record the result in `docs/qa/test-cases.md`.
 
 **If a step fails live:** say what you expected, show the error honestly, move on. An undeclared defect found live lowers the Beta Stability score more than an honest report does.
 
@@ -39,7 +39,7 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 | Time | Show | Say |
 |---|---|---|
 | 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 197 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story." |
-| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 38 PASS, 5 BLOCKED, plus 21 read-only checks and a signed-in QA-account run (31 PASS, 5 BLOCKED). Staging: 47 + 100 + 28 checks all PASS. The BLOCKED ones are signed-in cases; we did not run them on production because no dedicated production QA account existed, and we do not count staging as production." |
+| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 40 PASS, 3 BLOCKED, plus 21 read-only checks and signed-in QA-account runs (54 PASS). Staging: 47 + 100 + 28 checks all PASS. The BLOCKED ones are signed-in cases; we did not run them on production because no dedicated production QA account existed, and we do not count staging as production." |
 | 1:30 | Issue #12 and the label situation. | "GitHub issues: one, Minor, closed. No Critical and no Major is open. The severity labels still have to be created by a repository admin; the title carries the severity." |
 | 2:00 | **Bug story TC-10**, in order (below). | "One real bug from discovery to production." |
 
@@ -72,7 +72,7 @@ Questions go to any member about their own area. See [MVP3_QA.md](MVP3_QA.md) fo
 ---
 
 ## Limitations to state openly (do not hide them)
-1. **Signed-in tests on production** are partial: a dedicated QA account passed 31 steps; follow, copy, likes and comments on others, the public toggle, Rewards and Shop, mail and admin cases are BLOCKED, not passed ([runbook](../qa/production-qa-runbook.md)).
+1. **Signed-in tests on production** are partial: a dedicated QA account passed 54 steps; follow, likes and comments on others, Rewards writes and Shop purchases, mail and admin cases are BLOCKED, not passed ([runbook](../qa/production-qa-runbook.md)).
 2. **Milestone 2 Charter and tier**: not located; `docs/CHARTER.md` is provisional. No tier is claimed.
 3. **Features beyond the documented SRS** (US-29 to US-46) are documented but are not claimed as agreed Milestone 2 scope.
 4. **Video posts** (US-47) are not implemented (accepted limitation); Halloween cover images were removed on purpose (US-41 Partial).
