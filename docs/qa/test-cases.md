@@ -39,9 +39,9 @@
 | TC-27 | US-08 | Guest cannot create | Guest | `POST /routines` | Refused | 403 | PASS |
 | TC-28 | US-09 | Manage activities, normal case | Approved QA account | Add, edit, reorder, delete | Saved | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): two activities added, listed, routine edited (`PQ-07` to `PQ-09`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-29 | US-09 | Guest cannot change activities | Guest | `POST` a habit, `DELETE` a routine | Refused | 403 and 403 on staging (`POST /routines/{id}/habits`, `DELETE /routines/{id}/routine-habits/{id}`) | PASS (staging) |
-| TC-30 | US-13 | Follow a creator | Approved QA account | Follow, unfollow | Count changes | Not run | BLOCKED |
+| TC-30 | US-13 | Follow a creator | Approved QA account | Follow, unfollow | Count changes | Not run **Production run 2026-12-05 (two dedicated QA accounts, deployment `042aefdc`, social script): B followed A, A's follower list and count showed B, B unfollowed and everything returned to zero; following twice created no duplicate, a non-existent member returned 404, a self-follow was refused (400) and a visitor was refused (403) (`SO-03` to `SO-10`, `SO-32` to `SO-34`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (two QA accounts, one synthetic routine)** |
 | TC-31 | US-13 | Guest cannot follow | Guest | `POST /users/1/follow` | Refused | 403 | PASS |
-| TC-32 | US-15 | Like and comment | Approved QA account | Like, unlike, comment | Stored | Not run **Partial production evidence (2026-12-05, QA account): a comment on the QA account's own routine and an empty comment refused passed (`PQ-19`, `PQ-20`); a member cannot like their own routine (400, `PQ-18`). Likes and comments on another member's content were not run (needs a second QA account), so this case stays BLOCKED.** | BLOCKED |
+| TC-32 | US-15 | Like and comment | Approved QA account | Like, unlike, comment | Stored | Not run **Partial production evidence (2026-12-05, QA account): a comment on the QA account's own routine and an empty comment refused passed (`PQ-19`, `PQ-20`); a member cannot like their own routine (400, `PQ-18`). Likes and comments on another member's content were not run (needs a second QA account), so this case stays BLOCKED.** **Production run 2026-12-05 (two dedicated QA accounts, deployment `042aefdc`, social script): between the two QA accounts on one synthetic public routine: like, listed, count 1, unlike, count 0; comment with the author name, a reply under it, a comment like and its removal; empty and over-1,000-character comments refused (400); visitors refused (403); a non-author could not delete the comment (404); each author deleted their own comment and reply (`SO-12` to `SO-31`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (two QA accounts, one synthetic routine)** |
 | TC-33 | US-15 | Guest cannot like or comment | Guest | `POST` like and comment | Refused | 403 and 403 on staging (`POST /liked-routines/{id}`, `POST /routine-comments/{id}`) | PASS (staging) |
 | TC-34 | US-17 | Copy a public routine | Approved QA account | Copy | Own copy created | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`, visibility script): the QA-owned routine was copied (200, new id), the copy holds the activity, the original is unchanged and the copy is private for visitors (`V-07` to `V-10`). **Limited scope:** only a routine owned by the QA account was copied; copying another member's public routine was not run (it would touch a real member).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run, limited scope: QA-owned routine)** |
 | TC-35 | US-17 | Guest cannot copy | Guest | `POST /routines/{id}/copy` | Refused | 403 | PASS |
@@ -323,16 +323,65 @@ Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester
 
 **Verified again from outside the script:** guest requests for both QA routines answered 404; the public routine list was `[34, 42, 43, 80]` before and after; the public site statistics were identical (48 routines, 29 users); the QA account has no routine left; the Rewards ledger still holds only the one CHECK_IN of 10 Points created before the run; the production deployment stayed `042aefdc`.
 
+## Week 14 production social-interaction run (two QA accounts, TC-257 to TC-296)
+
+Run on **production** on 2026-12-05 with the two dedicated accounts `QA Week14 Tester` (A, id 31) and `QA Week14 Tester 2` (B, id 32), deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-social.py`. Only the two QA accounts interacted, on **one new synthetic routine** created by A, public only for the interaction part. The cleanup is guaranteed by a `finally` block that was **proven on staging first**, including a forced failure while follows, a like, comments and a public routine existed. No real member was followed, liked or commented on; no Rewards, Shop, administrative or e-mail operation was performed. Results: `evidence/production-qa-social-results-2026-12-05.json`. Production result is the last column; staging results are never mixed in.
+
+| ID | Story | Criterion | Script ID | Original case | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|---|
+| TC-257 | - | - | SO-01 | setup | account A creates one new synthetic private routine | 200 and an id | (200, 86) | PASS |
+| TC-258 | - | - | SO-02 | TC-32 | the private routine is hidden from account B | 404 | 404 | PASS |
+| TC-259 | - | - | SO-03 | TC-30 | baseline: A has no followers and B follows nobody | 0 / 0 | (0, []) | PASS |
+| TC-260 | US-13 | US-13-AC1 | SO-04 | TC-30 | B follows A | 200 | (200, "{'followersCount': 1, 'followingCount': 0, 'isFollowing': Tr") | PASS |
+| TC-261 | US-13 | US-13-AC1 | SO-05 | TC-30 | A's follower list contains B and B's following list contains A | both | (True, True) | PASS |
+| TC-262 | US-13 | US-13-AC1 | SO-06 | TC-30 | A's follower count on the profile increased by one | 1 | 1 | PASS |
+| TC-263 | US-13 | - | SO-07 | TC-30 | following the same member again does not create a second follow | no duplicate (idempotent or refused) | (200, [32]) | PASS |
+| TC-264 | US-13 | - | SO-08 | TC-30 | following a non-existent member is refused | 404 | 404 | PASS |
+| TC-265 | US-13 | - | SO-09 | TC-30 | a member cannot follow themselves | 4xx and no self-follow | (400, False) | PASS |
+| TC-266 | US-13 | - | SO-10 | TC-30 | a visitor cannot follow | 403 | 403 | PASS |
+| TC-267 | - | - | SO-11 | setup | account A switches the QA routine to public (for the interaction tests only) | 200 | 200 | PASS |
+| TC-268 | US-15 | US-15-AC1 | SO-12 | TC-32 | B likes A's public QA routine | 200 | (200, "{'authorAvatarUrl': None, 'authorName': None, 'aut") | PASS |
+| TC-269 | US-15 | US-15-AC1 | SO-13 | TC-32 | the like is listed for B | routine in list | (200, True) | PASS |
+| TC-270 | US-15 | US-15-AC1 | SO-14 | TC-32 | the routine's like count is 1 for a visitor | 1 | (200, 1) | PASS |
+| TC-271 | US-15 | - | SO-15 | TC-32 | observation: the owner can like their own PUBLIC routine (a private routine could not be liked, see PQ-18) | recorded, no server error | (200, "{'authorAvatarUrl': None, 'authorName': None, 'aut") | PASS |
+| TC-272 | US-15 | - | SO-15b | TC-32 | the owner removes their own like again | 200/204 | 204 | PASS |
+| TC-273 | US-15 | US-15-AC3 | SO-16 | TC-32 | a visitor cannot like | 403 | 403 | PASS |
+| TC-274 | US-15 | US-15-AC2 | SO-17 | TC-32 | B comments on A's public QA routine | 200 and an id | (200, 47) | PASS |
+| TC-275 | US-15 | US-15-AC2 | SO-18 | TC-32 | A sees B's comment with the author name | comment listed with its author | (200, True, True) | PASS |
+| TC-276 | US-37 | US-37-AC1 | SO-19 | TC-32 | A replies to B's comment | 200 and an id | (200, 48) | PASS |
+| TC-277 | US-37 | US-37-AC1 | SO-20 | TC-32 | B sees the reply under the original comment | reply listed | (200, True) | PASS |
+| TC-278 | US-37 | US-37-AC2 | SO-21 | TC-32 | A likes B's comment | 200 | (200, "{'commentId': 47, 'likeCount': 1, 'likedByMe': True}") | PASS |
+| TC-279 | US-37 | US-37-AC2 | SO-22 | TC-32 | A removes the comment like | 200/204 | 200 | PASS |
+| TC-280 | US-15 | US-15-AC2 | SO-23 | TC-32 | an empty comment is refused | 400 | 400 | PASS |
+| TC-281 | US-15 | - | SO-24 | TC-32 | a comment over 1,000 characters is refused | 400 | (400, "{'message': 'A comment can be at most 1000 characters'}") | PASS |
+| TC-282 | US-15 | US-15-AC3 | SO-25 | TC-32 | a visitor cannot comment | 403 | 403 | PASS |
+| TC-283 | US-37 | US-37-AC3 | SO-26 | TC-32 | A (not the author) cannot delete B's comment | 403/404, comment stays | (404, True) | PASS |
+| TC-284 | US-15 | US-15-AC1 | SO-27 | TC-32 | B removes the like (unlike) | 200/204 | 204 | PASS |
+| TC-285 | US-15 | US-15-AC1 | SO-28 | TC-32 | the like count is 0 again | 0 | (200, 0) | PASS |
+| TC-286 | US-37 | - | SO-29 | TC-32 | A deletes their own reply | 200/204 | 204 | PASS |
+| TC-287 | US-15 | - | SO-30 | TC-32 | B deletes their own comment | 200/204 | 204 | PASS |
+| TC-288 | US-15 | - | SO-31 | TC-32 | neither comment text is shown any more | texts absent | (200, True) | PASS |
+| TC-289 | US-13 | US-13-AC2 | SO-32 | TC-30 | B unfollows A | 200/204 | 200 | PASS |
+| TC-290 | US-13 | US-13-AC2 | SO-33 | TC-30 | the follower list and the count are back to zero | 0 / 0 / 0 | ([], [], 0) | PASS |
+| TC-291 | US-13 | - | SO-34 | TC-30 | unfollowing again (already unfollowed) does not fail badly | no server error | 200 | PASS |
+| TC-292 | - | - | SOC-01 | cleanup | a visitor gets 404 for the QA routine after cleanup | 404 | 404 | PASS |
+| TC-293 | - | - | SOC-02 | cleanup | the public routine list equals the list before the run | identical | (True, [34, 42, 43, 80]) | PASS |
+| TC-294 | - | - | SOC-03 | cleanup | no follow remains in either direction, including a self-follow | all empty | ([], [], [], []) | PASS |
+| TC-295 | - | - | SOC-04 | cleanup | neither account has a like left | empty | ([], []) | PASS |
+| TC-296 | - | - | SOC-05 | cleanup | neither account owns a routine any more | 0 / 0 | (0, 0) | PASS |
+
+**Verified again from outside the script:** the guest request for the QA routine answered 404; the public routine list was `[34, 42, 43, 80]` before and after; the public site statistics were identical (48 routines, 30 users); neither account follows, is followed by, likes or owns anything; the production deployment stayed `042aefdc`. Each account's Rewards ledger holds exactly one `CHECK_IN` of 10 Points created when its owner first signed in through the website (account A at 13:25:23Z, account B at 15:06:02Z), **before** this run; none of the social actions created a Rewards record. Observations: the owner can like their own **public** routine (a private routine could not be liked, see `PQ-18`); a deleted comment disappears from the page but, as for routines, the application keeps a soft-deleted row.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
 |---|---|
 | PASS on production (first run, `1fbd518`) | 29 |
-| Unblocked and PASS on production on 2026-12-05 (QA runs: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36; then TC-34 and TC-38 with limited scope) | 10 |
+| Unblocked and PASS on production on 2026-12-05 (QA runs: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36; then TC-34 and TC-38 with limited scope; then TC-30 and TC-32 with two QA accounts) | 12 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
 | FAIL at the first run, now PASS on production and on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13 here; production repository PR #1, deployment `042aefdc`). The historical FAIL is kept in the row |
 | BLOCKED on production at the Week 13 run | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41) |
-| **Still BLOCKED on production after the QA runs** | **3** (TC-30 follow, TC-32 like and comment on others, TC-41 Rewards and Shop; TC-32 has partial evidence and TC-41 has read-only Rewards evidence) |
+| **Still BLOCKED on production after the QA runs** | **1** (TC-41 Rewards writes: check-in, Points, Shop purchase; read-only Rewards evidence exists) |
 | NOT TESTED | 0 |
 
 ## Staging run of the signed-in cases (2026-12-05, first run commit `c905736` / deployment `fc538d7e`; rerun after the login fix on `c927eb8` / deployment `b1a2245f`: **47 of 47 PASS again**, 94 of 94 static files match, eight themes 200)
@@ -363,11 +412,12 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account runs on `042aefdc` | 40 (29 + TC-10 + 10 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 3 | 0 |
+| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account runs on `042aefdc` | 42 (29 + TC-10 + 12 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 1 | 0 |
 | Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
 | Staging, Week 14 gap-closing checks (28, TC-170 to TC-197, `main`) | 28 | 0 | 0 | 0 |
 | Production, signed-in QA-account run (36 rows, TC-198 to TC-233, no optional flags) | 31 | 0 | 5 (not authorized in that run: public toggle and copy, check-in, other members, purchase, mail; the public toggle and copy were run afterwards, see the next row) | 0 |
 | Production, visibility + copy (QA-owned routine) + read-only Rewards (23 rows, TC-234 to TC-256) | 23 | 0 | 0 | 0 |
+| Production, social interactions between two QA accounts (40 rows, TC-257 to TC-296) | 40 | 0 | 0 | 0 |
 | Production, the other Week 14 staging story cases (TC-49 to TC-197) | 0 | 0 | not run on production (admin, mail, Rewards flags, other members, or no need to repeat) | most |
