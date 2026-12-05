@@ -50,7 +50,7 @@
 | TC-38 | US-23 | Privacy setting | Approved QA account | Make a routine private | Hidden from others | Not run **Partial production evidence (2026-12-05, QA account): a private routine returns 404 to a visitor (`PQ-10`). Making it public and back was not run (needs `--allow-public`), so this case stays BLOCKED.** **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`, visibility script): a new synthetic QA routine: private -> visitor 404, public -> visitor 200 and listed on the public list, private again -> visitor 404 and removed from the list, the owner can still open it (`V-03` to `V-14`). **Limited scope:** the visitor was a guest; another signed-in member's view was not tested.** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run, limited scope: QA-owned routine)** |
 | TC-39 | US-23 | Guest cannot change visibility | Guest | `PUT /routines/{id}/visibility` | Refused | 403 and 403 on staging (`PUT /routines/{id}` with `isPublic=false`, `DELETE /routines/{id}`) | PASS (staging) |
 | TC-40 | Rewards | Rewards and Shop access | Guest | `GET /rewards/shop`, `/rewards/me`, `/rewards/inventory`; `POST` a purchase | Refused | 403 on all four | PASS |
-| TC-41 | Rewards | Purchase, check-in, equip | Approved QA account | Buy an item, equip a theme | Charged once | Not run (would write Rewards data) **Read-only production evidence (2026-12-05, QA account, GET only): Rewards enabled; balance 10 Points; the only ledger entry is one CHECK_IN of 10 Points at 13:25:23Z created before any tester run; the Shop lists 30 items and none is purchasable with 10 Points; inventory and streak readable (`R-01` to `R-06`). No check-in, purchase or other Rewards write was performed, so this case stays BLOCKED.** | BLOCKED |
+| TC-41 | Rewards | Purchase, check-in, equip | Approved QA account | Buy an item, equip a theme | Charged once | Not run (would write Rewards data) **Read-only production evidence (2026-12-05, QA account, GET only): Rewards enabled; balance 10 Points; the only ledger entry is one CHECK_IN of 10 Points at 13:25:23Z created before any tester run; the Shop lists 30 items and none is purchasable with 10 Points; inventory and streak readable (`R-01` to `R-06`). No check-in, purchase or other Rewards write was performed, so this case stays BLOCKED.** **Production run 2026-12-05 (dedicated QA account, Rewards/Shop script, authorized purchase test): the Shop (30 items), the balance (10 Points) and the history were read; refused purchases (not enough Points, level-locked item, missing or malformed Idempotency-Key, unknown item, visitor) and an equip of an unowned item were all refused with the right reason, a repeated refused request with the same key gave the same refusal, and nothing changed (`RW-01` to `RW-13`, TC-297 to TC-309). The successful purchase, its Points deduction, the purchase record and the inventory entry could NOT be run: the cheapest item (Streak Freeze, 400 Points) is 390 Points beyond the balance, at most 70 Points a day can be earned legitimately and an administrator grant is not authorized. TC-41 stays BLOCKED.** **Update 2026-12-05 (project owner granted 1000 Points to the QA account and authorized one purchase): ONE Streak Freeze was bought on production with a unique Idempotency-Key. Balance 1010 -> 610 (exactly 400 deducted), exactly one new PURCHASE ledger row of -400, the Freeze is in the inventory (0 -> 1, nothing equipped or consumed), and a replay with the same key returned the first result and changed nothing (`PU-01` to `PU-06`, TC-311 to TC-316). The earlier BLOCKED results above are kept as history.** | **BLOCKED at the Week 13 run and at the first Rewards run (10 Points, 390 short); PASS on production on 2026-12-05 (authorized single purchase)** |
 | TC-42 | Admin | Admin access as guest | Guest | Open an admin page; call the admin API with no and with a forged token | Redirect or refused | `admin-dashboard.html` goes to `/admin-login.html`; `/admin-api/reports` 403; `/admin-api/rewards/.../grants` 401; forged token 403 | PASS |
 | TC-43 | Admin | Admin sign-in page | Guest | Open `/admin-login.html` at 320 px | Fits the screen, AA contrast | 200; scroll width 320, card 24 to 296; subtitle 5.4:1 | PASS |
 | TC-44 | Top Routines | Leaderboard | Guest | `GET /top-routines` and the page | Ranked list | 200 | PASS |
@@ -372,16 +372,58 @@ Run on **production** on 2026-12-05 with the two dedicated accounts `QA Week14 T
 
 **Verified again from outside the script:** the guest request for the QA routine answered 404; the public routine list was `[34, 42, 43, 80]` before and after; the public site statistics were identical (48 routines, 30 users); neither account follows, is followed by, likes or owns anything; the production deployment stayed `042aefdc`. Each account's Rewards ledger holds exactly one `CHECK_IN` of 10 Points created when its owner first signed in through the website (account A at 13:25:23Z, account B at 15:06:02Z), **before** this run; none of the social actions created a Rewards record. Observations: the owner can like their own **public** routine (a private routine could not be liked, see `PQ-18`); a deleted comment disappears from the page but, as for routines, the application keeps a soft-deleted row.
 
+## Week 14 production Rewards and Shop run (TC-297 to TC-310)
+
+Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester` (10 Points, level 1), deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-rewards.py`, after the project owner authorized a purchase test with this account. The cheapest Shop item is **Streak Freeze at 400 Points** (level 1); the account is **390 Points short**. No database balance was changed and no administrative Points were awarded (not authorized); earning the Points legitimately is capped at 70 a day (daily check-in 10 + two routines at 30), about six days. The script therefore sent only requests the server must refuse, and proved afterwards that the balance, XP, ledger and inventory were identical. Results: `evidence/production-qa-rewards-results-2026-12-05.json`. Production result is the last column; automated local evidence is listed separately and is **not** a production result.
+
+| ID | Story | Criterion | Script ID | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|
+| TC-297 | US-28 | - | RW-01 | Rewards are on and the balance, level and history are readable | enabled true, balance, level, ledger | (True, 10, 1, [('CHECK_IN', 10, 0, None)]) | PASS |
+| TC-298 | US-28 | - | RW-02 | the Shop lists the whole catalogue with server-side prices and levels | 30 items | (30, 'cheapest STREAK_FREEZE 400 Points, level 1') | PASS |
+| TC-299 | US-28 | US-28-AC6 | RW-03 | the cheapest item is not purchasable with the current balance and the Shop says why | canPurchase false, NOT_ENOUGH_POINTS | (False, 'NOT_ENOUGH_POINTS', 10, 400) | PASS |
+| TC-300 | US-28 | US-28-AC6 | RW-04 | a level-locked item is shown as LOCKED with the XP still needed | LOCKED | ('NEON_FRAME', 3, 'LOCKED', 300) | PASS |
+| TC-301 | US-28 | US-28-AC6 | RW-05 | buying the cheapest item with too few Points is refused with the reason | 409 'Not enough Points: ... costs N' | (409, 'Not enough Points: Streak Freeze costs 400') | PASS |
+| TC-302 | US-28 | - | RW-06 | repeating the same refused request with the same Idempotency-Key gives the same refusal and charges nothing (a retry is harmless) | 409 again | (409, 'Not enough Points: Streak Freeze costs 400') | PASS |
+| TC-303 | US-28 | US-28-AC6 | RW-07 | buying a level-locked item is refused with the required level | 409 'Reach Rewards level N' | (409, 'Reach Rewards level 3 to buy Neon Profile Frame') | PASS |
+| TC-304 | US-28 | - | RW-08 | a purchase without an Idempotency-Key is refused | 400 | (400, 'Send an Idempotency-Key header of 8 to 64 letters, digits, - or _') | PASS |
+| TC-305 | US-28 | - | RW-09 | a malformed Idempotency-Key (under 8 characters) is refused | 400 | 400 | PASS |
+| TC-306 | US-28 | US-28-AC6 | RW-10 | an unknown item code is refused | 404 | 404 | PASS |
+| TC-307 | US-28 | US-28-AC6 | RW-11 | a visitor cannot buy | 403 | 403 | PASS |
+| TC-308 | US-28 | - | RW-12 | equipping an item the account does not own is refused | 409 'You do not own ...' | (409, 'You do not own Neon Profile Frame') | PASS |
+| TC-309 | US-28 | US-28-AC6 | RW-13 | after every refused request nothing changed: same balance, same XP, same ledger, same inventory | identical | (True, True, True, True) | PASS |
+| TC-310 | US-28 | - | RW-14 | NOT RUN: a successful purchase, its Points deduction, the purchase record and the inventory entry | one item bought, balance reduced by the price, ledger PURCHASE row, item in the inventory | BLOCKED: 390 Points short; the most that can be earned legitimately is 70 Points a day (check-in 10 + two routines at 30), so about 6 days, or an administrator grant (not authorized) | BLOCKED at that run (superseded by TC-311 to TC-316 after the grant) |
+
+**Verified again from outside the script:** the account still has 10 Points, 0 XP, level 1, one ledger entry (the earlier CHECK_IN of 10 Points) and an empty inventory; the production deployment stayed `042aefdc`.
+
+**Automated evidence for the purchase success path (local, isolated PostgreSQL, not production):** on the code of this repository's `main`, `RewardsRegressionTest` (24), `RewardsShopV2RegressionTest` (8), `RewardsPurchaseConcurrencyRegressionTest` (7), `RewardShopServiceTest` (14), `RewardRulesTest` (7), `RewardServiceTest` (13), `RewardTimeZoneTest` (8), `StreakRulesTest` (4) and `StreakServiceTest` (7): **92 tests, 0 failures, 0 errors, 0 skipped**. They include `aPurchaseSpendsExactlyThePriceAndRecordsIt`, `aPermanentItemIsBoughtOnceAndARepeatedKeyNeverChargesTwice`, `levelAndPointsAreCheckedOnTheServerAndNothingIsChargedWhenRefused`, `equipOnlyOwnedItemsOnePerSlot`, `oneKeySentManyTimesAtOnceBuysOnceAndChargesOnce` and `purchasesCompetingForOneBalanceNeverOverdrawAndStayConsistent`.
+
+**TC-41 is finished:** see TC-311 to TC-316 below. This paragraph described the way to finish it and was done with a project-owner grant of 1000 Points.
+
+## Week 14 production Shop purchase (TC-311 to TC-316)
+
+Run on **production** on 2026-12-05 with `QA Week14 Tester` (id 31), deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-purchase.py`, after the project owner granted **1000 Points** (ledger `ADMIN_GRANT` +1000 at 16:09:42Z) and authorized **exactly one** purchase. Starting state read first: balance **1010** (1000 + the earlier check-in of 10), Streak Freeze **400 Points**, level 1, purchasable, 0 Freezes held, no earlier purchase. Expected final balance 1010 - 400 = **610**. The script uses one Idempotency-Key, replays it once, makes no second purchase, does not equip or consume the item and grants nothing. Results: `evidence/production-qa-purchase-results-2026-12-05.json`.
+
+| ID | Story | Criterion | Script ID | Original case | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|---|
+| TC-311 | US-28 | US-28-AC5 | PU-01 | TC-41 | one Streak Freeze is bought with a unique Idempotency-Key | 200 with the purchase result | (200, {'itemCode': 'STREAK_FREEZE', 'replayed': False, 'pointsSpent': 400, 'pointsBalance': 610, 'freezes': 1, 'owned': True, 'transactionId': 91}) | PASS |
+| TC-312 | US-28 | US-28-AC5 | PU-02 | TC-41 | exactly 400 Points were deducted | balance 1010 -> 610 | (1010, 610) | PASS |
+| TC-313 | US-28 | US-28-AC5 | PU-03 | TC-41 | the ledger holds exactly one new PURCHASE transaction of -400 | 1 new row | (1, [('PURCHASE', -400, 'STREAK_FREEZE')]) | PASS |
+| TC-314 | US-28 | US-28-AC5 | PU-04 | TC-41 | the Streak Freeze appears in the inventory (count 0 -> 1) and nothing else was added | freezes 1 | (0, 1, 0, 0) | PASS |
+| TC-315 | US-28 | US-28-AC5 | PU-05 | TC-41 | repeating the request with the same Idempotency-Key returns the first result and charges nothing | balance, ledger and freezes unchanged | (200, True, True, True) | PASS |
+| TC-316 | US-28 | US-28-AC5 | PU-06 | TC-41 | no second purchase and no extra deduction: final state | balance 610, one PURCHASE, one Freeze | (610, 1, 1) | PASS |
+
+**Verified again from outside the script:** balance **610**, XP 0; ledger `PURCHASE -400 STREAK_FREEZE` (16:11:11Z), `ADMIN_GRANT +1000`, `CHECK_IN +10`; Streak Freezes held 1 of 2; no other item; nothing equipped; the production deployment stayed `042aefdc`. Automated evidence for the same behaviour (local, not production): 92 Rewards tests pass, including `aPurchaseSpendsExactlyThePriceAndRecordsIt` and `aPermanentItemIsBoughtOnceAndARepeatedKeyNeverChargesTwice`. Remaining state of the QA account: 610 Points and one Streak Freeze (not consumed). Observation: the replay answered with the stored first result (`replayed: true` in the service contract) instead of an error.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
 |---|---|
 | PASS on production (first run, `1fbd518`) | 29 |
-| Unblocked and PASS on production on 2026-12-05 (QA runs: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36; then TC-34 and TC-38 with limited scope; then TC-30 and TC-32 with two QA accounts) | 12 |
+| Unblocked and PASS on production on 2026-12-05 (QA runs: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36; then TC-34 and TC-38 with limited scope; then TC-30 and TC-32 with two QA accounts; then TC-41 with one authorized purchase) | 13 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
 | FAIL at the first run, now PASS on production and on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13 here; production repository PR #1, deployment `042aefdc`). The historical FAIL is kept in the row |
 | BLOCKED on production at the Week 13 run | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41) |
-| **Still BLOCKED on production after the QA runs** | **1** (TC-41 Rewards writes: check-in, Points, Shop purchase; read-only Rewards evidence exists) |
+| **Still BLOCKED on production after the QA runs** | **0** (TC-41 was BLOCKED at the Week 13 run and is now PASS after one authorized purchase) |
 | NOT TESTED | 0 |
 
 ## Staging run of the signed-in cases (2026-12-05, first run commit `c905736` / deployment `fc538d7e`; rerun after the login fix on `c927eb8` / deployment `b1a2245f`: **47 of 47 PASS again**, 94 of 94 static files match, eight themes 200)
@@ -412,7 +454,7 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account runs on `042aefdc` | 42 (29 + TC-10 + 12 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 1 | 0 |
+| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account runs on `042aefdc` | 43 (29 + TC-10 + 13 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 0 | 0 |
 | Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
@@ -420,4 +462,6 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 | Production, signed-in QA-account run (36 rows, TC-198 to TC-233, no optional flags) | 31 | 0 | 5 (not authorized in that run: public toggle and copy, check-in, other members, purchase, mail; the public toggle and copy were run afterwards, see the next row) | 0 |
 | Production, visibility + copy (QA-owned routine) + read-only Rewards (23 rows, TC-234 to TC-256) | 23 | 0 | 0 | 0 |
 | Production, social interactions between two QA accounts (40 rows, TC-257 to TC-296) | 40 | 0 | 0 | 0 |
+| Production, Rewards and Shop refusals and retry safety (14 rows, TC-297 to TC-310; the purchase row was BLOCKED then) | 13 | 0 | 1 | 0 |
+| Production, one authorized Shop purchase and its replay (6 rows, TC-311 to TC-316) | 6 | 0 | 0 | 0 |
 | Production, the other Week 14 staging story cases (TC-49 to TC-197) | 0 | 0 | not run on production (admin, mail, Rewards flags, other members, or no need to repeat) | most |

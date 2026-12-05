@@ -39,7 +39,7 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 | Time | Show | Say |
 |---|---|---|
 | 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 197 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story." |
-| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 42 PASS, 1 BLOCKED (Rewards writes), plus 21 read-only checks and signed-in QA-account runs (94 PASS). Staging: 47 + 100 + 28 checks all PASS. The BLOCKED ones are signed-in cases; we did not run them on production because no dedicated production QA account existed, and we do not count staging as production." |
+| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 43 PASS, 0 BLOCKED (TC-41 passed after one authorized purchase), plus 21 read-only checks and signed-in QA-account runs (113 PASS). Staging: 47 + 100 + 28 checks all PASS. The BLOCKED ones are signed-in cases; we did not run them on production because no dedicated production QA account existed, and we do not count staging as production." |
 | 1:30 | Issue #12 and the label situation. | "GitHub issues: one, Minor, closed. No Critical and no Major is open. The severity labels still have to be created by a repository admin; the title carries the severity." |
 | 2:00 | **Bug story TC-10**, in order (below). | "One real bug from discovery to production." |
 
@@ -72,7 +72,7 @@ Questions go to any member about their own area. See [MVP3_QA.md](MVP3_QA.md) fo
 ---
 
 ## Limitations to state openly (do not hide them)
-1. **Signed-in tests on production** are strong but not complete: dedicated QA accounts passed 94 steps (including follow, like and comment between two QA accounts); Rewards writes and Shop purchases, mail and administrator cases are BLOCKED, not passed ([runbook](../qa/production-qa-runbook.md)).
+1. **Signed-in tests on production** are strong but not complete: dedicated QA accounts passed 113 steps (including follow, like and comment between two QA accounts); mail and administrator cases were not run (the Shop purchase was verified once) ([runbook](../qa/production-qa-runbook.md)).
 2. **Milestone 2 Charter and tier**: not located; `docs/CHARTER.md` is provisional. No tier is claimed.
 3. **Features beyond the documented SRS** (US-29 to US-46) are documented but are not claimed as agreed Milestone 2 scope.
 4. **Video posts** (US-47) are not implemented (accepted limitation); Halloween cover images were removed on purpose (US-41 Partial).
