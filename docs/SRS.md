@@ -523,7 +523,7 @@ locally as described in the README. Test classes are under
 
 ## 8. Scope classification of the user stories (Week 14)
 
-The Milestone 2 Charter was **not found** in either repository, on the team's machines that were searched, or in the instructor documents available, so this document cannot say which stories were in the original instructor-approved Milestone 2 scope and no tier is claimed (see [CHARTER.md](CHARTER.md)).
+The team confirmed (2026-12-05) that it **does not have the original Milestone 2 Charter or an assigned-tier document**. This document therefore cannot say which stories were in an instructor-approved Milestone 2 scope, and no tier is claimed; [CHARTER.md](CHARTER.md) is a project-derived page built from this SRS and the test evidence.
 
 | Stories | Classification |
 |---|---|
@@ -536,4 +536,4 @@ The Milestone 2 Charter was **not found** in either repository, on the team's ma
 - The original Milestone 2 Charter and tier are missing (above).
 - Several acceptance criteria can only be tested with real e-mail delivery, an administrator account, or the Rewards switches turned on; they are covered by automated tests only and are listed as manual gaps in [Traceability_Table.md](Traceability_Table.md).
 - US-35 (website rating) has no automated test; it was verified by manual requests on staging only.
-- Signed-in behaviour has not been run on production (no production QA account): see [qa/test-cases.md](qa/test-cases.md).
+- Signed-in behaviour was run on production with dedicated QA accounts on 2026-12-05 (TC-198 to TC-328); mail flows and administrator functions were not run end to end: see [qa/test-cases.md](qa/test-cases.md).

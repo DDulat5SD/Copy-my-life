@@ -8,7 +8,7 @@ Official format: **10 minutes of demonstration + 5 minutes of questions**. Produ
 - [ ] Production is up: open https://copymylife-production.up.railway.app and check the Railway deployment is `042aefdc` (commit `a69a8e2`) or newer and SUCCESS.
 - [ ] Decide who speaks: Product (frontend / designer), Quality (QA owner), Repository (project manager), backend questions (backend developer). Each member must be able to explain their own area.
 - [ ] Have a clean sign-up identity ready: a new name and an e-mail address controlled by a team member. **No pre-filled accounts and no hand-edited database rows are accepted.**
-- [ ] Have the Milestone 2 Charter open if it is found; until then say the Charter is provisional (see "Limitations").
+- [ ] Have `docs/CHARTER.md` open: it is **project-derived** (the original Milestone 2 Charter and tier are not available to the team); say so in the first minute.
 - [ ] Browser tabs ready: production site, the GitHub repo, the Release page, `docs/qa/test-cases.md`, Issue #12, Pull Requests, Railway (optional).
 - [ ] A screen recording is accepted only if production is down for reasons outside the team's control and then caps Beta Stability at 2 of 5 points: keep one as a fallback, but do not plan to use it.
 
@@ -32,7 +32,7 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 
 **If a step fails live:** say what you expected, show the error honestly, move on. An undeclared defect found live lowers the Beta Stability score more than an honest report does.
 
-**The charter's acceptance criteria:** if the Charter is found, replace this table with its criteria in the same order. Until then, say: "Our SRS has 47 user stories and 140 acceptance criteria; the Milestone 2 Charter page is provisional because the original document has not been located."
+**The charter's acceptance criteria:** the original Charter is not available, so show the project-derived page `docs/CHARTER.md` and say: "The original Milestone 2 Charter and tier are not available to us, so this page is derived from our own SRS: 47 user stories and 140 acceptance criteria. We state no tier. 121 criteria have a manual test, 43 have production evidence, 19 are listed as gaps with the reason." Walk the main flow in the order of the SRS stories US-01 to US-28 (the original scope).
 
 ---
 
@@ -40,8 +40,8 @@ Goal: show the main user journey live on the production URL, from a clean accoun
 
 | Time | Show | Say |
 |---|---|---|
-| 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 316 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story: 118 of the 140 acceptance criteria have a manual test, 22 are listed as gaps with the reason." |
-| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 43 PASS, 0 BLOCKED (TC-41 passed after one authorized purchase), plus 21 read-only checks and signed-in QA-account runs (113 PASS). Staging: 47 + 100 + 28 checks all PASS. Nothing in the 48-case table is BLOCKED any more: the cases that were blocked in Week 13 for lack of a production QA account were run with dedicated QA accounts, and five cases passed on staging only and are counted that way. Mail flows and administrator functions were not run end to end, and we do not count staging as production." |
+| 0:00 | `docs/qa/test-cases.md` on GitHub. | "Our test table has 328 cases. The original Week 10 table had 15 cases. Week 13 rebuilt it from the SRS: 48 cases on production. Week 14 added cases for every story: 121 of the 140 acceptance criteria have a manual test, 19 are listed as gaps with the reason." |
+| 0:45 | The totals section of the table. | "Production and staging are never mixed. Production: 43 PASS, 0 BLOCKED (TC-41 passed after one authorized purchase), plus 21 read-only checks and signed-in QA-account runs (125 PASS). Staging: 47 + 100 + 28 checks all PASS. Nothing in the 48-case table is BLOCKED any more: the cases that were blocked in Week 13 for lack of a production QA account were run with dedicated QA accounts, and five cases passed on staging only and are counted that way. Mail flows and administrator functions were not run end to end, and we do not count staging as production." |
 | 1:30 | Issue #12 and the label situation. | "GitHub issues: one, #12, severity Minor (label `Minor`, title `[Minor]`), closed by PR #13. No Critical and no Major exists. Only the `Minor` label was created because no other severity is in use." |
 | 2:00 | **Bug story TC-10**, in order (below). | "One real bug from discovery to production." |
 
@@ -74,11 +74,11 @@ Questions go to any member about their own area. See [MVP3_QA.md](MVP3_QA.md) fo
 ---
 
 ## Limitations to state openly (do not hide them)
-1. **Signed-in tests on production** are strong but not complete: dedicated QA accounts passed 113 steps (including follow, like and comment between two QA accounts); mail and administrator cases were not run (the Shop purchase was verified once) ([runbook](../qa/production-qa-runbook.md)).
-2. **Milestone 2 Charter and tier**: not located; `docs/CHARTER.md` is provisional. No tier is claimed.
+1. **Signed-in tests on production** are strong but not complete: dedicated QA accounts passed 125 steps (including follow, like and comment between two QA accounts); mail and administrator cases were not run (the Shop purchase was verified once) ([runbook](../qa/production-qa-runbook.md)).
+2. **Milestone 2 Charter and tier**: not available to the team; `docs/CHARTER.md` is project-derived and states no tier and no instructor approval.
 3. **Features beyond the documented SRS** (US-29 to US-46) are documented but are not claimed as agreed Milestone 2 scope.
 4. **Video posts** (US-47) are not implemented (accepted limitation); Halloween cover images were removed on purpose (US-41 Partial).
 5. **Mail-dependent flows** (password reset, e-mail change) and **administrator functions** were not exercised end to end on production. The Shop purchase was verified once (one Streak Freeze, QA account) and a grant was needed to afford it.
 6. **Rewards are off on staging** (flags unset); on production they are on.
-7. **No recorded GitHub reviews** (0 on 21 PRs) and **22 of 140 acceptance criteria without a manual test case**. Only the `Minor` severity label exists (no other severity has an issue).
+7. **No recorded GitHub reviews** (0 on 21 PRs) and **19 of 140 acceptance criteria without a manual test case**. Only the `Minor` severity label exists (no other severity has an issue).
 8. Firefox and Safari were not tested.
