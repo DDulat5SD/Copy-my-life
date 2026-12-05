@@ -79,7 +79,7 @@ The production working directory (`C:\Users\ASUS\IdeaProjects\CopyMyLife`) holds
 
 ## Uncertain or unverified
 
-- Signed-in behaviour on production: all 140 acceptance criteria are *deployed* there. Verified live: guest and read-only checks (TC-149 to TC-169) and, with a dedicated QA account, sign-in, profile, routine and activities, tracking, calendar, own comment, private post, to-do list, library habit and reminders (TC-198 to TC-233). **Not** verified on production: other members' content, public toggle and copy, Rewards operations, Shop purchases, mail flows, administrator functions.
+- Signed-in behaviour on production: all 140 acceptance criteria are *deployed* there. Verified live: guest and read-only checks (TC-149 to TC-169) and, with a dedicated QA account, sign-in, profile, routine and activities, tracking, calendar, own comment, private post, to-do list, library habit and reminders (TC-198 to TC-233), plus public/private visibility, copy of a QA-owned routine and read-only Rewards (TC-234 to TC-256). **Not** verified on production: other members' content (follow, like, rate, comment, copy), Rewards writes (check-in, Points, purchases), mail flows, administrator functions.
 - Rewards, Shop and administrator functions on staging (flags off, no admin account).
 - Mail-dependent flows (password reset, e-mail change confirmation) end to end.
 - The Figma file (no access) and the instructor's Milestone 2 Charter (not found).

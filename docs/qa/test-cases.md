@@ -43,14 +43,14 @@
 | TC-31 | US-13 | Guest cannot follow | Guest | `POST /users/1/follow` | Refused | 403 | PASS |
 | TC-32 | US-15 | Like and comment | Approved QA account | Like, unlike, comment | Stored | Not run **Partial production evidence (2026-12-05, QA account): a comment on the QA account's own routine and an empty comment refused passed (`PQ-19`, `PQ-20`); a member cannot like their own routine (400, `PQ-18`). Likes and comments on another member's content were not run (needs a second QA account), so this case stays BLOCKED.** | BLOCKED |
 | TC-33 | US-15 | Guest cannot like or comment | Guest | `POST` like and comment | Refused | 403 and 403 on staging (`POST /liked-routines/{id}`, `POST /routine-comments/{id}`) | PASS (staging) |
-| TC-34 | US-17 | Copy a public routine | Approved QA account | Copy | Own copy created | Not run | BLOCKED |
+| TC-34 | US-17 | Copy a public routine | Approved QA account | Copy | Own copy created | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`, visibility script): the QA-owned routine was copied (200, new id), the copy holds the activity, the original is unchanged and the copy is private for visitors (`V-07` to `V-10`). **Limited scope:** only a routine owned by the QA account was copied; copying another member's public routine was not run (it would touch a real member).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run, limited scope: QA-owned routine)** |
 | TC-35 | US-17 | Guest cannot copy | Guest | `POST /routines/{id}/copy` | Refused | 403 | PASS |
 | TC-36 | US-20 | Track today's habits | Approved QA account | Start, complete, skip | Stored | Not run **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`): run started; completing before the duration refused (400); completed after 63 s (200); second activity skipped; the run shows COMPLETED and SKIPPED (`PQ-11` to `PQ-15`).** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run)** |
 | TC-37 | US-20 | Guest cannot track | Guest | `POST` run start, `GET /progress` | Refused | 403 and 403 on staging (`POST /routine-runs/{id}/start`, `GET /progress`) | PASS (staging) |
-| TC-38 | US-23 | Privacy setting | Approved QA account | Make a routine private | Hidden from others | Not run **Partial production evidence (2026-12-05, QA account): a private routine returns 404 to a visitor (`PQ-10`). Making it public and back was not run (needs `--allow-public`), so this case stays BLOCKED.** | BLOCKED |
+| TC-38 | US-23 | Privacy setting | Approved QA account | Make a routine private | Hidden from others | Not run **Partial production evidence (2026-12-05, QA account): a private routine returns 404 to a visitor (`PQ-10`). Making it public and back was not run (needs `--allow-public`), so this case stays BLOCKED.** **Production run 2026-12-05 (dedicated QA account, deployment `042aefdc`, visibility script): a new synthetic QA routine: private -> visitor 404, public -> visitor 200 and listed on the public list, private again -> visitor 404 and removed from the list, the owner can still open it (`V-03` to `V-14`). **Limited scope:** the visitor was a guest; another signed-in member's view was not tested.** | **BLOCKED at the Week 13 run; PASS on production on 2026-12-05 (QA run, limited scope: QA-owned routine)** |
 | TC-39 | US-23 | Guest cannot change visibility | Guest | `PUT /routines/{id}/visibility` | Refused | 403 and 403 on staging (`PUT /routines/{id}` with `isPublic=false`, `DELETE /routines/{id}`) | PASS (staging) |
 | TC-40 | Rewards | Rewards and Shop access | Guest | `GET /rewards/shop`, `/rewards/me`, `/rewards/inventory`; `POST` a purchase | Refused | 403 on all four | PASS |
-| TC-41 | Rewards | Purchase, check-in, equip | Approved QA account | Buy an item, equip a theme | Charged once | Not run (would write Rewards data) | BLOCKED |
+| TC-41 | Rewards | Purchase, check-in, equip | Approved QA account | Buy an item, equip a theme | Charged once | Not run (would write Rewards data) **Read-only production evidence (2026-12-05, QA account, GET only): Rewards enabled; balance 10 Points; the only ledger entry is one CHECK_IN of 10 Points at 13:25:23Z created before any tester run; the Shop lists 30 items and none is purchasable with 10 Points; inventory and streak readable (`R-01` to `R-06`). No check-in, purchase or other Rewards write was performed, so this case stays BLOCKED.** | BLOCKED |
 | TC-42 | Admin | Admin access as guest | Guest | Open an admin page; call the admin API with no and with a forged token | Redirect or refused | `admin-dashboard.html` goes to `/admin-login.html`; `/admin-api/reports` 403; `/admin-api/rewards/.../grants` 401; forged token 403 | PASS |
 | TC-43 | Admin | Admin sign-in page | Guest | Open `/admin-login.html` at 320 px | Fits the screen, AA contrast | 200; scroll width 320, card 24 to 296; subtitle 5.4:1 | PASS |
 | TC-44 | Top Routines | Leaderboard | Guest | `GET /top-routines` and the page | Ranked list | 200 | PASS |
@@ -291,16 +291,48 @@ Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester
 
 **Post-run checks (read-only, same account):** all routines, posts, to-do lists and calendar events created by the run were removed (routines are soft-deleted by the application: they disappear from every list but their rows remain); reminders were switched back off. **Two library habits (`QA step 1`, `QA step 2`) remain and cannot be deleted** (409 "Remove habit from routines first"): deleting a routine in the application is a soft delete, so its activities stay linked in the library. The same happens on staging. This is recorded as an observation (Minor, see the issue review), not as a fix. The public routine list (4 routines) and the public site statistics were identical before and after the run. The account's only Rewards record is one `CHECK_IN` of 10 Points created at 13:25:23Z, **before** the run started (not created by the tester; the run made no Rewards operation and created no routine reward). Rewards read endpoints showed `enabled: true`.
 
+## Week 14 production visibility, copy and read-only Rewards run (TC-234 to TC-256)
+
+Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester`, deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-visibility.py`. A **new synthetic routine owned by the QA account** was made public for about three seconds, opened as a visitor, copied (the QA account's own routine only), made private again and deleted. The cleanup is guaranteed by a `finally` block that was **proven on staging first**, including a forced failure right after the routine was made public (privacy restored, both routines deleted, public list identical). Rewards were checked with **GET requests only**: no check-in, no Points, no purchase, no write. No other member was followed, liked, rated, commented on or copied; no administrative function was used. Results: `evidence/production-qa-visibility-results-2026-12-05.json`. Production result is the last column; staging results are never mixed in.
+
+| ID | Story | Criterion | Script ID | Original case | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|---|
+| TC-234 | US-23 | - | V-01 | TC-38 | create a new synthetic QA routine (private) | 200 and an id | (200, 84) | PASS |
+| TC-235 | US-23 | - | V-02 | TC-38 | add one activity | 200 | 200 | PASS |
+| TC-236 | US-23 | US-23-AC1 | V-03 | TC-38 | a visitor gets 404 for the private routine | 404 | 404 | PASS |
+| TC-237 | US-23 | US-23-AC1 | V-04 | TC-38 | switch the QA routine to public | 200 | 200 | PASS |
+| TC-238 | US-23 | US-23-AC1 | V-05 | TC-38 | a visitor can open the public QA routine | 200 | (200, 'QA Week14 visibility safe to ignore 1205194705') | PASS |
+| TC-239 | US-23 | US-23-AC1 | V-06 | TC-38 | the public routine appears on the public list | id listed | (200, True) | PASS |
+| TC-240 | US-17 | US-17-AC1 | V-07 | TC-34 | copy the QA-owned routine (no other member involved) | 200 and a new id | (200, 85) | PASS |
+| TC-241 | US-17 | US-17-AC1 | V-08 | TC-34 | the copy contains the activity | 1 activity | (200, 1) | PASS |
+| TC-242 | US-17 | US-17-AC1 | V-09 | TC-34 | the original is unchanged | 1 activity, still public | (200, 1) | PASS |
+| TC-243 | US-17 | - | V-10 | TC-34 | the copy is private for visitors (not published by the copy) | 404 | 404 | PASS |
+| TC-244 | US-23 | US-23-AC1 | V-11 | TC-38 | switch the QA routine back to private | 200 | 200 | PASS |
+| TC-245 | US-23 | US-23-AC1 | V-12 | TC-38 | a visitor gets 404 again | 404 | 404 | PASS |
+| TC-246 | US-23 | US-23-AC1 | V-13 | TC-38 | the routine is gone from the public list | id not listed | (200, False) | PASS |
+| TC-247 | US-23 | US-23-AC1 | V-14 | TC-38 | the owner can still open the private routine | 200 | 200 | PASS |
+| TC-248 | - | - | V-15 | cleanup | a visitor gets 404 for the QA routine and its copy after cleanup | 404 and 404 | (404, 404) | PASS |
+| TC-249 | - | - | V-16 | cleanup | the public routine list equals the list before the run | identical | (True, [34, 42, 43, 80]) | PASS |
+| TC-250 | - | - | V-17 | cleanup | the QA account has no visibility-test routine left | 0 | 0 | PASS |
+| TC-251 | US-28 | - | R-01 | TC-41 (read-only) | Rewards state is readable | 200, enabled, balance, checked-in flag | (200, {'enabled': True, 'pointsBalance': 10, 'xpTotal': 0, 'level': 1, 'checkedInToday': True}) | PASS |
+| TC-252 | US-28 | - | R-02 | TC-41 (read-only) | the history is readable and lists the existing check-in only | one CHECK_IN of 10 Points | (200, [('CHECK_IN', 10)]) | PASS |
+| TC-253 | US-28 | - | R-03 | TC-41 (read-only) | the balance equals the ledger (10 Points) and is unchanged by this run | 10 | 10 | PASS |
+| TC-254 | US-28 | - | R-04 | TC-41 (read-only) | the Shop is readable and nothing is purchasable with 10 Points | 30 items, none affordable | (200, 30, 0) | PASS |
+| TC-255 | US-28 | - | R-05 | TC-41 (read-only) | the inventory is readable | 200 | (200, "{'freezes': 0, 'maxFreezes': 2, 'equipped': {}, 'items': [], 'enabled': True, 'a") | PASS |
+| TC-256 | US-28 | - | R-06 | TC-41 (read-only) | the streak calendar is readable | 200 | (200, "{'today': '2026-12-05', 'streakCurrent': 0, 'streakBest': 0, 'freezes': 0, 'days") | PASS |
+
+**Verified again from outside the script:** guest requests for both QA routines answered 404; the public routine list was `[34, 42, 43, 80]` before and after; the public site statistics were identical (48 routines, 29 users); the QA account has no routine left; the Rewards ledger still holds only the one CHECK_IN of 10 Points created before the run; the production deployment stayed `042aefdc`.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
 |---|---|
 | PASS on production (first run, `1fbd518`) | 29 |
-| Unblocked and PASS on production on 2026-12-05 (QA run: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36) | 8 |
+| Unblocked and PASS on production on 2026-12-05 (QA runs: TC-02 owner-executed, TC-07, 13, 14, 16, 26, 28, 36; then TC-34 and TC-38 with limited scope) | 10 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
 | FAIL at the first run, now PASS on production and on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13 here; production repository PR #1, deployment `042aefdc`). The historical FAIL is kept in the row |
 | BLOCKED on production at the Week 13 run | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41) |
-| **Still BLOCKED on production after the QA run** | **5** (TC-30 follow, TC-32 like and comment on others, TC-34 copy, TC-38 public toggle, TC-41 Rewards and Shop; TC-32 and TC-38 have partial evidence) |
+| **Still BLOCKED on production after the QA runs** | **3** (TC-30 follow, TC-32 like and comment on others, TC-41 Rewards and Shop; TC-32 has partial evidence and TC-41 has read-only Rewards evidence) |
 | NOT TESTED | 0 |
 
 ## Staging run of the signed-in cases (2026-12-05, first run commit `c905736` / deployment `fc538d7e`; rerun after the login fix on `c927eb8` / deployment `b1a2245f`: **47 of 47 PASS again**, 94 of 94 static files match, eight themes 200)
@@ -331,10 +363,11 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 
 | Environment | PASS | FAIL | BLOCKED | NOT RUN |
 |---|---|---|---|---|
-| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account run on `042aefdc` | 38 (29 + TC-10 + 8 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 5 | 0 |
+| Production (48 cases): first run `1fbd518`, TC-10 retest and QA-account runs on `042aefdc` | 40 (29 + TC-10 + 10 unblocked; +5 PASS on staging only) | 0 now (TC-10 was FAIL at the first run) | 3 | 0 |
 | Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
 | Staging, Week 14 gap-closing checks (28, TC-170 to TC-197, `main`) | 28 | 0 | 0 | 0 |
-| Production, signed-in QA-account run (36 rows, TC-198 to TC-233, no optional flags) | 31 | 0 | 5 (not authorized: public toggle, check-in, other members, purchase, mail) | 0 |
+| Production, signed-in QA-account run (36 rows, TC-198 to TC-233, no optional flags) | 31 | 0 | 5 (not authorized in that run: public toggle and copy, check-in, other members, purchase, mail; the public toggle and copy were run afterwards, see the next row) | 0 |
+| Production, visibility + copy (QA-owned routine) + read-only Rewards (23 rows, TC-234 to TC-256) | 23 | 0 | 0 | 0 |
 | Production, the other Week 14 staging story cases (TC-49 to TC-197) | 0 | 0 | not run on production (admin, mail, Rewards flags, other members, or no need to repeat) | most |

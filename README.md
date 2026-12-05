@@ -230,7 +230,7 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - **Beta release:** [v0.9.2-beta](https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta), a published GitHub pre-release on commit `c927eb8` (the code aligned with production `1fbd518`, plus the sign-in fix);
   release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The tag `v0.9.1-beta` (on `c905736`) is an earlier, unpublished tag and was left unchanged.
 - **Test results (Week 13 and 14):** [test table](docs/qa/test-cases.md) and
-  [summary](docs/qa/week13-production-results.md): on production 38 PASS (including TC-10 after the fix and 8 signed-in cases run with a dedicated QA account on 2026-12-05), 5 PASS on staging only, 5 BLOCKED of 48 cases, plus 21 read-only checks and a 36-step signed-in QA-account run (31 PASS, 5 BLOCKED), no failure; staging 47 of 47 signed-in checks PASS.
+  [summary](docs/qa/week13-production-results.md): on production 40 PASS (including TC-10 after the fix and 10 signed-in cases run with a dedicated QA account on 2026-12-05), 5 PASS on staging only, 3 BLOCKED of 48 cases, plus 21 read-only checks, a 36-step signed-in QA-account run (31 PASS, 5 BLOCKED) and a 23-step visibility, copy and read-only Rewards run (23 PASS), no failure; staging 47 of 47 signed-in checks PASS.
 - **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
 
 ## Documentation
