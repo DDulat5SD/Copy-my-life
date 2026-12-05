@@ -247,6 +247,8 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - [Feature inventory (Week 14): every implemented feature, its user story and where it is deployed](docs/FEATURE_INVENTORY.md)
 - [Current database model](docs/ERD_CURRENT.md) (the original ERD image is outdated)
 - [Milestone 2 Charter status (provisional)](docs/CHARTER.md)
+- Milestone 3 defense package: [demo script](docs/defense/MVP3_DEMO_SCRIPT.md), [QA evidence and prepared answers](docs/defense/MVP3_QA.md), [submission information](docs/defense/MVP3_SUBMISSION.md)
+- QA extras: [coverage-gap closure](docs/qa/coverage-gap-closure.md), [production QA runbook](docs/qa/production-qa-runbook.md), [original Week 10 test evidence](docs/qa/week10-original-test-cases.md)
 - [Week 13/14 code freeze, issue review, test table (production and staging results kept separate) and Beta release notes](docs/qa/week13-issue-review.md)
 - [How the application was integrated into this repository](docs/INTEGRATION.md)
 - [AI service](ai/README.md)

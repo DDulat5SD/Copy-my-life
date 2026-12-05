@@ -1,0 +1,42 @@
+# Production QA runbook: finishing the signed-in tests safely
+
+Status on 2026-12-05: **no dedicated production QA account exists**, so every signed-in production case is BLOCKED (never counted as passed). This runbook is the shortest safe path to close them. Nothing in it needs a code change or a deployment.
+
+## What a human must do (about 15 minutes)
+1. **Choose a QA identity that is not a real member:** name `QA Week14 Tester`, an e-mail address **controlled by the project owner** (a plus-alias or a spare mailbox). Never use a teammate's or a real user's details.
+2. **Register once on the production sign-up page** (https://copymylife-production.up.railway.app/signin.html) with a strong password. Registration needs no e-mail confirmation.
+3. **Save the credentials outside the repository**, for example `C:\\Users\\ASUS\\CopyMyLife-audits\\week14\\production-qa.env`:
+   ```
+   BASE=https://copymylife-production.up.railway.app
+   EMAIL=<the QA e-mail>
+   PASSWORD=<the QA password>
+   ```
+   Do not paste it in chat, do not commit it. Tell the assistant only the file path.
+4. **Decide which optional steps are allowed** (see the table): `--allow-public` (a QA routine is public for a few seconds) and `--allow-rewards` (the QA account's daily check-in, +10 Points on that account).
+
+## The run
+```
+python docs/qa/evidence/production-qa-signed-in.py <credentials-file> <results.json> --production [--allow-public] [--allow-rewards]
+```
+- Without `--production` the script **refuses** to run against the production URL.
+- It touches only the QA account's own data and deletes what it created (routines, posts, to-do lists, library habits) at the end.
+- It never follows, copies, rates or comments on another member's content, never rates the site (a public statistic), never buys anything, never deletes the account, never calls an admin endpoint.
+- The same script was validated on staging with a throwaway account before production use (results in `evidence/`).
+
+## What each production case needs
+| Production case | Covered by | Needs |
+|---|---|---|
+| TC-02 register, TC-07 sign in, TC-13 sign out | the registration in step 2 and runner PQ-01, PQ-37, PQ-38 | the QA account |
+| TC-14 profile, TC-26 create routine, TC-28 activities, TC-16 calendar, TC-36 tracking, TC-32 like and comment (own content) | PQ-02 to PQ-20 | the QA account only |
+| TC-38 privacy, TC-34 copy | PQ-29 to PQ-31 | `--allow-public` |
+| TC-41 check-in | PQ-32, PQ-33 | `--allow-rewards` |
+| TC-41 Shop purchase | not automated | Points beyond a new account's (an administrator grant) and explicit authorization: **stays BLOCKED** |
+| TC-30 follow, TC-34 copy of another member's routine, TC-32 comment on another member's content | not automated | a **second QA account** (otherwise real members would be affected) |
+| US-29 password reset, US-30 e-mail change | manual | a mailbox the project owner controls |
+| US-25, US-44, US-46 administrator cases | not automated | an administrator account **and** explicit authorization for grants, bans or removals |
+| TC-17, 29, 33, 37, 39 guest write protection | passed on staging only | not sent to production (no unauthenticated write requests to production) |
+
+## After the run
+- Record every result in [test-cases.md](test-cases.md) as **production** results with the run date and deployment id (`railway deployment list --service CopyMyLife`), separate from staging.
+- **Cleanup:** an account with activity cannot be deleted by its owner. Ask an administrator to ban or remove the QA account after the defense, or leave it clearly named `QA Week14 Tester`.
+- Any FAIL: open a GitHub Issue with a severity label (see the issue review), fix through a reviewed PR, retest on staging, then on production.
