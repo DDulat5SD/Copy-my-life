@@ -3,7 +3,7 @@
 import json, urllib.request, urllib.error, uuid, time, sys
 
 B = "https://copymylife-staging-staging.up.railway.app"
-OUT = r"C:\Users\ASUS\CopyMyLife-audits\week13\staging-auth-results-2026-12-05.json"
+OUT = r"C:\Users\ASUS\CopyMyLife-audits\week13\staging-auth-results-c927eb8.json"
 
 
 def call(m, p, body=None, tok=None, mp=None, hdr=None):

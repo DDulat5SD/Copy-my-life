@@ -7,14 +7,17 @@ Date: 2026-12-05. Full table and evidence: [test-cases.md](test-cases.md), `docs
 |---|---|
 | PASS on production | 29 |
 | PASS on staging only (guest write requests; wrong paths in the first production pass corrected) | 5 |
-| FAIL | 1 (TC-10: stale sign-in error message, Minor; fix `e4b02f0` is a separate PR) |
+| FAIL on production | 1 (TC-10: stale sign-in error message, Minor). Fixed in this repository (Issue #12, PR #13) and **retested PASS on staging**; production runs the other repository and is unchanged |
 | BLOCKED | 13 (signed-in cases; no production QA account) |
 | NOT TESTED | 0 |
 | Total | 48 |
 
 No production data was created, changed or deleted; no real account, e-mail or paid AI call was used.
 
-## Staging (https://copymylife-staging-staging.up.railway.app, commit `c905736`, deployment `fc538d7e`)
+## Staging, latest (commit `c927eb8` = `main` after PR #13, deployment `b1a2245f`, SUCCESS 09:16:46Z, started in 7.1 s, 0 errors, no data writes)
+- TC-10 retest in Chrome: PASS. Signed-in suite rerun: 47 of 47 PASS. 94 of 94 static files match; eight themes 200.
+
+## Staging, earlier run (commit `c905736`, deployment `fc538d7e`)
 - Deployment SUCCESS (08:31:44Z), started in 7.2 s, 0 errors, no data writes at startup. The staging AI service was skipped (no `ai/` change).
 - Signed-in suite with dedicated QA accounts: **47 of 47 PASS**. All 94 static files match the commit; the eight themes load; admin API refuses guests.
 - Rewards flags (`APP_REWARDS_ENABLED`, `APP_REWARDS_ADMIN_GRANTS_ENABLED`) are **not set** on staging, so Rewards and the Shop are off there (they answer `enabled: false`). Retesting Rewards 2.0 needs a project owner to set both to `true` on the staging service.

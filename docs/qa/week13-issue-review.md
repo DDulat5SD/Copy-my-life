@@ -1,6 +1,6 @@
 # Week 13 issue review
 
-Date: 2026-12-05 · Production commit: `1fbd518` · Team `main` after PR #10: `c905736` (staging deployment `fc538d7e`) · Assignment: sort every open issue into **Fix now** or **Accepted known limitation**; no open Critical; no Major without a written decision.
+Date: 2026-12-05 · Production commit: `1fbd518` · Team `main`: `c927eb8` (staging deployment `b1a2245f`) · Assignment: sort every open issue into **Fix now** or **Accepted known limitation**; no open Critical; no Major without a written decision.
 
 ## 1. What GitHub says (checked 2026-12-05 through the public API)
 
@@ -17,7 +17,7 @@ Severity uses the Week 10 definitions (Critical: a Must-have flow cannot be comp
 
 | # | Item | Severity | Decision | Reason and evidence |
 |---|---|---|---|---|
-| K-1 | Sign-in keeps the old "Invalid email or password" next to new field errors after an empty submit (TC-10) | Minor | **Fix now** | One-line fix in this repository: branch `fix/login-stale-error-banner`, commit `e4b02f0`, with a test that fails without it. **Open steps (need a person with GitHub access):** create the Issue (text in the Week 13 hand-off), open and review the PR so it says `Closes #<Issue>`, merge, then retest on staging. Not deployed to production. |
+| K-1 | Sign-in keeps the old "Invalid email or password" next to new field errors after an empty submit (TC-10) | Minor | **Fixed** (staging) | GitHub Issue #12 (closed) fixed by PR #13 (`e4b02f0`, merge `c927eb8`), with a test that fails without it. Retested on staging deployment `b1a2245f`: only the field errors show. The production repository is not changed. |
 | K-2 | Admin sign-in subtitle contrast 3.92:1 | Minor | **Fixed and deployed** | Commit `1fbd518` (5.4:1), live on production, checked in Chrome. |
 | K-3 | The 11 QA2 findings (2 P2, 9 P3) | P2/P3 | **Fixed and deployed** | Commits c6f13c5 to 1fbd518; QA2 reports. Direct commits, not reviewed PRs (see section 3). |
 | K-4 | A member can rate their own routine (QA2-002) | Minor | **Accepted known limitation** | Product decision by the project owner on 2026-12-04: rule unchanged. |
@@ -44,4 +44,4 @@ QA2 fixes and the Rewards releases were committed directly to `main` of `Elsico1
 
 - Production deploys from `Elsico12/CopyMyLife` `main` (Railway trigger `654be313`, no CI). Production runs `1fbd518`.
 - The team repo `DDulat5SD/Copy-my-life` `main` (`864da75`) holds the Week 11 to 13 documents, its own staging deployment, and the pre-release `v0.9.0` (published 2026-11-21). Its code is far behind production: 235 files differ in `src/` and `pom.xml`, 111 exist only in production (Rewards, Shop, QA2 and later work).
-- Therefore a Beta tag on the team repo would not describe what production runs, and a retest on the current staging would not test production's code. **Decision (project owner, 2026-12-05): the Beta is tagged in this repository.** PR #10 synchronised the source with production's `1fbd518` and was merged; staging was retested; the tag `v0.9.1-beta` was then created on `c905736`.
+- Therefore a Beta tag on the team repo would not describe what production runs, and a retest on the current staging would not test production's code. **Decision (project owner, 2026-12-05): the Beta is tagged in this repository.** PR #10 synchronised the source with production's `1fbd518` and was merged; staging was retested; the tag `v0.9.1-beta` was created on `c905736`. After the sign-in fix (PR #13) a new tag `v0.9.2-beta` was created on `c927eb8`; `v0.9.1-beta` is left where it is.
