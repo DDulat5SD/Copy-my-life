@@ -23,6 +23,7 @@ Everything here is verified against the repository, GitHub and the running servi
 | **Production**, follow, like, comment, reply and removal between two QA accounts (40 steps, TC-257 to TC-296) | 40 | 0 | 0 | 0 |
 | **Production**, Rewards and Shop refusals and retry safety (14 steps, TC-297 to TC-310; the purchase row was BLOCKED then) | 13 | 0 | 1 | 0 |
 | **Production**, one authorized Streak Freeze purchase and its same-key replay (6 steps, TC-311 to TC-316) | 6 | 0 | 0 | 0 |
+| **Production**, Rewards rules closing three criteria: second check-in, unowned premium theme, completed planned routine (12 steps, TC-317 to TC-328) | 12 | 0 | 0 | 0 |
 | **Staging**, first signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | **Staging**, Week 14 story checks | 100 | 0 | 0 | 0 |
 | **Staging**, gap-closing checks and Chrome checks (TC-170 to TC-197) | 28 | 0 | 0 | 0 |
@@ -63,16 +64,16 @@ No original production case is BLOCKED any more. TC-41 was BLOCKED until the pro
 
 **SRS and acceptance criteria.** 47 stories in the standard format with Given/When/Then criteria; status is Done, Partial or Deferred (45/1/1) and is kept apart from QA status; the traceability matrix links each story to its evidence and tests.
 
-**Known limitations (say them first).** Signed-in production coverage is strong but not complete (QA-account runs passed 113 steps; mail, administrator and further Rewards cases were not run); Milestone 2 Charter and tier not located (provisional page); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows and admin functions not exercised end to end on production (the Shop purchase was verified once with one item); no recorded GitHub reviews (0 reviews on 21 PRs); only the `Minor` label exists (no Critical or Major issue exists); Chrome only; the CSP is report-only.
+**Known limitations (say them first).** Signed-in production coverage is strong but not complete (QA-account runs passed 125 steps; mail, administrator and further Rewards cases were not run); original Milestone 2 Charter and tier not available (the Charter page is project-derived); US-29 to US-46 are outside the documented SRS and not claimed as agreed scope; video posts not implemented; Halloween cover images removed; mail flows and admin functions not exercised end to end on production (the Shop purchase was verified once with one item); no recorded GitHub reviews (0 reviews on 21 PRs); only the `Minor` label exists (no Critical or Major issue exists); Chrome only; the CSP is report-only.
 
-**Original Milestone 2 scope.** The original charter and tier were not found in either repository or the local files (searched in detail: [CHARTER.md](../CHARTER.md)). We therefore do not claim a tier or approved scope changes. The SRS's 28 original stories are implemented; the later stories are listed separately and are not presented as agreed requirements.
+**Original Milestone 2 scope.** The team does not have the original Milestone 2 Charter or an assigned-tier document, so [CHARTER.md](../CHARTER.md) is project-derived from the SRS and the test evidence. We do not claim a tier, instructor approval or approved scope changes. The SRS's 28 original stories are implemented; the later stories (US-29 to US-47) are listed separately and are not presented as agreed requirements.
 
 **Who answers what (suggested).** Backend, security and database: backend developer. Pages, themes and UI checks: frontend developers and designer. Tests, issues, evidence: QA owner. Branches, PRs, freeze, release, README: project manager.
 
 ## 4. What could reduce the Milestone 3 score (be ready)
-1. Production signed-in coverage is strong for the Must-have flows (113 steps across the QA-account runs) but not complete: mail and administrator cases were not run, interaction with real members was avoided by design, copy and visibility were tested on QA-owned routines only, and the Shop purchase was verified once (one item, one account).
-2. The Charter page is provisional and its tier is unknown.
+1. Production signed-in coverage is strong for the Must-have flows (125 steps across the QA-account runs) but not complete: mail and administrator cases were not run, interaction with real members was avoided by design, copy and visibility were tested on QA-owned routines only, and the Shop purchase was verified once (one item, one account).
+2. The Charter page is project-derived: the original Charter and the tier are not available, so "Case Delivery vs Charter" can only be judged against the team's own SRS criteria.
 3. PR history shows one account (`Elsico12`) opening 20 of 21 PRs and merging them, with **0 recorded reviews** (GitHub API, 2026-12-05); `surgern32` has 30 commits and `DDulat5SD` 14 but opened no PR, and PR #2 (`Add Zamanbek role description`) is still open. The rubric asks for reviewed PRs from every member.
-3a. **22 of 140 acceptance criteria have no manual test case** (listed with reasons in [the traceability matrix](../Traceability_Table.md) and [coverage-gap-closure.md](../qa/coverage-gap-closure.md)); the rubric asks that the table covers every criterion. Say so before being asked.
+3a. **19 of 140 acceptance criteria have no manual test case** (listed with reasons in [the traceability matrix](../Traceability_Table.md) and [coverage-gap-closure.md](../qa/coverage-gap-closure.md)); the rubric asks that the table covers every criterion. Say so before being asked.
 4. Features outside the documented scope do not count towards "Case Delivery vs Charter".
 5. A defect found live that the table did not declare lowers Beta Stability: rehearse the demo on production first.

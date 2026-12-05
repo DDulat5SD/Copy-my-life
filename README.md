@@ -246,7 +246,7 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - [Release notes for 0.9.0 beta (historical, 2026-11-21)](docs/RELEASE_NOTES.md) and for [v0.9.2-beta](docs/releases/v0.9-beta.md)
 - [Feature inventory (Week 14): every implemented feature, its user story and where it is deployed](docs/FEATURE_INVENTORY.md)
 - [Current database model](docs/ERD_CURRENT.md) (the original ERD image is outdated)
-- [Milestone 2 Charter status (provisional)](docs/CHARTER.md)
+- [Case status page: project-derived Charter (the original Milestone 2 Charter and tier are not available)](docs/CHARTER.md)
 - Milestone 3 defense package: [demo script](docs/defense/MVP3_DEMO_SCRIPT.md), [QA evidence and prepared answers](docs/defense/MVP3_QA.md), [submission information](docs/defense/MVP3_SUBMISSION.md)
 - QA extras: [coverage-gap closure](docs/qa/coverage-gap-closure.md), [production QA runbook](docs/qa/production-qa-runbook.md), [original Week 10 test evidence](docs/qa/week10-original-test-cases.md)
 - [Week 13/14 code freeze, issue review, test table (production and staging results kept separate) and Beta release notes](docs/qa/week13-issue-review.md)

@@ -29,6 +29,6 @@ Do **not** demonstrate on the day: password reset or e-mail change (mail flows n
 - [ ] Note the clean account's e-mail in a private place (not in Git) so it can be reported if asked.
 
 ## Honest limits to say if asked
-- The signed-in journey was verified on production with dedicated QA accounts (113 steps) and on staging (47 + 100 + 28 checks); mail flows and administrator functions were not run end to end.
+- The signed-in journey was verified on production with dedicated QA accounts (125 steps) and on staging (47 + 100 + 28 checks); mail flows and administrator functions were not run end to end.
 - Staging has Rewards switched off; production has them on.
 - Chrome only; Firefox and Safari were not tested.

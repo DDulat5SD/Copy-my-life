@@ -414,6 +414,27 @@ Run on **production** on 2026-12-05 with `QA Week14 Tester` (id 31), deployment 
 
 **Verified again from outside the script:** balance **610**, XP 0; ledger `PURCHASE -400 STREAK_FREEZE` (16:11:11Z), `ADMIN_GRANT +1000`, `CHECK_IN +10`; Streak Freezes held 1 of 2; no other item; nothing equipped; the production deployment stayed `042aefdc`. Automated evidence for the same behaviour (local, not production): 92 Rewards tests pass, including `aPurchaseSpendsExactlyThePriceAndRecordsIt` and `aPermanentItemIsBoughtOnceAndARepeatedKeyNeverChargesTwice`. Remaining state of the QA account: 610 Points and one Streak Freeze (not consumed). Observation: the replay answered with the stored first result (`replayed: true` in the service contract) instead of an error.
 
+## Week 14 production Rewards rules run: three gap-closing checks (TC-317 to TC-328)
+
+Run on **production** on 2026-12-05 with the dedicated account `QA Week14 Tester 2` (id 32), deployment `042aefdc` (commit `a69a8e2`), script `evidence/production-qa-rewards-rules.py`, to close three acceptance criteria that had no manual test: **US-28-AC2** (second daily check-in), **US-43-AC2** (premium theme not owned) and **US-28-AC1** (a fully completed planned routine earns Points and XP). Own data of the QA account only; no purchase, no grant, no administrator or e-mail operation, nothing for another member. The routine and its calendar entry were synthetic, private and deleted afterwards (cleanup in a `finally` block). **The Points and XP earned in RR-10 are real and stay on the account** (+30 Points, +30 XP); they cannot be taken back. Results: `evidence/production-qa-rewards-rules-results-2026-12-05.json`.
+
+| ID | Story | Criterion | Script ID | What was checked | Expected | Actual on production | Production |
+|---|---|---|---|---|---|---|---|
+| TC-317 | US-28 | US-28-AC2 | RR-01 | a second daily check-in on the same day adds nothing | no Points, no new ledger row | (200, {'granted': False, 'pointsAwarded': 0, 'pointsBalance': 1010}, 'rows 2 -> 2') | PASS |
+| TC-318 | US-28 | US-28-AC2 | RR-02 | the first check-in of the day exists exactly once in the history | one CHECK_IN of 10 Points today | 1 | PASS |
+| TC-319 | US-43 | US-43-AC2 | RR-03 | a premium theme that is not owned is locked and not purchasable in the Shop | owned false, canPurchase false | ('AURORA_THEME', False, False, 'LOCKED') | PASS |
+| TC-320 | US-43 | US-43-AC2 | RR-04 | equipping the premium theme that is not owned is refused | 409 'You do not own ...' | (409, 'You do not own Aurora Theme') | PASS |
+| TC-321 | US-43 | US-43-AC2 | RR-05 | buying it is refused too (level and Points too low), so the theme cannot be reached without owning it | 409 | (409, 'Reach Rewards level 10 to buy Aurora Theme') | PASS |
+| TC-322 | US-43 | US-43-AC2 | RR-06 | no active premium theme is offered to the account and nothing changed | activeTheme null, balance and ledger unchanged | (None, True, True, True) | PASS |
+| TC-323 | US-28 | US-28-AC1 | RR-07 | create one private synthetic routine with one 1-minute activity | 200 | 200 | PASS |
+| TC-324 | US-28 | US-28-AC1 | RR-08 | the routine is planned for today (calendar entry) and has one activity | 200, one activity | (200, 1) | PASS |
+| TC-325 | US-28 | US-28-AC1 | RR-09 | the planned routine is fully completed (1 of 1 activities) | 200 | 200 | PASS |
+| TC-326 | US-28 | US-28-AC1 | RR-10 | Points and XP are added when the day's progress is saved | +30 Points and +30 XP (80% milestone 15/15 + 100% milestone 15/15) | (30, 30) | PASS |
+| TC-327 | US-28 | US-28-AC1 | RR-11 | the entries appear in the Rewards history | new earning rows | [('ROUTINE_100', 15, 15), ('ROUTINE_80', 15, 15)] | PASS |
+| TC-328 | US-28 | US-28-AC1 | RR-12 | the level is computed from the XP (level 2 starts at 100 XP) | level 1 for 30 XP | (1, 30) | PASS |
+
+**Verified again from outside the script:** account B holds 1040 Points and 30 XP (level 1), has no routine and no calendar entry, the public routine list is still `[34, 42, 43, 80]`, account A is unchanged (610 Points, 1 Streak Freeze), the production deployment stayed `042aefdc`. **Observations:** (1) the second check-in is answered with HTTP 200 and `granted: false`, `pointsAwarded: 0` (the endpoint is documented as safe to call on every visit), not with an error: the criterion's word "refused" is met in effect (no Points, no new history row), not as an error status. (2) After the routine was completed the Smart Streak read 1 (best 1) and the day counted as scheduled; this is only the first step of US-28-AC3, whose consecutive-day and rest-day parts need several calendar days and stay untested. (3) **Account B received an owner grant of 1000 Points (`ADMIN_GRANT` at 16:06:46Z, 3 minutes before account A's at 16:09:42Z) after the social run; the earlier statement that B's only Rewards record was one CHECK_IN was true at the time of that run.** This work did not make or request any grant.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
@@ -464,4 +485,5 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 | Production, social interactions between two QA accounts (40 rows, TC-257 to TC-296) | 40 | 0 | 0 | 0 |
 | Production, Rewards and Shop refusals and retry safety (14 rows, TC-297 to TC-310; the purchase row was BLOCKED then) | 13 | 0 | 1 | 0 |
 | Production, one authorized Shop purchase and its replay (6 rows, TC-311 to TC-316) | 6 | 0 | 0 | 0 |
+| Production, Rewards rules closing three gaps (12 rows, TC-317 to TC-328) | 12 | 0 | 0 | 0 |
 | Production, the other Week 14 staging story cases (TC-49 to TC-197) | 0 | 0 | not run on production (admin, mail, Rewards flags, other members, or no need to repeat) | most |
