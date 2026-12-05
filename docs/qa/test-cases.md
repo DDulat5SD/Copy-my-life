@@ -19,7 +19,7 @@
 | TC-07 | US-02 | Sign in, normal case | Approved QA account | Valid e-mail and password | Token, redirect | Not run (needs credentials) | BLOCKED |
 | TC-08 | US-02 | Wrong password | Guest | Unknown e-mail and wrong password (UI and API) | Generic message that does not say which part is wrong | 401 "Invalid email or password. Please try again."; shown under the form | PASS |
 | TC-09 | US-02 | Empty sign-in fields | Guest | Submit the empty form | "Please enter your email address / password" | Messages shown on a fresh page; API 400 | PASS |
-| TC-10 | US-02 | Earlier error does not persist | Guest | Wrong password, then submit the empty form | Only the new field errors | The old "Invalid email or password" stayed beside the new errors | **FAIL** (Minor; fix commit `0b6f321` prepared locally, awaits a GitHub Issue and a reviewed PR) |
+| TC-10 | US-02 | Earlier error does not persist | Guest | Wrong password, then submit the empty form | Only the new field errors | The old "Invalid email or password" stayed beside the new errors on production (`1fbd518`). **Retest on staging `c927eb8` (deployment `b1a2245f`, 2026-12-05): after a wrong password, an empty submit shows only "Please enter your email address." and "Please enter your password."; a partial submit shows only the password message.** Issue #12, PR #13. | **FAIL on production (fix not deployed there); PASS on staging** |
 | TC-11 | US-02 | Logged-out access to protected pages | Guest | Open `profile.html`, `todo-lists.html`, `posts.html`, `community.html`, `routine-run.html`, `onboarding.html` | Redirect to sign-in | All redirect to `/login.html` (profile and run keep `?next=`) | PASS |
 | TC-12 | US-02 | Forged or missing token | Guest | `GET /users/me` with no token and with `Bearer not.a.token` | Refused | 403 and 403 | PASS |
 | TC-13 | US-02 | Sign out | Approved QA account | Sign out, reuse the token | Token refused | Not run | BLOCKED |
@@ -65,11 +65,11 @@
 |---|---|
 | PASS on production | 29 |
 | PASS on staging only (TC-17, 29, 33, 37, 39) | 5 |
-| FAIL | 1 (TC-10, Minor; fix in a separate PR) |
+| FAIL on production, fixed and PASS on staging | 1 (TC-10, Minor; Issue #12 closed by PR #13; the production repository is not changed) |
 | BLOCKED on production | 13 (TC-02, 07, 13, 14, 16, 26, 28, 30, 32, 34, 36, 38, 41: every normal case that needs a signed-in member) |
 | NOT TESTED | 0 |
 
-## Staging run of the signed-in cases (2026-12-05, commit `c905736`, deployment `fc538d7e`)
+## Staging run of the signed-in cases (2026-12-05, first run commit `c905736` / deployment `fc538d7e`; rerun after the login fix on `c927eb8` / deployment `b1a2245f`: **47 of 47 PASS again**, 94 of 94 static files match, eight themes 200)
 
 Staging (`https://copymylife-staging-staging.up.railway.app`) is a separate environment with its own database, so signed-in tests could be run for real with two dedicated QA accounts (`qa-w13-a/b-<time>@invalid.test`, created by the script; evidence in `docs/qa/evidence/staging-auth-*`). **47 checks, 47 PASS, 0 FAIL.** Rewards are off on staging (the two flags are unset), so Rewards and the Shop were only checked as "answers `enabled: false` without error".
 

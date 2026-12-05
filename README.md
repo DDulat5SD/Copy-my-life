@@ -211,12 +211,12 @@ described in [docs/DEPLOY.md](docs/DEPLOY.md).
   [announcement and agenda](docs/qa/code-freeze-announcement.md)). No new features, no unrelated
   refactoring. Only fixes for bugs logged as GitHub Issues are merged, each through a pull request
   that names its issue, a review by another member and a retest on staging before production.
-- **Beta release:** tag `v0.9.1-beta` on commit `c905736` (the code aligned with production `1fbd518`);
+- **Beta release:** tag `v0.9.2-beta` on commit `c927eb8` (the code aligned with production `1fbd518`);
   release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The GitHub release page
-  (https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.1-beta) exists only once a project owner
+  (https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.2-beta) exists only once a project owner
   publishes it.
 - **Production test results (Week 13):** [test table](docs/qa/test-cases.md) and
-  [summary](docs/qa/week13-production-results.md): on production 29 PASS, 5 PASS on staging only, 1 FAIL (Minor), 13 BLOCKED of 48 cases; staging 47 of 47 signed-in checks PASS.
+  [summary](docs/qa/week13-production-results.md): on production 29 PASS, 5 PASS on staging only, 1 FAIL (Minor, fixed and PASS on staging), 13 BLOCKED of 48 cases; staging 47 of 47 signed-in checks PASS.
 - **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
 
 ## Documentation
