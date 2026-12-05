@@ -205,6 +205,20 @@ described in [docs/DEPLOY.md](docs/DEPLOY.md).
 | Production | https://copymylife-production.up.railway.app |
 | Staging | https://copymylife-staging-staging.up.railway.app |
 
+## Code freeze and Beta
+
+- **Code freeze:** in effect from **5 December 2026** (date confirmed by the team; see the
+  [announcement and agenda](docs/qa/code-freeze-announcement.md)). No new features, no unrelated
+  refactoring. Only fixes for bugs logged as GitHub Issues are merged, each through a pull request
+  that names its issue, a review by another member and a retest on staging before production.
+- **Beta release:** tag `v0.9.1-beta` on commit `c905736` (the code aligned with production `1fbd518`);
+  release notes in [docs/releases/v0.9-beta.md](docs/releases/v0.9-beta.md). The GitHub release page
+  (https://github.com/DDulat5SD/Copy-my-life/releases/tag/v0.9.1-beta) exists only once a project owner
+  publishes it.
+- **Production test results (Week 13):** [test table](docs/qa/test-cases.md) and
+  [summary](docs/qa/week13-production-results.md): on production 29 PASS, 5 PASS on staging only, 1 FAIL (Minor), 13 BLOCKED of 48 cases; staging 47 of 47 signed-in checks PASS.
+- **Issue review and known limitations:** [docs/qa/week13-issue-review.md](docs/qa/week13-issue-review.md).
+
 ## Documentation
 
 - [Software Requirements Specification](docs/SRS.md), with the implementation status of every user story
@@ -216,6 +230,7 @@ described in [docs/DEPLOY.md](docs/DEPLOY.md).
   [release workflow](.github/workflows/release.yml), the per-story notes in `docs/us-*.md` and the
   [Week 13 final QA](docs/WEEK13_RELEASE.md)
 - [Release notes for 0.9.0 beta](docs/RELEASE_NOTES.md)
+- [Week 13 code freeze, issue review, production test table and Beta release notes](docs/qa/week13-issue-review.md)
 - [How the application was integrated into this repository](docs/INTEGRATION.md)
 - [AI service](ai/README.md)
 
