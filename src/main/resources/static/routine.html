@@ -1,19 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A routine on CopyMyLife: its schedule of habits, ratings and comments.">
   <title>My Routine — CopyMyLife</title>
   <script src="safe-dom.js"></script>
+  <script src="user-cosmetics.js"></script>
   <script src="session.js"></script>
   <script defer src="reminders.js"></script>
+  <script defer src="rewards-notices.js"></script>
   <script src="upload-check.js"></script>
   <script src="report-dialog.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="site-rating.css">
+  <link rel="stylesheet" href="notice.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="routine.css">
+  <link rel="stylesheet" href="site-header.css">
   <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="user-cosmetics.css">
   <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="report-dialog.css">
   <script>
@@ -76,6 +83,7 @@
     <a href="main.html" class="nav-link">Home</a>
     <a href="Explore.html" class="nav-link">Explore</a>
     <a href="top-routines.html" class="nav-link">Top Routines</a>
+    <a href="community.html" class="nav-link">Posts</a>
   </nav>
 
   <div class="topbar-user-wrap">
@@ -152,7 +160,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
       </svg>
-      Back to
+      Back
     </button>
 
     <div class="routine-copy-notice" id="copyNotice" role="status" hidden></div>
@@ -261,12 +269,12 @@
 
             <span>Your rating:</span>
 
-            <div class="rating-input" id="ratingInput">
-              <button type="button" class="rating-star-btn" data-value="1">★</button>
-              <button type="button" class="rating-star-btn" data-value="2">★</button>
-              <button type="button" class="rating-star-btn" data-value="3">★</button>
-              <button type="button" class="rating-star-btn" data-value="4">★</button>
-              <button type="button" class="rating-star-btn" data-value="5">★</button>
+            <div class="rating-input" id="ratingInput" role="group" aria-label="Your rating">
+              <button type="button" class="rating-star-btn" data-value="1" aria-label="Rate 1 star" aria-pressed="false">★</button>
+              <button type="button" class="rating-star-btn" data-value="2" aria-label="Rate 2 stars" aria-pressed="false">★</button>
+              <button type="button" class="rating-star-btn" data-value="3" aria-label="Rate 3 stars" aria-pressed="false">★</button>
+              <button type="button" class="rating-star-btn" data-value="4" aria-label="Rate 4 stars" aria-pressed="false">★</button>
+              <button type="button" class="rating-star-btn" data-value="5" aria-label="Rate 5 stars" aria-pressed="false">★</button>
             </div>
 
           </div>
@@ -359,7 +367,7 @@
     <section class="card comments" id="comments">
       <div class="comments__head">
         <h2 class="section-title">Comments (<span id="commentsCount">0</span>)</h2>
-        <select class="sort-select" id="sortSelect">
+        <select class="sort-select" id="sortSelect" aria-label="Sort comments">
           <option value="recent">Most recent</option>
           <option value="oldest">Oldest</option>
           <option value="popular">Most liked</option>
@@ -368,10 +376,11 @@
 
       <form class="comment-form" id="commentForm" novalidate>
         <span class="avatar avatar--md" id="formAvatar">D</span>
-        <input type="text" class="comment-form__input" id="commentInput" placeholder="Write a comment..." maxlength="500" autocomplete="off" />
+        <input type="text" class="comment-form__input" id="commentInput" aria-label="Write a comment" placeholder="Write a comment..." maxlength="500" autocomplete="off" />
         <button type="submit" class="btn btn--post" id="postBtn" disabled>Post</button>
       </form>
 
+      <p class="comments__notice" id="commentsNotice" role="alert" hidden></p>
       <ul class="comment-list" id="commentList">
       </ul>
     </section>
@@ -381,17 +390,17 @@
         class="routine-edit-overlay"
         id="editRoutineModal">
 
-  <div class="routine-edit-modal">
+  <div class="routine-edit-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="editRoutineHeading">
 
     <div class="routine-edit-head">
 
-      <h2>
+      <h2 id="editRoutineHeading">
         Edit routine
       </h2>
 
       <button
               type="button"
-              id="closeEditRoutine">
+              id="closeEditRoutine" aria-label="Close" data-dialog-close>
         ×
       </button>
 
@@ -489,11 +498,11 @@
 
 <!-- US-19: change each activity's plan before the copy is saved; nothing is saved until Save copy. -->
 <div class="routine-edit-overlay" id="adaptCopyModal">
-  <div class="routine-edit-modal routine-habits-modal adapt-copy-modal" role="dialog" aria-modal="true" aria-labelledby="adaptCopyHeading">
+  <div class="routine-edit-modal routine-habits-modal adapt-copy-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="adaptCopyHeading">
 
     <div class="routine-edit-head">
       <h2 id="adaptCopyHeading">Adapt before copying</h2>
-      <button type="button" class="adapt-copy-close" id="adaptCopyClose" aria-label="Close">×</button>
+      <button type="button" class="adapt-copy-close" id="adaptCopyClose" aria-label="Close" data-dialog-close>×</button>
     </div>
 
     <p class="routine-habits-subtitle">
@@ -517,11 +526,11 @@
 
 <!-- US-28: choose the category that fits the routine best; nothing is sent until Confirm vote. -->
 <div class="routine-edit-overlay" id="categoryVoteModal">
-  <div class="routine-edit-modal category-vote-modal" role="dialog" aria-modal="true" aria-labelledby="categoryVoteHeading">
+  <div class="routine-edit-modal category-vote-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="categoryVoteHeading">
 
     <div class="routine-edit-head">
       <h2 id="categoryVoteHeading">Vote for a category</h2>
-      <button type="button" class="adapt-copy-close" id="categoryVoteClose" aria-label="Close">×</button>
+      <button type="button" class="adapt-copy-close" id="categoryVoteClose" aria-label="Close" data-dialog-close>×</button>
     </div>
 
     <p class="routine-habits-subtitle">
@@ -545,11 +554,11 @@
 
 <!-- US-18: copy one activity into one of your own routines; nothing is saved until Confirm copy. -->
 <div class="routine-edit-overlay" id="copyHabitModal">
-  <div class="routine-edit-modal copy-habit-modal" role="dialog" aria-modal="true" aria-labelledby="copyHabitHeading">
+  <div class="routine-edit-modal copy-habit-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="copyHabitHeading">
 
     <div class="routine-edit-head">
       <h2 id="copyHabitHeading">Copy habit</h2>
-      <button type="button" class="adapt-copy-close" id="copyHabitClose" aria-label="Close">×</button>
+      <button type="button" class="adapt-copy-close" id="copyHabitClose" aria-label="Close" data-dialog-close>×</button>
     </div>
 
     <p class="routine-habits-subtitle">
@@ -586,11 +595,11 @@
 </div>
 
 <div class="routine-edit-overlay" id="editHabitsModal">
-  <div class="routine-edit-modal routine-habits-modal">
+  <div class="routine-edit-modal routine-habits-modal" role="dialog" aria-modal="true" data-dialog aria-labelledby="editHabitsHeading">
 
     <div class="routine-edit-head">
-      <h2>Edit habits</h2>
-      <button type="button" id="closeEditHabits">×</button>
+      <h2 id="editHabitsHeading">Edit habits</h2>
+      <button type="button" id="closeEditHabits" aria-label="Close" data-dialog-close>×</button>
     </div>
 
     <p class="routine-habits-subtitle">
@@ -732,8 +741,9 @@
 
   let avatarPhotoCounter = 0;
 
-  function avatarHTML(name, size, avatarUrl = "") {
+  function avatarHTML(name, size, avatarUrl = "", cosmetics = null) {
     const safeAvatarUrl = SafeDom.safeImageUrl(avatarUrl);
+    const frame = CopyMyLifeCosmetics.avatarClass(cosmetics);
 
     if (safeAvatarUrl) {
       const avatarId = `avatar-photo-${++avatarPhotoCounter}`;
@@ -746,7 +756,7 @@
       });
 
       return `
-      <span class="avatar avatar--${size}"
+      <span class="avatar avatar--${size}${frame}"
             id="${avatarId}"
             style="
               background-image: ${escapeHTML(SafeDom.cssImageUrl(safeAvatarUrl))};
@@ -757,7 +767,7 @@
     `;
     }
 
-    return `<span class="avatar avatar--${size}" style="background:${avatarColor(name)}">${escapeHTML(initials(name))}</span>`;
+    return `<span class="avatar avatar--${size}${frame}" style="background:${avatarColor(name)}">${escapeHTML(initials(name))}</span>`;
   }
 
   function timeAgo(iso) {
@@ -1391,7 +1401,7 @@
   let categoryVoteSaving = false;
 
   function categoryVoteDate(iso) {
-    return new Date(iso).toLocaleDateString(undefined, {day: "numeric", month: "short", year: "numeric"});
+    return new Date(iso).toLocaleDateString("en-US", {day: "numeric", month: "short", year: "numeric"});
   }
 
   function votesText(count) {
@@ -1652,7 +1662,9 @@
                 ? "@" + routineData.authorUsername
                 : routineData.authorName || "User",
 
-        avatarUrl: SafeDom.safeImageUrl(routineData.authorAvatarUrl)
+        avatarUrl: SafeDom.safeImageUrl(routineData.authorAvatarUrl),
+
+        cosmetics: routineData.authorCosmetics
       },
 
       habits: habitsData,
@@ -1756,8 +1768,8 @@
     document.title = `${routine.title} — CopyMyLife`;
     $("routineTag").querySelector("span").textContent = routine.tag;
     $("routineTitle").textContent = routine.title;
-    $("authorName").textContent =
-            routine.author.name;
+    CopyMyLifeCosmetics.setName($("authorName"), routine.author.name, routine.author.cosmetics);
+    CopyMyLifeCosmetics.setFrame($("authorAvatar"), routine.author.cosmetics);
 
     const authorAvatar =
             $("authorAvatar");
@@ -2130,7 +2142,7 @@
 
       $("editHabitsModal").classList.add("show");
     } catch (error) {
-      alert(error.message);
+      cmlNotice(error.message);
     }
   }
 
@@ -2381,14 +2393,16 @@
     const count = Number(ratingState.ratingCount || 0);
     const userRating = Number(ratingState.userRating || 0);
 
+    // Whole stars only: the rounded average fills that many; the number keeps its decimal.
     $("ratingFill").style.width =
-            ((average / 5) * 100) + "%";
+            (Math.round(Math.max(0, Math.min(5, average))) * 20) + "%";
 
+    // D-05: an unrated routine says so, the same as Top Routines, instead of "0.0 (0)".
     $("ratingAverage").textContent =
-            average.toFixed(1);
+            count === 0 ? "No ratings yet" : average.toFixed(1);
 
     $("ratingCount").textContent =
-            "(" + count + ")";
+            count === 0 ? "" : "(" + count + ")";
 
     document
             .querySelectorAll(".rating-star-btn")
@@ -2400,6 +2414,12 @@
               button.classList.toggle(
                       "active",
                       value <= userRating
+              );
+
+              // QA2-015: a screen reader hears which rating is the member's own.
+              button.setAttribute(
+                      "aria-pressed",
+                      String(value === userRating)
               );
             });
   }
@@ -2578,9 +2598,10 @@
 
   async function loadComments() {
 
-    const data = await request(
-            "/routine-comments/routine/" + ROUTINE_ID
-    );
+    const [data] = await Promise.all([
+      request("/routine-comments/routine/" + ROUTINE_ID),
+      loadRelationships()
+    ]);
 
     comments = data.map(comment => ({
       id: comment.id,
@@ -2606,7 +2627,10 @@
         comment.username,
 
         avatarUrl:
-        comment.avatarUrl
+        comment.avatarUrl,
+
+        cosmetics:
+        comment.cosmetics
       },
 
       text:
@@ -2615,9 +2639,9 @@
       createdAt:
       comment.createdAt,
 
-      likes: 0,
+      likes: Number(comment.likeCount) || 0,
 
-      likedByMe: false
+      likedByMe: comment.likedByMe === true
     }));
 
     renderComments();
@@ -2627,23 +2651,94 @@
     const copy = [...list];
     if (sortMode === "recent")  copy.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     if (sortMode === "oldest")  copy.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-    if (sortMode === "popular") copy.sort((a, b) => b.likes - a.likes);
+    if (sortMode === "popular") copy.sort((a, b) => b.likes - a.likes || new Date(b.createdAt) - new Date(a.createdAt));
     return copy;
   }
 
-  // US-24: every comment but one's own can be reported; replies show it next to Reply.
-  function reportCommentButton(c, className) {
-    if (signedIn && Number(c.author.id) === Number(currentUser.id)) {
+  // Friendship with each comment author, from the existing friends lists: "FRIENDS", "SENT"
+  // (a request is waiting for them), "RECEIVED" (they asked you), or none. The server refuses a
+  // duplicate request anyway; this only labels the button.
+  const relationships = new Map();
+  const FRIEND_LABELS = {FRIENDS: "Friends", SENT: "Request sent", RECEIVED: "Request received"};
+  const commentLikeBusy = new Set();
+
+  async function loadRelationships() {
+    if (!signedIn) return;
+
+    const lists = await Promise.allSettled([
+      request("/friends"),
+      request("/friends/requests/sent"),
+      request("/friends/requests")
+    ]);
+    const [friends, sent, received] = lists.map((result) =>
+            result.status === "fulfilled" && Array.isArray(result.value) ? result.value : []);
+
+    relationships.clear();
+    sent.forEach((item) => relationships.set(Number(item.userId), "SENT"));
+    received.forEach((item) => relationships.set(Number(item.userId), "RECEIVED"));
+    friends.forEach((item) => relationships.set(Number(item.userId), "FRIENDS"));
+  }
+
+  // A removed comment has no author left to like, befriend or flag.
+  function hasAuthor(c) {
+    return c.author.id != null;
+  }
+
+  function isMine(c) {
+    return signedIn && Number(c.author.id) === Number(currentUser.id);
+  }
+
+  // "3 days ago · Add Friend · Flag": both only on other members' comments.
+  function headActions(c) {
+    if (!signedIn || !hasAuthor(c) || isMine(c)) {
       return "";
     }
 
     return `
-                          <button
-                            class="${className}"
-                            type="button"
-                            data-comment-id="${Number(c.id)}">
-                            Report
-                          </button>`;
+            <span class="comment__dot" aria-hidden="true">·</span>
+            ${friendButton(Number(c.author.id))}
+            <span class="comment__dot" aria-hidden="true">·</span>
+            <button
+              class="comment__meta-action comment-flag"
+              type="button"
+              data-comment-id="${Number(c.id)}"
+              aria-label="Flag this comment">Flag</button>`;
+  }
+
+  function friendButton(userId) {
+    const state = relationships.get(userId);
+
+    return `<button
+              class="comment__meta-action comment-add-friend"
+              type="button"
+              data-user-id="${userId}"
+              ${state ? "disabled" : ""}>${FRIEND_LABELS[state] || "Add Friend"}</button>`;
+  }
+
+  function likeButton(c) {
+    if (!hasAuthor(c)) {
+      return "";
+    }
+
+    const id = Number(c.id);
+    const likes = Number(c.likes) || 0;
+
+    return `<button
+            class="action action--like comment-like${c.likedByMe ? " is-active" : ""}"
+            type="button"
+            data-action="like"
+            data-id="${id}"
+            aria-pressed="${c.likedByMe === true}"
+            aria-label="${c.likedByMe ? "Unlike" : "Like"} this comment (${likes} ${likes === 1 ? "like" : "likes"})"
+            ${commentLikeBusy.has(id) ? "disabled" : ""}>
+            ${HEART}
+            <span class="comment-like__count">${likes}</span>
+          </button>`;
+  }
+
+  function commentNotice(text) {
+    $("commentsNotice").textContent = text || "";
+    $("commentsNotice").hidden = !text;
   }
 
   function commentHTML(c, isReply) {
@@ -2662,57 +2757,28 @@
       ${avatarHTML(
             displayName,
             isReply ? "xs" : "lg",
-            c.author.avatarUrl
+            c.author.avatarUrl,
+            c.author.cosmetics
     )}
 
       <div class="comment__main">
 
         <div class="comment__head">
 
-          <span class="comment__author">
-            ${escapeHTML(displayName)}
-          </span>
-
-          <span class="comment__date">
-            ${timeAgo(c.createdAt)}
-          </span>
-
           ${
-            isReply
-                    ? ""
-                    : `
-                      <div class="comment-menu-wrap">
+            hasAuthor(c)
+                    ? `<a class="comment__author-link" href="${isMine(c) ? "profile.html" : "user-profile.html?id=" + Number(c.author.id)}">
+            <span class="comment__author">${CopyMyLifeCosmetics.nameHtml(escapeHTML(displayName), c.author.cosmetics)}</span>
+          </a>`
+                    : `<span class="comment__author">${escapeHTML(displayName)}</span>`
+          }
 
-                        <button
-                          class="comment__more"
-                          type="button"
-                          data-user-id="${c.author.id}">
-                          ···
-                        </button>
-
-                        <div class="comment-user-menu">
-
-                          <button
-                            class="comment-user-menu-item comment-view-profile"
-                            type="button"
-                            data-user-id="${c.author.id}">
-                            View Profile
-                          </button>
-
-                          <button
-                            class="comment-user-menu-item comment-add-friend"
-                            type="button"
-                            data-user-id="${c.author.id}">
-                            Add Friend
-                          </button>
-
-                          ${reportCommentButton(c, "comment-user-menu-item comment-report-user")}
-
-                        </div>
-
-                      </div>
-                    `
-    }
+          <span class="comment__meta">
+            <span class="comment__date">
+              ${timeAgo(c.createdAt)}
+            </span>
+            ${headActions(c)}
+          </span>
 
         </div>
 
@@ -2721,6 +2787,8 @@
         </p>
 
         <div class="comment__actions">
+
+          ${likeButton(c)}
 
           <button
             class="action"
@@ -2736,8 +2804,6 @@
             </span>
 
           </button>
-
-          ${isReply ? reportCommentButton(c, "action comment-report-user") : ""}
 
         </div>
 
@@ -2768,268 +2834,113 @@
     </li>`).join("");
   }
 
-  const commentListElement =
-          document.getElementById("commentList");
-
-  commentListElement.addEventListener(
-          "click",
-          function (event) {
-
-            const moreButton =
-                    event.target.closest(
-                            ".comment__more"
-                    );
-
-            if (moreButton) {
-
-              event.stopPropagation();
-
-              const wrapper =
-                      moreButton.closest(
-                              ".comment-menu-wrap"
-                      );
-
-              const menu =
-                      wrapper.querySelector(
-                              ".comment-user-menu"
-                      );
-
-              const wasOpen =
-                      menu.classList.contains(
-                              "open"
-                      );
-
-              document
-                      .querySelectorAll(
-                              ".comment-user-menu.open"
-                      )
-                      .forEach(function (openedMenu) {
-
-                        openedMenu.classList.remove(
-                                "open"
-                        );
-
-                      });
-
-              if (!wasOpen) {
-                menu.classList.add("open");
-              }
-
-              return;
-            }
-
-
-            const viewProfileButton =
-                    event.target.closest(
-                            ".comment-view-profile"
-                    );
-
-            if (viewProfileButton) {
-
-              const userId =
-                      Number(
-                              viewProfileButton.dataset.userId
-                      );
-
-              if (!userId) {
-                return;
-              }
-
-              window.location.href =
-                      "user-profile.html?id="
-                      + userId;
-
-              return;
-            }
-
-
-            const addFriendButton =
-                    event.target.closest(
-                            ".comment-add-friend"
-                    );
-
-            if (addFriendButton) {
-
-              const userId =
-                      Number(
-                              addFriendButton.dataset.userId
-                      );
-
-              if (!userId) {
-                return;
-              }
-
-              if (
-                      Number(currentUser.id)
-                      === userId
-              ) {
-
-                addFriendButton.textContent =
-                        "Your account";
-
-                addFriendButton.disabled =
-                        true;
-
-                return;
-              }
-
-              addFriendButton.disabled =
-                      true;
-
-              addFriendButton.textContent =
-                      "Checking...";
-
-              fetch(
-                      "/users/"
-                      + userId
-                      + "/profile",
-                      {
-
-                        method: "GET",
-
-                        headers: {
-                          "Authorization":
-                                  "Bearer " + token
-                        }
-
-                      }
-              )
-                      .then(response => {
-
-                        if (!response.ok) {
-                          throw new Error(
-                                  "Failed to check friendship"
-                          );
-                        }
-
-                        return response.json();
-
-                      })
-                      .then(profile => {
-
-                        if (
-                                profile.relationshipStatus
-                                === "FRIENDS"
-                        ) {
-
-                          addFriendButton.textContent =
-                                  "Friends";
-
-                          return;
-                        }
-
-                        if (
-                                profile.relationshipStatus
-                                === "PENDING"
-                        ) {
-
-                          addFriendButton.textContent =
-                                  "Pending";
-
-                          return;
-                        }
-
-                        if (
-                                profile.relationshipStatus
-                                === "RECEIVED"
-                        ) {
-
-                          addFriendButton.textContent =
-                                  "Request received";
-
-                          return;
-                        }
-
-                        if (
-                                profile.relationshipStatus
-                                === "SELF"
-                        ) {
-
-                          addFriendButton.textContent =
-                                  "Your account";
-
-                          return;
-                        }
-
-                        return fetch(
-                                "/friends/request/"
-                                + userId,
-                                {
-
-                                  method: "POST",
-
-                                  headers: {
-                                    "Authorization":
-                                            "Bearer " + token
-                                  }
-
-                                }
-                        );
-
-                      })
-                      .then(response => {
-
-                        if (!response) {
-                          return;
-                        }
-
-                        if (!response.ok) {
-                          throw new Error(
-                                  "Failed to send friend request"
-                          );
-                        }
-
-                        addFriendButton.textContent =
-                                "Pending";
-
-                      })
-                      .catch(error => {
-
-                        console.error(error);
-
-                        addFriendButton.disabled =
-                                false;
-
-                        addFriendButton.textContent =
-                                "Add Friend";
-
-                      });
-
-              return;
-            }
-
-
-            const reportButton =
-                    event.target.closest(
-                            ".comment-report-user"
-                    );
-
-            if (reportButton) {
-
-              event.stopPropagation();
-
-              reportButton
-                      .closest(".comment-user-menu")
-                      ?.classList.remove("open");
-
-              if (!signedIn) {
-                askToSignIn("report this comment");
-                return;
-              }
-
-              CopyMyLifeReport.open({
-                type: "COMMENT",
-                id: Number(reportButton.dataset.commentId),
-                token: token
-              });
-
-              return;
-            }
-
-          }
-  );
-
-    async function addComment(
+  // The same button for one author appears on each of their comments; all show one state.
+  function showFriendState(userId, label, busy) {
+    document.querySelectorAll(`.comment-add-friend[data-user-id="${userId}"]`).forEach((button) => {
+      button.textContent = label || FRIEND_LABELS[relationships.get(userId)] || "Add Friend";
+      button.disabled = Boolean(busy) || relationships.has(userId);
+    });
+  }
+
+  async function addFriend(userId) {
+    if (!userId || relationships.has(userId)) {
+      return;
+    }
+
+    showFriendState(userId, "Sending…", true);
+    commentNotice("");
+
+    try {
+      await request("/friends/request/" + userId, {method: "POST"});
+      relationships.set(userId, "SENT");
+    } catch (error) {
+      if (error.status === 409) {
+        // Already friends, or a request already waits on one side: show which.
+        await loadRelationships();
+      } else {
+        commentNotice(error.status === 401 || error.status === 403
+                ? "Your session has ended. Please sign in again."
+                : "The friend request could not be sent. " + error.message);
+      }
+    }
+
+    showFriendState(userId);
+  }
+
+  // The heart changes in place, so an open reply keeps what was typed; the count is the stored one.
+  function showCommentLike(c) {
+    const button = document.querySelector(`.comment-like[data-id="${Number(c.id)}"]`);
+    if (button) {
+      button.outerHTML = likeButton(c);
+    }
+  }
+
+  async function toggleCommentLike(id) {
+    const comment = comments.find((c) => Number(c.id) === id);
+
+    if (!comment || commentLikeBusy.has(id)) {
+      return;
+    }
+
+    if (!signedIn) {
+      askToSignIn("like this comment");
+      return;
+    }
+
+    commentLikeBusy.add(id);
+    showCommentLike(comment);
+    commentNotice("");
+
+    try {
+      const result = await request("/routine-comments/" + id + "/like", {
+        method: comment.likedByMe ? "DELETE" : "POST"
+      });
+      comment.likes = Number(result.likeCount) || 0;
+      comment.likedByMe = result.likedByMe === true;
+    } catch (error) {
+      commentNotice(error.status === 401 || error.status === 403
+              ? "Your session has ended. Please sign in again."
+              : "The like could not be saved. " + error.message);
+    } finally {
+      commentLikeBusy.delete(id);
+      showCommentLike(comment);
+    }
+  }
+
+  document.getElementById("commentList").addEventListener("click", function (event) {
+    const friend = event.target.closest(".comment-add-friend");
+
+    if (friend) {
+      addFriend(Number(friend.dataset.userId));
+      return;
+    }
+
+    const flag = event.target.closest(".comment-flag");
+
+    if (flag) {
+      if (!signedIn) {
+        askToSignIn("flag this comment");
+        return;
+      }
+
+      CopyMyLifeReport.open({type: "COMMENT", id: Number(flag.dataset.commentId), token: token});
+    }
+  });
+
+    // BUG-006: one comment per press, however often Post is clicked while it is being sent.
+    let commentSending = false;
+
+    async function addComment(text, parentId = null) {
+      if (commentSending) return;
+      commentSending = true;
+      try {
+        return await addCommentNow(text, parentId);
+      } finally {
+        commentSending = false;
+      }
+    }
+
+    async function addCommentNow(
             text,
             parentId = null
     ) {
@@ -3079,7 +2990,10 @@
           response.username,
 
           avatarUrl:
-          response.avatarUrl
+          response.avatarUrl,
+
+          cosmetics:
+          response.cosmetics
         },
 
         text:
@@ -3277,6 +3191,7 @@
       if (!btn) return;
       const id = Number(btn.dataset.id);
       if (btn.dataset.action === "reply") openReplyForm(id, btn.dataset.name);
+      if (btn.dataset.action === "like") toggleCommentLike(id);
     });
 
 
@@ -3319,7 +3234,7 @@
       }
 
       if (activeRun) {
-        alert("Finish your current routine before starting another one.");
+        cmlNotice("Finish your current routine before starting another one.");
         return;
       }
 
@@ -3336,13 +3251,13 @@
         );
 
         if (run.status === "COMPLETED") {
-          alert("Unable to start a new routine run.");
+          cmlNotice("Unable to start a new routine run.");
           return;
         }
 
         window.location.href = "routine-run.html?id=" + ROUTINE_ID;
       } catch (error) {
-        alert(error.message);
+        cmlNotice(error.message);
       }
     });
 
@@ -3399,6 +3314,38 @@
         window.location.href = signedIn ? "profile.html" : "Explore.html";
       }
     });
+
+    // BUG-001: the label names where the button goes, the same way as the click above. The
+    // Halloween routines set their own label ("Back to Explore") once they are known.
+    if (!isHalloweenRoutine) {
+      $("backBtn").lastChild.textContent = " " + backLabel() + " ";
+    }
+  }
+
+  function backLabel() {
+    if (window.history.length <= 1) {
+      return signedIn ? "Back to My Account" : "Back to Explore";
+    }
+    let from = null;
+    try {
+      const referrer = new URL(document.referrer);
+      if (referrer.origin === location.origin) {
+        from = referrer.pathname.replace(/^\//, "") || "main.html";
+      }
+    } catch (error) {
+    }
+    const names = {
+      "main.html": "Home",
+      "index.html": "Home",
+      "Explore.html": "Explore",
+      "top-routines.html": "Top Routines",
+      "profile.html": "My Account",
+      "user-profile.html": "Profile",
+      "community.html": "Posts",
+      "posts.html": "Posts",
+      "routine-run.html": "Today's Run"
+    };
+    return from && names[from] ? "Back to " + names[from] : "Back";
   }
 
   UploadCheck.watchImageInput($("editRoutineImage"));
@@ -3744,28 +3691,11 @@
     }
   });
 
-  document.addEventListener(
-          "click",
-          function () {
-
-            document
-                    .querySelectorAll(
-                            ".comment-user-menu.open"
-                    )
-                    .forEach(function (menu) {
-
-                      menu.classList.remove(
-                              "open"
-                      );
-
-                    });
-
-          }
-  );
-
 
 </script>
 <script src="site-rating.js"></script>
+<script src="notice.js"></script>
+<script src="dialogs.js"></script>
 <script defer src="mobile.js"></script>
 <script src="theme.js"></script>
 </body>

@@ -24,6 +24,9 @@ import java.util.Optional;
 
 @Service
 public class UserService {
+
+    // The longest name a member can have; sign-up and the profile form use the same limit.
+    public static final int MAX_NAME_LENGTH = ProfileRules.MAX_NAME_LENGTH;
     private static final String EMAIL_UNIQUE_INDEX = "users_email_lower_uq";
     // US-05: a people search lists at most this many, in name order.
     private static final int MAX_PEOPLE_FOUND = 50;
@@ -31,11 +34,14 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JdbcTemplate jdbcTemplate;
+    private final CosmeticsService cosmeticsService;
 
-    public UserService (UserRepository userRepository, PasswordEncoder passwordEncoder, JdbcTemplate jdbcTemplate) {
+    public UserService (UserRepository userRepository, PasswordEncoder passwordEncoder, JdbcTemplate jdbcTemplate,
+                        CosmeticsService cosmeticsService) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.jdbcTemplate = jdbcTemplate;
+        this.cosmeticsService = cosmeticsService;
     }
 
     private String normalizeEmail(String email) {
@@ -108,8 +114,20 @@ public class UserService {
         return Optional.empty();
     }
 
+    // BUG-008: an account that still owns routines, posts, Rewards or other records cannot be
+    // deleted here yet (what to keep for the ledger and audit records needs a deletion policy):
+    // the database refuses, nothing is deleted, and the member is told so instead of a 500.
+    // A pending email change never blocks a deletion.
+    @Transactional
     public void deleteById(long id){
-        userRepository.deleteById(id);
+        jdbcTemplate.update("delete from email_change_requests where user_id = ?", id);
+        try {
+            userRepository.deleteById(id);
+            userRepository.flush();
+        } catch (DataIntegrityViolationException exception) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "This account still has routines, posts or other activity, so it cannot be deleted here yet. Nothing was deleted.");
+        }
     }
 
     public Optional<UserResponse> updateUser(Long id, UserUpdateRequest request){
@@ -118,14 +136,8 @@ public class UserService {
         if (user.isPresent()){
             User existUser = user.get();
 
-            String normalizedEmail = normalizeEmail(request.getEmail());
-
-            if (userRepository.existsByEmailIgnoreCaseAndIdNot(normalizedEmail, id)) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already in use");
-            }
-
-            existUser.setName(request.getName());
-            existUser.setEmail(normalizedEmail);
+            // SEC-03: only the name changes here; a new email goes through EmailChangeService.
+            existUser.setName(ProfileRules.name(request.getName()));
 
             User updatedUser;
 
@@ -203,6 +215,7 @@ public class UserService {
             profileResponse.setGoals(existUser.getGoals());
             profileResponse.setAvatarUrl(existUser.getAvatarUrl());
             profileResponse.setHiddenByAdmin(existUser.isProfileHiddenByAdmin());
+            profileResponse.setCosmetics(cosmeticsService.forUser(existUser.getId()));
             
 
             return Optional.of(profileResponse);
@@ -254,7 +267,15 @@ public class UserService {
             existUser.setBio(bio);
             existUser.setInterests(interests);
             existUser.setGoals(goals);
-            existUser.setAvatarUrl(request.getAvatarUrl());
+
+            // SEC-05: a new or changed photo address must use https (an http one is mixed content
+            // on the https site); one already on the account stays as it is.
+            String avatarUrl = request.getAvatarUrl();
+            if (avatarUrl != null && !avatarUrl.equals(existUser.getAvatarUrl())
+                    && avatarUrl.strip().regionMatches(true, 0, "http:", 0, 5)) {
+                throw new IllegalArgumentException("Use an https:// address for your photo, or upload one");
+            }
+            existUser.setAvatarUrl(avatarUrl);
 
             return Optional.of(toProfile(userRepository.saveAndFlush(existUser)));
         }
@@ -286,6 +307,7 @@ public class UserService {
         profileResponse.setGoals(user.getGoals());
         profileResponse.setAvatarUrl(user.getAvatarUrl());
         profileResponse.setHiddenByAdmin(user.isProfileHiddenByAdmin());
+        profileResponse.setCosmetics(cosmeticsService.forUser(user.getId()));
 
         return profileResponse;
     }
@@ -324,7 +346,10 @@ public class UserService {
             responses.add(response);
         }
 
-        return responses.size() > MAX_PEOPLE_FOUND ? responses.subList(0, MAX_PEOPLE_FOUND) : responses;
+        List<UserSearchResponse> shown = responses.size() > MAX_PEOPLE_FOUND ? responses.subList(0, MAX_PEOPLE_FOUND) : responses;
+        cosmeticsService.attach(shown, UserSearchResponse::getId, UserSearchResponse::setCosmetics);
+
+        return shown;
     }
 
     public boolean isVisiblePublicUser(Long userId) {

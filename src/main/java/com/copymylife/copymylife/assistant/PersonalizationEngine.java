@@ -92,8 +92,34 @@ public final class PersonalizationEngine {
 
         if (from >= resolved.dayEnd() || to > resolved.dayEnd() || to <= from) {
             throw new IllegalArgumentException("Available hours must lie between your wake-up ("
-                    + Clock.format(resolved.dayStart()) + ") and sleep time (" + Clock.format(resolved.dayEnd()) + ")");
+                    + Clock.format(resolved.dayStart()) + ") and sleep time (" + Clock.format(resolved.dayEnd()) + "). "
+                    + windowProblem(resolved, from, to));
         }
+    }
+
+    // Which field to correct, and where its value came from, so a saved or default value that
+    // clashes with one set for this plan is not mistaken for something the user just typed.
+    private static String windowProblem(ResolvedPreferences resolved, int from, int to) {
+        String fromText = "Available from " + described(resolved.availableFrom());
+        String toText = "Available until " + described(resolved.availableTo());
+        String midnight = resolved.availableTo().value() == 12 * 60 ? " For midnight, use 00:00." : "";
+
+        if (from >= resolved.dayEnd()) {
+            return fromText + " is outside that time; change it or your wake-up time.";
+        }
+        if (to > resolved.dayEnd()) {
+            return toText + " is after your sleep time; change it or your sleep time." + midnight;
+        }
+        return toText + " is not after " + fromText + "; change one of them." + midnight;
+    }
+
+    private static String described(Setting setting) {
+        String origin = switch (setting.source()) {
+            case REQUEST -> "set for this plan";
+            case SAVED -> "your saved preference";
+            default -> setting.detail();
+        };
+        return Clock.format(setting.value()) + " (" + origin + ")";
     }
 
     private static Setting[] rest(PreferenceInput asked, PreferenceInput kept) {

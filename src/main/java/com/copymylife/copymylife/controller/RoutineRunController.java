@@ -94,13 +94,15 @@ public class RoutineRunController {
     public ResponseEntity<Map<String, Object>> completeHabit(
             @PathVariable Long routineId,
             @PathVariable Long routineHabitId,
+            @RequestHeader(value = UserTimeZone.HEADER, required = false) String timeZone,
             Authentication authentication
     ) {
         return ResponseEntity.ok(
                 routineRunService.completeHabit(
                         authentication.getName(),
                         routineId,
-                        routineHabitId
+                        routineHabitId,
+                        timeZone
                 )
         );
     }

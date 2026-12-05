@@ -1,5 +1,7 @@
 package com.copymylife.copymylife.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +27,10 @@ public record LifestyleMatchResponse(
             List<Pair> similarActivities,
             List<String> sharedTimesOfDay,
             List<String> sharedDays,
-            List<RoutineLink> publicRoutines
+            List<RoutineLink> publicRoutines,
+            // Rewards 1.0: their equipped cosmetics; left out when there are none.
+            @JsonInclude(JsonInclude.Include.NON_NULL)
+            UserCosmetics cosmetics
     ) {
     }
 

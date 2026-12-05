@@ -4,9 +4,9 @@
   --navy: #15213B;
   --navy-hover: #25355A;
   --text: #334155;
-  --gray: #64748B;
+  --gray: #617187;
   --border: #E6EAF1;
-  --accent: #5B6BF0;
+  --accent: #4E5CE0;
   --accent-soft: #EEF0FE;
   --placeholder: #E8ECF3;
 
@@ -241,7 +241,7 @@ a:focus-visible {
   justify-content: center;
 
   background: var(--placeholder);
-  color: #5B6BF0;
+  color: #4E5CE0;
 
   font-weight: 700;
 }
@@ -458,6 +458,132 @@ a:focus-visible {
   transform: scale(0.98);
 }
 
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: -6px 0 16px;
+}
+
+.card-tags[hidden] {
+  display: none;
+}
+
+.card-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #F1F4F9;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.card-tag--category {
+  background: #F1ECFF;
+  color: #5B3FD6;
+}
+
+/* ---------- Create your own routine ---------- */
+/* Everything centred; the card stretches to its row, so it is as tall as the routine cards. */
+.create-card {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px 24px;
+  border: 1.5px dashed #CFC3FB;
+  background: linear-gradient(160deg, #F7F3FF 0%, #FFFFFF 60%);
+}
+
+.create-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: #7859F2;
+  color: #FFFFFF;
+  box-shadow: 0 12px 24px rgba(124, 92, 250, 0.3);
+}
+
+/* "Create your / own routine" on two lines. */
+.create-card-title {
+  max-width: 12ch;
+  margin-top: 24px;
+  font-family: var(--font-head);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.create-card-text {
+  max-width: 220px;
+  margin: 12px auto 26px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--gray);
+}
+
+.create-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #7859F2;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s, transform 0.1s;
+}
+
+.create-card-btn:hover {
+  background: #6544E8;
+}
+
+.create-card-btn:active {
+  transform: scale(0.98);
+}
+
+/* Two cards a row on phones (mobile.css): the create card keeps the same height as its neighbour. */
+@media (max-width: 800px) {
+  body[data-mobile-page="main"] .card.create-card {
+    padding: 16px 12px;
+  }
+
+  .create-card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+  }
+
+  .create-card-title {
+    margin-top: 14px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+
+  .create-card-text {
+    margin: 6px auto 14px;
+    font-size: 13px;
+  }
+
+  .create-card-btn {
+    max-width: 100%;
+    gap: 5px;
+    padding: 0 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .create-card-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1024px) {
   .hero-title {
@@ -617,7 +743,7 @@ a:focus-visible {
   border-radius: 50%;
 
   background: #DDE4FF;
-  color: #5B6BF0;
+  color: #3B47C4;
 
   font-size: 14px;
   font-weight: 700;
@@ -632,7 +758,7 @@ a:focus-visible {
 }
 
 .chevron {
-  color: #64748B;
+  color: #617187;
   transition: transform 0.2s ease;
 }
 
@@ -863,4 +989,13 @@ a:focus-visible {
   .site-footer-inner {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* QA2-019: a tap target is at least 24 by 24 CSS pixels (WCAG 2.5.8). Only the height or width that
+   was short is raised; the look is unchanged. */
+.link-arrow,
+.site-footer-column a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }

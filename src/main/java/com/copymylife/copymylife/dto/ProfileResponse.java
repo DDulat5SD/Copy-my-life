@@ -1,6 +1,12 @@
 package com.copymylife.copymylife.dto;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
 public class ProfileResponse {
+
+    // Rewards 1.0: the member's equipped cosmetics; left out when there are none.
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private UserCosmetics cosmetics;
 
     private Long id;
     private String name;
@@ -111,5 +117,13 @@ public class ProfileResponse {
 
     public void setHiddenByAdmin(boolean hiddenByAdmin) {
         this.hiddenByAdmin = hiddenByAdmin;
+    }
+
+    public UserCosmetics getCosmetics() {
+        return cosmetics;
+    }
+
+    public void setCosmetics(UserCosmetics cosmetics) {
+        this.cosmetics = cosmetics;
     }
 }

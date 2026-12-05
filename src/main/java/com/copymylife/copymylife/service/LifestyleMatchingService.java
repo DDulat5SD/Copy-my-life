@@ -1,6 +1,7 @@
 package com.copymylife.copymylife.service;
 
 import com.copymylife.copymylife.dto.LifestyleMatchResponse;
+import com.copymylife.copymylife.dto.UserCosmetics;
 import com.copymylife.copymylife.model.Routine;
 import com.copymylife.copymylife.model.RoutineHabit;
 import com.copymylife.copymylife.model.User;
@@ -63,18 +64,21 @@ public class LifestyleMatchingService {
     private final RoutineHabitRepository routineHabitRepository;
     private final LifestyleMatchingClient client;
     private final TransactionTemplate readOnly;
+    private final CosmeticsService cosmeticsService;
 
     public LifestyleMatchingService(
             UserRepository userRepository,
             RoutineRepository routineRepository,
             RoutineHabitRepository routineHabitRepository,
             LifestyleMatchingClient client,
-            PlatformTransactionManager transactionManager
+            PlatformTransactionManager transactionManager,
+            CosmeticsService cosmeticsService
     ) {
         this.userRepository = userRepository;
         this.routineRepository = routineRepository;
         this.routineHabitRepository = routineHabitRepository;
         this.client = client;
+        this.cosmeticsService = cosmeticsService;
         this.readOnly = new TransactionTemplate(transactionManager);
         this.readOnly.setReadOnly(true);
     }
@@ -220,7 +224,7 @@ public class LifestyleMatchingService {
 
         LifestyleMatchResponse.Card card = new LifestyleMatchResponse.Card(
                 user.getId(), user.getName(), user.getUsername(), user.getAvatarUrl(), user.getProfession(),
-                0, Map.of(), List.of(), List.of(), List.of(), List.of(), links);
+                0, Map.of(), List.of(), List.of(), List.of(), List.of(), links, null);
 
         return new Lifestyle(data, hasData, card);
     }
@@ -261,14 +265,30 @@ public class LifestyleMatchingService {
                     pairs(factors.path("similarActivities")),
                     words(factors.path("sharedTimesOfDay"), PARTS_OF_DAY::contains),
                     words(factors.path("sharedDays"), HabitSchedule.DAYS::contains),
-                    card.publicRoutines()));
+                    card.publicRoutines(),
+                    null));
 
             if (cards.size() == MAX_MATCHES) {
                 break;
             }
         }
 
-        return cards;
+        return withCosmetics(cards);
+    }
+
+    // The shown people's cosmetics, looked up once for all of them.
+    private List<LifestyleMatchResponse.Card> withCosmetics(List<LifestyleMatchResponse.Card> cards) {
+        Map<Long, UserCosmetics> looks = cosmeticsService.forUsers(cards.stream().map(LifestyleMatchResponse.Card::userId).toList());
+        if (looks.isEmpty()) {
+            return cards;
+        }
+        return cards.stream()
+                .map(card -> new LifestyleMatchResponse.Card(
+                        card.userId(), card.name(), card.username(), card.avatarUrl(), card.profession(),
+                        card.score(), card.components(), card.sharedInterests(), card.similarActivities(),
+                        card.sharedTimesOfDay(), card.sharedDays(), card.publicRoutines(),
+                        looks.get(card.userId())))
+                .toList();
     }
 
     private static List<LifestyleMatchResponse.Pair> pairs(JsonNode list) {

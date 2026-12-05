@@ -5,9 +5,9 @@
   --navy: #15213B;
   --navy-hover: #25355A;
   --text: #334155;
-  --gray: #64748B;
+  --gray: #617187;
   --border: #E6EAF1;
-  --accent: #5B6BF0;
+  --accent: #4E5CE0;
   --accent-soft: #EEF0FE;
   --placeholder: #E8ECF3;
   --rating-width: 0%;
@@ -807,7 +807,7 @@ a:focus-visible {
 .promo-text {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--gray);
+  color: #566379;
 }
 
 .promo-note {
@@ -1053,6 +1053,8 @@ a:focus-visible {
 .link-small {
   display: inline-flex;
   align-items: center;
+  /* R-02: at least a 24px-high target. */
+  min-height: 24px;
   gap: 4px;
   margin-left: auto;
   font-size: 13px;
@@ -1177,7 +1179,7 @@ a:focus-visible {
 }
 
 .public-routine-card p {
-  color: #64748b;
+  color: #617187;
   line-height: 1.6;
 }
 
@@ -1192,7 +1194,7 @@ a:focus-visible {
 
 .public-routine-info {
   margin: 18px 0;
-  color: #64748b;
+  color: #617187;
 }
 
 .view-routine-link {
@@ -1295,7 +1297,7 @@ a:focus-visible {
   border-radius: 50%;
 
   background: #DDE4FF;
-  color: #5B6BF0;
+  color: #3B47C4;
 
   font-size: 14px;
   font-weight: 700;
@@ -1312,7 +1314,7 @@ a:focus-visible {
 
 
 .chevron {
-  color: #64748B;
+  color: #617187;
   transition: transform 0.2s ease;
 }
 
@@ -1399,7 +1401,7 @@ a:focus-visible {
   background: #FFF1F2;
 }
 :root {
-  --explore-accent: #5B6BF0;
+  --explore-accent: #4E5CE0;
   --explore-soft: #EEF0FE;
   --explore-promo: #FCEFE6;
   --explore-circle: #F9DCC8;
@@ -1435,6 +1437,7 @@ a:focus-visible {
 
 .promo-note {
   border-bottom-color: var(--explore-accent);
+  color: #566379;
 }
 
 .card-tag {
@@ -1462,9 +1465,15 @@ a:focus-visible {
   width: 24px;
   height: 24px;
 }
-.chip:focus,
-.chip:focus-visible {
+/* QA2-014: keyboard focus on a category chip must be visible. The old rule removed every focus
+   style; now only a mouse click stays plain and a keyboard focus gets a clear ring. */
+.chip:focus:not(:focus-visible) {
   outline: none;
+}
+.chip:focus-visible {
+  outline: 3px solid var(--accent);
+  /* Inside the chip's edge: the row scrolls sideways, so an outer ring would be cut off above and below. */
+  outline-offset: -3px;
   box-shadow: none;
 }
 .featured-row {
@@ -1733,7 +1742,7 @@ a:focus-visible {
   border-radius: 999px;
 
   background: #ffffff;
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
 
   font-family: inherit;
   font-size: 14px;
@@ -1753,7 +1762,7 @@ a:focus-visible {
 
   background: var(--explore-soft, #EEF0FE);
 
-  border-color: var(--explore-accent, #5B6BF0);
+  border-color: var(--explore-accent, #4E5CE0);
 
   box-shadow: 0 8px 20px rgba(15, 34, 68, 0.06);
 }
@@ -1837,7 +1846,7 @@ a:focus-visible {
   font-size: 28px;
   font-weight: 700;
 
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
 
   background: var(--explore-soft, #EEF0FE);
 }
@@ -1868,7 +1877,7 @@ a:focus-visible {
   font-size: 12px;
   line-height: 1.4;
 
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
 }
 
 .view-all-description {
@@ -1877,7 +1886,7 @@ a:focus-visible {
   font-size: 13px;
   line-height: 1.45;
 
-  color: #64748b;
+  color: #617187;
 }
 
 .view-all-meta {
@@ -1892,13 +1901,13 @@ a:focus-visible {
 
   font-size: 12px;
 
-  color: #64748b;
+  color: #617187;
 }
 
 .view-all-link {
   margin-left: auto;
 
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
 
   font-size: 12px;
   font-weight: 600;
@@ -1922,7 +1931,7 @@ a:focus-visible {
 
   background: var(--explore-soft, #EEF0FE);
 
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
 
   font-size: 10px;
   font-weight: 600;
@@ -1935,7 +1944,7 @@ a:focus-visible {
 
   text-align: center;
 
-  color: #64748b;
+  color: #617187;
 }
 
 /* US-04: shown instead of a blank page when Explore has nothing to list. */
@@ -2001,7 +2010,7 @@ a:focus-visible {
   justify-content: center;
 
   background: #EEF0FE;
-  color: #5B6BF0;
+  color: #4E5CE0;
 
   font-size: 15px;
   font-weight: 700;
@@ -2062,10 +2071,10 @@ a:focus-visible {
   justify-content: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid var(--explore-accent, #5B6BF0);
+  border: 1px solid var(--explore-accent, #4E5CE0);
   border-radius: 8px;
   background: #ffffff;
-  color: var(--explore-accent, #5B6BF0);
+  color: var(--explore-accent, #4E5CE0);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -2078,7 +2087,7 @@ a:focus-visible {
 
 .save-routine-btn.is-saved {
   background: var(--explore-soft, #EEF0FE);
-  border-color: var(--explore-accent, #5B6BF0);
+  border-color: var(--explore-accent, #4E5CE0);
 }
 
 .save-routine-icon {
@@ -2285,16 +2294,10 @@ a:focus-visible {
   color: #d8dceb;
 }
 
-.rating-stars .star.half {
-  background: linear-gradient(90deg, #f5b301 50%, #d8dceb 50%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .rating-value,
 .rating-count {
   font-size: 12px;
-  color: #7f879d;
+  color: #617187;
 }
 
 .card .routine-rating-display,
@@ -2632,12 +2635,18 @@ html[data-theme="autumn"] body.halloween-mode :is(.explore-empty-hint, .explore-
   color: #D3C1D6 !important;
 }
 
-/* The one way to the AI Assistant (in the profile), under the search box. */
+/* The AI Assistant and Create routine buttons (both in the profile), under the search box. */
+.explore-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
 .explore-ai-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
   padding: 9px 16px;
   border: 1px solid #D9DCF5;
   border-radius: 999px;
@@ -2662,6 +2671,12 @@ html[data-theme="autumn"] body:not(.halloween-mode) .explore-ai-button {
   color: #7A3516;
 }
 
-body.halloween-mode .explore-ai-button {
+body.halloween-mode .explore-actions {
   display: none;
+}
+
+/* QA2-019: a tap target is at least 24 by 24 CSS pixels (WCAG 2.5.8). Only the height or width that
+   was short is raised; the look is unchanged. */
+.search input {
+  min-height: 24px;
 }

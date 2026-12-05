@@ -16,6 +16,8 @@ public class TopRoutineResponse {
     // both null for a routine without a timed activity.
     private String timeOfDay;
     private String startsAt;
+    // BUG-005: a built-in routine of the site, shown as inspired by its author.
+    private boolean builtIn;
 
     public TopRoutineResponse(
             Long id,
@@ -95,5 +97,13 @@ public class TopRoutineResponse {
 
     public void setStartsAt(String startsAt) {
         this.startsAt = startsAt;
+    }
+
+    public boolean isBuiltIn() {
+        return builtIn;
+    }
+
+    public void setBuiltIn(boolean builtIn) {
+        this.builtIn = builtIn;
     }
 }

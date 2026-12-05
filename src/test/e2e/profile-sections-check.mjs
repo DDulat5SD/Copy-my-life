@@ -479,7 +479,8 @@ try {
         })()`);
         await page.snap(name);
         if (name === "standaloneTodo") {
-            await page.evaluate(`[...document.querySelectorAll("#userDropdown .dropdown-item")].find((a) => a.textContent.trim() === "Settings").click(); true`);
+            // Settings left the account menu (d72b347); it is reached at its own address.
+            await page.evaluate(`location.href = "profile.html#settings"; true`);
             await pause(3500);
             await page.helpers();
             results.settingsLink = {

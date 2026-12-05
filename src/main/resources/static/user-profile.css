@@ -100,7 +100,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5b6bf0;
+    color: #3B47C4;
     font-weight: 700;
 }
 
@@ -167,7 +167,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #5b6bf0;
+    color: #3B47C4;
     font-size: 40px;
     font-weight: 800;
 }
@@ -185,7 +185,7 @@ button {
 
 .profile-username {
     margin-bottom: 7px;
-    color: #9097aa;
+    color: #667085;
     font-size: 15px;
 }
 
@@ -394,7 +394,7 @@ button {
     align-items: center;
     justify-content: center;
     background: #e7eaff;
-    color: #5b6bf0;
+    color: #4E5CE0;
     font-size: 38px;
     font-weight: 800;
 }
@@ -570,7 +570,7 @@ button.public-routine-link {
 }
 
 button.public-routine-link:focus-visible {
-    outline: 2px solid #5b6bf0;
+    outline: 2px solid #4E5CE0;
     outline-offset: 3px;
     border-radius: 4px;
 }
@@ -697,4 +697,13 @@ html[data-theme="autumn"] .friend-action-error {
     border-color: #E7B9A5;
     background: #FCEDE6;
     color: #8E2F14;
+}
+
+/* QA2-019: a tap target is at least 24 by 24 CSS pixels (WCAG 2.5.8). Only the height or width that
+   was short is raised; the look is unchanged. */
+.back-link,
+.public-routine-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
 }

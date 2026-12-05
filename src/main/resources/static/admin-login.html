@@ -36,7 +36,7 @@
         }
         .brand span { color: #5268ed; }
         h1 { font-size: 25px; margin: 0 0 8px; }
-        p { color: #778195; font-size: 14px; margin-bottom: 28px; }
+        p { color: #5f6b7e; font-size: 14px; margin-bottom: 28px; }
         label {
             display: block;
             font-size: 13px;
@@ -84,9 +84,12 @@
             margin-top: 15px;
         }
 
+        /* QA2-017: a column, not a row. As a row the theme switch (added to the end of the
+           body) sat beside the card, so the page was wider than a phone and the form was cut off. */
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             padding: 24px;
@@ -97,7 +100,9 @@
             z-index: 2;
             width: 100%;
             max-width: 420px;
-            min-width: 320px;
+            /* QA2-017: was 320px, wider than the room left on a 320 px phone (320 minus the page padding),
+               which pushed the card and the theme switch past the screen edge. */
+            min-width: 0;
             padding: 35px;
         }
 
@@ -168,9 +173,9 @@
 </head>
 <body>
 
-<div class="login-card">
+<main class="login-card">
     <div class="brand">
-        <img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife">
+        <img src="img/brand/logo-128.png" alt="CopyMyLife">
         <span>CopyMyLife</span>
     </div>
     <h1>Admin Portal</h1>
@@ -189,7 +194,7 @@
     </form>
 
     <div id="error"></div>
-</div>
+</main>
 
 <script>
     const form = document.getElementById("loginForm");

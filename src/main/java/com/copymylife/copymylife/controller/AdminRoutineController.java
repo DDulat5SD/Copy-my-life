@@ -1,6 +1,7 @@
 
 package com.copymylife.copymylife.controller;
 
+import com.copymylife.copymylife.service.RewardService;
 import com.copymylife.copymylife.dto.RoutineHabitResponse;
 import com.copymylife.copymylife.model.Habit;
 import com.copymylife.copymylife.model.Routine;
@@ -29,6 +30,7 @@ public class AdminRoutineController {
     private final HabitCompletionRepository habitCompletionRepository;
     private final RoutineCompletionRepository routineCompletionRepository;
     private final AdminContentService adminContentService;
+    private final RewardService rewardService;
 
     public AdminRoutineController(
             RoutineRepository routineRepository,
@@ -36,7 +38,8 @@ public class AdminRoutineController {
             HabitRepository habitRepository,
             HabitCompletionRepository habitCompletionRepository,
             RoutineCompletionRepository routineCompletionRepository,
-            AdminContentService adminContentService
+            AdminContentService adminContentService,
+            RewardService rewardService
     ) {
         this.routineRepository = routineRepository;
         this.routineHabitRepository = routineHabitRepository;
@@ -44,6 +47,7 @@ public class AdminRoutineController {
         this.habitCompletionRepository = habitCompletionRepository;
         this.routineCompletionRepository = routineCompletionRepository;
         this.adminContentService = adminContentService;
+        this.rewardService = rewardService;
     }
 
     public record AdminRoutineResponse(
@@ -267,6 +271,9 @@ public class AdminRoutineController {
     ) {
         Routine routine = getRoutine(routineId);
         ensureNotRunning(routine);
+        // Rewards: the owner's days that are over are settled with the schedule as it is,
+        // before an administrator changes it (the owner's own requests do this themselves).
+        rewardService.settleBeforeChange(routine.getUser().getEmail());
 
         Habit habit = habitRepository
                 .findByIdAndUserId(habitId, routine.getUser().getId())
@@ -286,6 +293,9 @@ public class AdminRoutineController {
     ) {
         Routine routine = getRoutine(routineId);
         ensureNotRunning(routine);
+        // Rewards: the owner's days that are over are settled with the schedule as it is,
+        // before an administrator changes it (the owner's own requests do this themselves).
+        rewardService.settleBeforeChange(routine.getUser().getEmail());
 
         if (request == null ||
                 request.title() == null ||
@@ -326,6 +336,9 @@ public class AdminRoutineController {
     ) {
         Routine routine = getRoutine(routineId);
         ensureNotRunning(routine);
+        // Rewards: the owner's days that are over are settled with the schedule as it is,
+        // before an administrator changes it (the owner's own requests do this themselves).
+        rewardService.settleBeforeChange(routine.getUser().getEmail());
 
         RoutineHabit link = routineHabitRepository
                 .findByIdAndRoutineIdAndRemovedAtIsNull(routineHabitId, routineId)
@@ -399,6 +412,9 @@ public class AdminRoutineController {
     ) {
         Routine routine = getRoutine(routineId);
         ensureNotRunning(routine);
+        // Rewards: the owner's days that are over are settled with the schedule as it is,
+        // before an administrator changes it (the owner's own requests do this themselves).
+        rewardService.settleBeforeChange(routine.getUser().getEmail());
 
         routine.setDeleted(true);
         routineRepository.save(routine);

@@ -51,6 +51,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.timeout;
 import static org.mockito.ArgumentMatchers.anyString;
 
 @EnabledIfEnvironmentVariable(
@@ -279,7 +280,8 @@ class AuthProfilePrivacyRegressionTest {
         assertEquals(200, known.status());
         assertEquals(200, unknown.status(), unknown.body());
         assertEquals(known.body(), unknown.body());
-        verify(emailService).sendPasswordResetEmail(eq(account.email()), anyString());
+        // BUG-009: the email goes out in the background, after the answer.
+        verify(emailService, timeout(5000)).sendPasswordResetEmail(eq(account.email()), anyString());
     }
 
     // ---- US-03: personal profile ----
@@ -400,7 +402,9 @@ class AuthProfilePrivacyRegressionTest {
         Reply taken = put("/users/" + second.id(), second.token(), Map.of("name", "Second", "email", first.email().toUpperCase()));
         Reply duplicate = post("/auth/register", null, Map.of("name", "Copycat", "email", first.email().toUpperCase(), "password", PASSWORD));
 
-        assertEquals(409, taken.status(), taken.body());
+        // SEC-03: a new email needs the current password first, so the change is refused before
+        // anything is said about the address; the account keeps its own email either way.
+        assertEquals(400, taken.status(), taken.body());
         assertEquals(409, duplicate.status());
         assertEquals(second.email(), jdbc.queryForObject("select email from users where id = ?", String.class, second.id()));
     }
@@ -517,7 +521,8 @@ class AuthProfilePrivacyRegressionTest {
             assertEquals(404, post("/routine-ratings/" + routine, outsider.token(), Map.of("value", 5)).status());
             assertEquals(404, post("/routine-comments/" + routine, outsider.token(), Map.of("text", "hi")).status());
             assertEquals(404, get("/routine-comments/routine/" + routine, outsider.token()).status());
-            assertEquals(400, post("/routine-runs/" + routine + "/start", outsider.token(), null).status());
+            // BUG-017: someone else's routine is "not found" here too (it was a 400 before).
+            assertEquals(404, post("/routine-runs/" + routine + "/start", outsider.token(), null).status());
             assertFalse(get("/users/" + owner.id() + "/routines/public", outsider.token()).body().contains("Secret plan"));
         }
         assertFalse(get("/routines/public", null).body().contains("Secret plan"));
@@ -712,7 +717,7 @@ class AuthProfilePrivacyRegressionTest {
         clearInvocations(emailService);
         assertEquals(200, post("/auth/forgot-password", null, Map.of("email", email)).status());
         ArgumentCaptor<String> token = ArgumentCaptor.forClass(String.class);
-        verify(emailService, atLeastOnce()).sendPasswordResetEmail(eq(email), token.capture());
+        verify(emailService, timeout(5000).atLeastOnce()).sendPasswordResetEmail(eq(email), token.capture());
         return token.getValue();
     }
 

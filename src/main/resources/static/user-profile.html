@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A member's public profile on CopyMyLife, with their public routines.">
     <title>User Profile — CopyMyLife</title>
     <script src="safe-dom.js"></script>
+    <script src="user-cosmetics.js"></script>
     <script src="session.js"></script>
     <script defer src="reminders.js"></script>
+    <script defer src="rewards-notices.js"></script>
     <script src="todo-lists.js"></script>
     <script src="posts.js"></script>
     <script src="report-dialog.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="user-profile.css">
     <link rel="stylesheet" href="my-content.css">
+    <link rel="stylesheet" href="site-header.css">
     <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="user-cosmetics.css">
     <link rel="stylesheet" href="theme.css">
     <link rel="stylesheet" href="report-dialog.css">
 </head>
@@ -26,7 +32,7 @@
 
     <a href="main.html" class="topbar-left">
         <div class="logo-icon">
-            <img src="https://i.ibb.co/chRY80xC/image.png" alt="CopyMyLife logo">
+            <img src="img/brand/logo-128.png" alt="CopyMyLife logo">
         </div>
 
         <span class="logo-text">
@@ -38,6 +44,7 @@
         <a href="main.html">Home</a>
         <a href="Explore.html">Explore</a>
         <a href="top-routines.html">Top Routines</a>
+        <a href="community.html">Posts</a>
     </nav>
 
     <div class="topbar-user-wrap">
@@ -631,8 +638,9 @@
                     <div class="public-routine-footer">
 
                         <span class="public-routine-rating">
-                            ★ ${Number(routine.averageRating || 0).toFixed(1)}
-                            (${routine.ratingCount || 0})
+                            ${Number(routine.ratingCount || 0) > 0
+                                ? `★ ${Number(routine.averageRating || 0).toFixed(1)} (${Number(routine.ratingCount)})`
+                                : "No ratings yet"}
                         </span>
 
                         <a
@@ -788,8 +796,10 @@
         document.getElementById("reportUserBtn").hidden =
             followBtn.hidden;
 
-        userProfileName.textContent =
-            profile.name || "User";
+        // Rewards 1.0: the cosmetics this member equipped, as the server reports them.
+        CopyMyLifeCosmetics.setName(userProfileName, profile.name || "User", profile.cosmetics);
+        CopyMyLifeCosmetics.setFrame(document.querySelector(".profile-avatar-large"), profile.cosmetics);
+        CopyMyLifeCosmetics.setBackground(document.querySelector(".user-profile-card"), profile.cosmetics);
 
         userProfileUsername.textContent =
             profile.username
@@ -1180,7 +1190,7 @@
 
     function postDate(value) {
         const date = new Date(value);
-        return isNaN(date) ? "" : date.toLocaleDateString(undefined, {year: "numeric", month: "short", day: "numeric"});
+        return isNaN(date) ? "" : date.toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"});
     }
 
     function renderPublicPosts(posts) {

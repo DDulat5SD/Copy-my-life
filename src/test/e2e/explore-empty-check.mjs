@@ -248,7 +248,7 @@ try {
     const more = await open(client);
     await more.evaluate(search("jordan"));
     results.onlyMore = await more.evaluate(EXPLORE);
-    await more.evaluate(click("#viewAllBtn"));
+    // BUG-004: a search lists every match at once; nothing waits behind View all.
     results.onlyMoreOpen = await more.evaluate(EXPLORE);
     await more.close();
 

@@ -49,7 +49,9 @@ public class SemanticSearchClient {
         this.similarUri = URI.create(baseUrl.replaceAll("/+$", "") + "/similar");
         this.token = token;
         this.timeout = Duration.ofSeconds(timeoutSeconds);
+        // I-07: the AI service speaks HTTP/1.1; the default HTTP/2 upgrade only produced warnings there.
         this.httpClient = HttpClient.newBuilder()
+                .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(Math.min(timeoutSeconds, 3)))
                 .build();
     }

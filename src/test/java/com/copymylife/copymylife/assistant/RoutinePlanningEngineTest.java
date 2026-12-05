@@ -241,4 +241,37 @@ class RoutinePlanningEngineTest {
                 new PreferenceInput(null, null, null, null, null, null, null, null, null, null, null, null, "SOMETIMES", null)));
         assertThrows(IllegalArgumentException.class, () -> Clock.parse("25:00", "Wake-up time"));
     }
+
+    private static PreferenceInput day(String wake, String sleep, String from, String to) {
+        return new PreferenceInput(t(wake), t(sleep), from == null ? null : t(from), to == null ? null : t(to),
+                null, null, null, null, null, null, null, null, null, null);
+    }
+
+    @Test
+    void availableHoursMayCrossMidnight() {
+        ResolvedPreferences resolved = PersonalizationEngine.resolve(day("10:00", "01:00", "17:00", "00:30"), null, null);
+        assertEquals(t("17:00"), resolved.from());
+        assertEquals(Clock.DAY + 30, resolved.to());
+        assertEquals(Clock.DAY + 60, resolved.dayEnd());
+    }
+
+    @Test
+    void availableHoursOutsideTheDaySayWhichFieldToCorrect() {
+        // The reported day: the message names the wrong field and where each value came from
+        // instead of only refusing.
+        IllegalArgumentException before = assertThrows(IllegalArgumentException.class, () -> PersonalizationEngine.resolve(
+                null, day("11:00", "01:00", "17:00", "12:00"), null));
+        assertTrue(before.getMessage().startsWith("Available hours must lie between your wake-up (11:00) and sleep time (01:00)"), before.getMessage());
+        assertTrue(before.getMessage().contains("Available until 12:00 (your saved preference) is not after Available from 17:00 (your saved preference)"),
+                before.getMessage());
+        assertTrue(before.getMessage().contains("For midnight, use 00:00."), before.getMessage());
+
+        IllegalArgumentException late = assertThrows(IllegalArgumentException.class, () -> PersonalizationEngine.resolve(
+                day("10:00", "01:00", "17:00", "02:00"), null, null));
+        assertTrue(late.getMessage().contains("Available until 02:00 (set for this plan) is after your sleep time"), late.getMessage());
+
+        IllegalArgumentException early = assertThrows(IllegalArgumentException.class, () -> PersonalizationEngine.resolve(
+                day("10:00", "01:00", "09:00", null), null, null));
+        assertTrue(early.getMessage().contains("Available from 09:00 (set for this plan) is outside that time"), early.getMessage());
+    }
 }

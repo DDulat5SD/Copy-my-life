@@ -746,12 +746,16 @@ class RoutineLeaderboardRegressionTest {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("title", name);
         fields.put("description", "Ranked " + m);
-        fields.put("category", category);
+        // A new routine's category comes from the list (I-03); this class's own categories keep
+        // its routines apart, so they are stored directly, like a routine from before that rule.
+        fields.put("category", "Morning");
         fields.put("durationMinutes", "120");
         fields.put("isPublic", String.valueOf(isPublic));
         Reply reply = form("POST", "/routines", account, fields);
         assertEquals(200, reply.status(), reply.body());
-        return json.readTree(reply.body()).path("id").asLong();
+        long id = json.readTree(reply.body()).path("id").asLong();
+        jdbc.update("update routines set category = ? where id = ?", category, id);
+        return id;
     }
 
     // A public routine by the author with one activity at each start time ("" for none), and one like.

@@ -573,12 +573,13 @@ class DailyHabitTrackingRegressionTest {
             String before = runSnapshot(runIdOf(plan));
             String base = "/routine-runs/" + plan.routine();
 
-            assertEquals(400, post(base + "/start", stranger, null).status());
-            assertEquals(400, post(base + "/stop", stranger, null).status());
-            assertEquals(400, get(base, stranger).status());
+            // BUG-017: someone else's routine is "not found" (404), the same for public and private ones.
+            assertEquals(404, post(base + "/start", stranger, null).status());
+            assertEquals(404, post(base + "/stop", stranger, null).status());
+            assertEquals(404, get(base, stranger).status());
             for (String action : List.of("start", "skip", "postpone", "complete")) {
                 Reply reply = post(base + "/routine-habits/" + plan.steps().get(0) + "/" + action, stranger, null);
-                assertEquals(400, reply.status(), action);
+                assertEquals(404, reply.status(), action);
                 assertEquals("Routine not found", message(reply));
             }
             assertEquals(before, runSnapshot(runIdOf(plan)));
@@ -1128,7 +1129,7 @@ class DailyHabitTrackingRegressionTest {
         Map<String, String> fields = new LinkedHashMap<>();
         fields.put("title", category + " tracking");
         fields.put("description", "Daily tracking check");
-        fields.put("category", category);
+        fields.put("category", "Halloween".equals(category) ? "Morning" : category);
         fields.put("durationMinutes", String.valueOf(minutes));
         fields.put("isPublic", String.valueOf(isPublic));
 
@@ -1144,7 +1145,11 @@ class DailyHabitTrackingRegressionTest {
                 .POST(HttpRequest.BodyPublishers.ofString(body.toString(), StandardCharsets.UTF_8))
                 .build(), HttpResponse.BodyHandlers.ofString());
         assertEquals(200, response.statusCode(), response.body());
-        return json.readTree(response.body()).path("id").asLong();
+        long id = json.readTree(response.body()).path("id").asLong();
+        if ("Halloween".equals(category)) {
+            jdbc.update("update routines set category = ? where id = ?", category, id);
+        }
+        return id;
     }
 
     private void habit(Account owner, long routine, String title, int minutes) throws Exception {

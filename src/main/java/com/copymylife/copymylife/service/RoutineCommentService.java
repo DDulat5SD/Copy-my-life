@@ -1,10 +1,12 @@
 package com.copymylife.copymylife.service;
 
+import com.copymylife.copymylife.dto.CommentLikeResponse;
 import com.copymylife.copymylife.dto.CommentResponse;
 import com.copymylife.copymylife.dto.RoutineResponse;
 import com.copymylife.copymylife.model.Routine;
 import com.copymylife.copymylife.model.RoutineComment;
 import com.copymylife.copymylife.model.User;
+import com.copymylife.copymylife.repository.RoutineCommentLikeRepository;
 import com.copymylife.copymylife.repository.RoutineCommentRepository;
 import com.copymylife.copymylife.repository.RoutineRepository;
 import com.copymylife.copymylife.repository.UserRepository;
@@ -14,9 +16,12 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class RoutineCommentService {
@@ -28,17 +33,23 @@ public class RoutineCommentService {
     private final RoutineRepository routineRepository;
     private final UserRepository userRepository;
     private final RoutineAccessService routineAccessService;
+    private final RoutineCommentLikeRepository routineCommentLikeRepository;
+    private final CosmeticsService cosmeticsService;
 
     public RoutineCommentService(
             RoutineCommentRepository routineCommentRepository,
             RoutineRepository routineRepository,
             UserRepository userRepository,
-            RoutineAccessService routineAccessService
+            RoutineAccessService routineAccessService,
+            RoutineCommentLikeRepository routineCommentLikeRepository,
+            CosmeticsService cosmeticsService
     ) {
         this.routineCommentRepository = routineCommentRepository;
         this.routineRepository = routineRepository;
         this.userRepository = userRepository;
         this.routineAccessService = routineAccessService;
+        this.routineCommentLikeRepository = routineCommentLikeRepository;
+        this.cosmeticsService = cosmeticsService;
     }
 
     public CommentResponse addComment(
@@ -120,7 +131,9 @@ public class RoutineCommentService {
                         comment
                 );
 
-        return toCommentResponse(saved);
+        CommentResponse response = toCommentResponse(saved, 0, false);
+        response.setCosmetics(cosmeticsService.forUser(response.getUserId()));
+        return response;
     }
 
 
@@ -140,6 +153,14 @@ public class RoutineCommentService {
                 .map(comment -> comment.getParentComment().getId())
                 .collect(java.util.stream.Collectors.toSet());
 
+        // Likes of every comment, and the viewer's own, in two queries for the whole routine.
+        Map<Long, Long> likes = new HashMap<>();
+        for (Object[] row : routineCommentLikeRepository.countsOfRoutine(routineId)) {
+            likes.put((Long) row[0], (Long) row[1]);
+        }
+        Set<Long> liked = user == null ? Set.of()
+                : new HashSet<>(routineCommentLikeRepository.likedInRoutine(routineId, user.getId()));
+
         List<CommentResponse> responses = new ArrayList<>();
 
         for (RoutineComment comment : comments) {
@@ -150,8 +171,11 @@ public class RoutineCommentService {
                 }
             }
 
-            responses.add(toCommentResponse(comment));
+            responses.add(toCommentResponse(comment, likes.getOrDefault(comment.getId(), 0L), liked.contains(comment.getId())));
         }
+
+        // Removed comments have no author, and so no cosmetics.
+        cosmeticsService.attach(responses, CommentResponse::getUserId, CommentResponse::setCosmetics);
 
         return responses;
     }
@@ -231,12 +255,61 @@ public class RoutineCommentService {
 
 
 
+    // Liking a comment: whoever may see its routine may like it, but not a removed comment.
+    // Both calls are safe to repeat; the answer is what is stored.
+    @Transactional
+    public CommentLikeResponse likeComment(String email, Long commentId) {
+        User user = requireUser(email);
+        RoutineComment comment = likeable(user, commentId);
+
+        routineCommentLikeRepository.likeOnce(comment.getId(), user.getId());
+
+        return likes(comment, user);
+    }
+
+    @Transactional
+    public CommentLikeResponse unlikeComment(String email, Long commentId) {
+        User user = requireUser(email);
+        RoutineComment comment = likeable(user, commentId);
+
+        routineCommentLikeRepository.unlike(comment.getId(), user.getId());
+
+        return likes(comment, user);
+    }
+
+    private User requireUser(String email) {
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not found"));
+    }
+
+    // A comment under a routine the user may not see answers like a missing one.
+    private RoutineComment likeable(User user, Long commentId) {
+        RoutineComment comment = routineCommentRepository.findById(commentId)
+                .filter(found -> !found.isDeleted())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Comment not found"));
+
+        routineAccessService.requireViewableRoutine(comment.getRoutine().getId(), user);
+        return comment;
+    }
+
+    private CommentLikeResponse likes(RoutineComment comment, User user) {
+        return new CommentLikeResponse(
+                comment.getId(),
+                routineCommentLikeRepository.countByCommentId(comment.getId()),
+                routineCommentLikeRepository.existsByCommentIdAndUserId(comment.getId(), user.getId())
+        );
+    }
+
     private CommentResponse toCommentResponse(
-            RoutineComment comment
+            RoutineComment comment,
+            long likeCount,
+            boolean likedByMe
     ) {
         CommentResponse response = new CommentResponse();
 
         response.setId(comment.getId());
+        response.setLikeCount(likeCount);
+        response.setLikedByMe(likedByMe);
 
         if (comment.getParentComment() != null) {
             response.setParentId(

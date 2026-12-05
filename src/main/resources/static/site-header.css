@@ -1,0 +1,139 @@
+/* One navbar on every page. The header of main.html and site-header.js (main.css) is the
+   reference; pages that draw their own (.topbar on profile, routine, routine run and public
+   profile pages) or style it in their own stylesheet take its sizes here, so the logo, links and
+   account button keep the same place from page to page. Sizes and spacing only: every page and
+   theme keeps its own colours. Linked after the page's stylesheet and before mobile.css; phones
+   and tablets (800 px and narrower) keep mobile.css's hamburger header. */
+
+/* The scrollbar's room is kept on every page, scrolling or not, so nothing moves sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The logo's typeface at every width; mobile.css sets its size on small screens. */
+html body header.header .logo-text,
+html body header.topbar .logo-text {
+  font-family: "Manrope", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 801px) {
+  html body header.header,
+  html body header.topbar {
+    box-sizing: border-box;
+    min-height: 0;
+    height: auto;
+    padding: 16px 40px;
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.5;
+  }
+
+  html body header.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  html body header.header > .container.header-inner {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Logo */
+  html body header.header .logo,
+  html body header.topbar .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  html body header.header .logo-icon,
+  html body header.topbar .logo-icon {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  html body header.header .logo-text,
+  html body header.topbar .logo-text {
+    font-size: 26px;
+    line-height: 1.5;
+  }
+
+  /* Links: 20 px apart, and 20 px before the account button as in the shared header's nav. */
+  html body header.header .nav,
+  html body header.topbar .topbar-nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  html body header.topbar .topbar-nav {
+    margin-left: auto;
+    margin-right: 20px;
+  }
+
+  html body header.header .nav > a,
+  html body header.topbar .topbar-nav > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  html body header.header .nav > a.nav-link-active,
+  html body header.topbar .topbar-nav > a.active {
+    font-weight: 600;
+  }
+
+  /* Account button */
+  html body header.header .user-trigger,
+  html body header.topbar .topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  /* BUG-002: a visitor's page hides the account button; the rule above must not show it again. */
+  html body header.header .user-trigger[hidden],
+  html body header.topbar .topbar-user[hidden],
+  html body header.topbar .topbar-user-wrap[hidden],
+  html body header .profile-primary-btn[hidden] {
+    display: none;
+  }
+
+  html body header.header .user-trigger .user-avatar,
+  html body header.topbar .topbar-user :is(.user-avatar, .header-avatar) {
+    flex: none;
+    width: 36px;
+    height: 36px;
+  }
+
+  html body header.header .user-trigger .user-name,
+  html body header.topbar .topbar-user :is(.user-name, #headerUserName) {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  html body header.header .user-trigger .chevron,
+  html body header.topbar .topbar-user .chevron {
+    flex: none;
+    width: 16px;
+    height: 16px;
+  }
+}

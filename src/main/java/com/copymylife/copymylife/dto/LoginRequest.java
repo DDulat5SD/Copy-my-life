@@ -1,12 +1,11 @@
 package com.copymylife.copymylife.dto;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class LoginRequest {
 
+    // Not checked as an address here: the sign-in simply finds no account for a malformed one.
     @NotBlank
-    @Email
     private String email;
 
     @NotBlank

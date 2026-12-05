@@ -42,6 +42,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.timeout;
 
 // A JWT must have exactly one spelling. With an HS256 or HS512 key the last character of
 // the signature carries bits that Base64URL decoding throws away, so several strings decode
@@ -421,7 +422,7 @@ class JwtTokenIntegrityRegressionTest {
         clearInvocations(emailService);
         assertEquals(200, post("/auth/forgot-password", null, Map.of("email", email)).status());
         ArgumentCaptor<String> token = ArgumentCaptor.forClass(String.class);
-        verify(emailService, atLeastOnce()).sendPasswordResetEmail(eq(email), token.capture());
+        verify(emailService, timeout(5000).atLeastOnce()).sendPasswordResetEmail(eq(email), token.capture());
         return token.getValue();
     }
 

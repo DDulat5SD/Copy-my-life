@@ -205,11 +205,12 @@ class ExplorePublicRoutinesRegressionTest {
     }
 
     @Test
-    void browserPointsToViewAllWhenOnlyMoreRoutinesMatch() {
+    void browserShowsAMatchBehindViewAllAtOnce() {
+        // BUG-004 (audit 2026-11-29): a search no longer hides matches behind View all, so a
+        // routine that is not featured is listed straight away, with no "No featured routines" note.
         JsonNode view = page("onlyMore");
-        assertTrue(view.path("emptyVisible").asBoolean(), view.toString());
-        assertEquals("No featured routines match", view.path("emptyTitle").asString());
-        assertEquals("Open View all to see more results.", view.path("emptyText").asString());
+        assertFalse(view.path("emptyVisible").asBoolean(), view.toString());
+        assertTrue(view.path("viewAllCards").toString().contains("Michael Jordan"), view.toString());
         assertTrue(view.path("viewAllButton").asBoolean(), view.toString());
 
         JsonNode open = page("onlyMoreOpen");

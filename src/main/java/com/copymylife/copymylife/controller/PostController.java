@@ -2,6 +2,7 @@ package com.copymylife.copymylife.controller;
 
 import com.copymylife.copymylife.dto.CommentRequest;
 import com.copymylife.copymylife.dto.PostCommentResponse;
+import com.copymylife.copymylife.dto.PostFeedResponse;
 import com.copymylife.copymylife.dto.PostLikeResponse;
 import com.copymylife.copymylife.dto.PostResponse;
 import com.copymylife.copymylife.service.FileUploadService;
@@ -36,6 +37,17 @@ public class PostController {
     @GetMapping("/posts")
     public ResponseEntity<List<PostResponse>> getMine(Authentication authentication) {
         return ResponseEntity.ok(postService.getMine(authentication.getName()));
+    }
+
+    // The community feed (community.html): sort is latest, popular or following.
+    @GetMapping("/posts/feed")
+    public ResponseEntity<PostFeedResponse> feed(
+            @RequestParam(defaultValue = "latest") String sort,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(postService.getFeed(authentication.getName(), sort, page, size));
     }
 
     @GetMapping("/users/{userId}/posts")

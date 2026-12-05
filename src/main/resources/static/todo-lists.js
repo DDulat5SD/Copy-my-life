@@ -199,6 +199,22 @@
       render();
     }
 
+    // BUG-006: a form waits for its answer before it can be sent again (no double lists or tasks).
+    const busyForms = new WeakSet();
+
+    async function runFrom(form, action) {
+      if (busyForms.has(form)) return;
+      busyForms.add(form);
+      const buttons = [...form.querySelectorAll("button")];
+      buttons.forEach((button) => { button.disabled = true; });
+      try {
+        await run(action);
+      } finally {
+        busyForms.delete(form);
+        buttons.forEach((button) => { button.disabled = false; });
+      }
+    }
+
     // An empty field is explained right under it, never in a browser bubble.
     function fieldError(formElement, text) {
       const input = formElement.querySelector(".mc-input, .mc-textarea");
@@ -225,7 +241,7 @@
     $("newListForm").addEventListener("submit", (event) => {
       event.preventDefault();
       if (!fieldError(event.target, $("newListTitle").value.trim() ? "" : "Give the list a title.")) return;
-      run(async () => {
+      runFrom(event.target, async () => {
         const created = await request("/todo-lists", {
           method: "POST",
           body: {title: $("newListTitle").value, isPublic: $("newListPublic").checked}
@@ -248,9 +264,9 @@
       }
 
       if (event.target.classList.contains("add-task-form")) {
-        run(async () => replace(await request("/todo-lists/" + id + "/tasks", {method: "POST", body: {text: input.value}})));
+        runFrom(event.target, async () => replace(await request("/todo-lists/" + id + "/tasks", {method: "POST", body: {text: input.value}})));
       } else if (event.target.classList.contains("rename-form")) {
-        run(async () => {
+        runFrom(event.target, async () => {
           replace(await request("/todo-lists/" + id, {method: "PUT", body: {title: input.value}}));
           renamingId = null;
         });

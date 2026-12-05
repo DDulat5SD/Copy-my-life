@@ -1,0 +1,225 @@
+/* Admin Rewards Management (admin-rewards.html). Built on admin.css (cards, stats, fields, tables,
+   tags, actions); colours come from the admin theme variables where admin-theme.css sets them
+   (Autumn), with the Original colours as fallbacks. */
+
+.ar-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.ar-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.ar-tab {
+    border: 1px solid var(--admin-border, #dce2ed);
+    background: var(--admin-surface, #fff);
+    color: var(--admin-text, #171b4d);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ar-tab[aria-selected="true"] {
+    background: var(--admin-primary, #4457e8);
+    border-color: var(--admin-primary, #4457e8);
+    color: #fff;
+}
+
+.ar-tab:focus-visible,
+.ar-pager button:focus-visible {
+    outline: 3px solid var(--admin-soft, #dce4ff);
+    outline-offset: 2px;
+}
+
+.ar-panel[hidden] { display: none; }
+
+.ar-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.ar-stats .stat-number { font-size: 28px; overflow-wrap: anywhere; }
+
+.ar-chart {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.ar-chart .ar-bar-earned { fill: var(--admin-primary, #4457e8); }
+.ar-chart .ar-bar-spent { fill: var(--admin-red, #df5b62); }
+.ar-chart .ar-axis { stroke: var(--admin-border, #e2e8f2); }
+.ar-chart text { fill: var(--admin-muted, #6b7280); font-size: 11px; }
+
+.ar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--admin-muted, #6b7280);
+    margin-top: 8px;
+}
+
+.ar-legend span::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    margin-right: 6px;
+    background: var(--admin-primary, #4457e8);
+}
+
+.ar-legend .ar-legend-spent::before { background: var(--admin-red, #df5b62); }
+
+.ar-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.ar-filters label,
+.ar-form label {
+    display: grid;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--admin-muted, #5d6880);
+}
+
+.ar-filters .field,
+.ar-form .field { width: 100%; box-sizing: border-box; }
+
+.ar-search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.ar-search .field { flex: 1 1 220px; }
+
+.ar-pager {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.ar-member-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ar-member-head h2 { margin: 0 0 4px; overflow-wrap: anywhere; }
+
+.ar-member-head p { margin: 0; overflow-wrap: anywhere; }
+
+.ar-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ar-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.ar-items li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border: 1px solid var(--admin-border, #edf0f5);
+    border-radius: 10px;
+}
+
+.ar-plus { color: #178258; font-weight: 700; white-space: nowrap; }
+.ar-minus { color: #c83149; font-weight: 700; white-space: nowrap; }
+
+.ar-reason { max-width: 280px; overflow-wrap: anywhere; }
+
+.ar-note {
+    font-size: 13px;
+    color: var(--admin-muted, #6b7280);
+    margin: 8px 0 0;
+}
+
+.ar-off {
+    border-left: 4px solid var(--admin-primary, #4457e8);
+}
+
+/* The grant, gift and correction dialog (same backdrop as admin.js's dialogs). */
+.ar-form {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+    width: 100%;
+}
+
+.ar-form .ar-check {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-weight: 600;
+}
+
+.ar-summary {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 14px;
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+}
+
+.ar-summary dt { color: var(--admin-muted, #6b7280); }
+.ar-summary dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+
+.ar-dialog-error {
+    color: #c83149;
+    font-size: 14px;
+    margin: 0;
+    min-height: 1em;
+}
+
+@media (max-width: 1050px) {
+    .ar-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+    .ar-stats { grid-template-columns: 1fr; }
+    .ar-tab { flex: 1 1 calc(50% - 8px); }
+    .ar-pager { justify-content: space-between; }
+}
+
+/* Rewards 2.0: the shop catalog on the overview, collapsed until opened. */
+.ar-catalog summary {
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+.ar-catalog summary h2 {
+    display: inline;
+}
+
+.ar-catalog h3 {
+    margin: 16px 0 8px;
+    font-size: 14px;
+}

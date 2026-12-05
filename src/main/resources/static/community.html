@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>try{var d=document.documentElement,t=localStorage.getItem("copymylife-theme"),k=localStorage.getItem("token"),l,p;if(t==="autumn"||t==="dark")d.setAttribute("data-theme",t);p=(localStorage.getItem("copymylife-premium")||"").split(":");if(k&&/^(aurora|ocean|sakura|cyberpunk|nebula)$/.test(p[0])&&p[1]===k.slice(-32)){d.setAttribute("data-aurora-pending","");window.CopyMyLifeAuroraCheck=fetch("/rewards/inventory",{cache:"no-store",headers:{Authorization:"Bearer "+k}}).then(function(r){return r.ok?r.json():null},function(){return null});l=document.createElement("link");l.rel="stylesheet";l.href=p[0]+".css";l.id="cml-theme-"+p[0];document.head.appendChild(l);setTimeout(function(){d.removeAttribute("data-aurora-pending")},2500)}}catch(e){}</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Community posts on CopyMyLife: routines tried, habits kept and progress shared by members.">
+
+    <title>Community Posts — CopyMyLife</title>
+    <script src="safe-dom.js"></script>
+    <script src="user-cosmetics.js"></script>
+    <script src="session.js"></script>
+    <script defer src="reminders.js"></script>
+    <script defer src="rewards-notices.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="my-content.css">
+    <link rel="stylesheet" href="community.css">
+    <link rel="stylesheet" href="site-header.css">
+    <link rel="stylesheet" href="mobile.css">
+    <link rel="stylesheet" href="user-cosmetics.css">
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="report-dialog.css">
+</head>
+
+<body data-mobile-page="community">
+
+<header class="header" data-site-header></header>
+<script src="site-header.js"></script>
+
+<main class="mc-page cp-page">
+    <section class="cp-hero">
+        <div class="cp-hero__text">
+            <h1>Community Posts</h1>
+            <p>Discover routines, share progress, and get inspired by the CopyMyLife community.</p>
+        </div>
+        <!-- The existing composer: the Posts section of the member's own profile. -->
+        <a class="cp-btn cp-btn--primary cp-create" href="profile.html#posts">
+            <span aria-hidden="true">+</span> Create Post
+        </a>
+    </section>
+
+    <div class="cp-layout">
+        <div class="cp-main">
+            <div class="cp-filters" role="group" aria-label="Show posts">
+                <button type="button" class="cp-filter" data-sort="latest" aria-pressed="true">Latest</button>
+                <button type="button" class="cp-filter" data-sort="popular" aria-pressed="false">Popular</button>
+                <button type="button" class="cp-filter" data-sort="following" aria-pressed="false">Following</button>
+            </div>
+            <p class="cp-filter-note" id="filterNote"></p>
+
+            <div class="cp-feed" id="communityFeed"></div>
+        </div>
+
+        <aside class="cp-side" aria-label="Community">
+            <section class="cp-widget">
+                <h2>Community highlights</h2>
+                <p class="cp-widget__note">The most liked and discussed public posts.</p>
+                <ol class="cp-rank" id="highlights"></ol>
+                <p class="cp-widget__status" id="highlightsStatus" role="status">Loading…</p>
+            </section>
+
+            <section class="cp-widget">
+                <h2>Popular routines</h2>
+                <p class="cp-widget__note">Top routines of the last 30 days.</p>
+                <ol class="cp-rank" id="routines"></ol>
+                <p class="cp-widget__status" id="routinesStatus" role="status">Loading…</p>
+                <a class="cp-widget__more" href="top-routines.html">See all top routines</a>
+            </section>
+
+            <section class="cp-widget">
+                <h2>Posting tips</h2>
+                <ul class="cp-tips">
+                    <li>Posts start private. Tick <strong>Public</strong> when you create one, or use
+                        <strong>Make public</strong> later, to show it here.</li>
+                    <li>Share what worked: a routine you tried, a habit you kept, or a photo of your progress.</li>
+                    <li>Be kind in comments. Use <strong>Report</strong> for spam, harassment or harmful content:
+                        reports go only to the moderators, never to the author.</li>
+                </ul>
+            </section>
+        </aside>
+    </div>
+</main>
+
+<script src="posts.js"></script>
+<script src="report-dialog.js"></script>
+<script src="community.js"></script>
+<script defer src="mobile.js"></script>
+<script src="theme.js"></script>
+</body>
+</html>

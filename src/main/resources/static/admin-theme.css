@@ -490,3 +490,11 @@ html[data-admin-theme="autumn"] .summary-card strong {
     color: #35251D !important;
 }
 
+/* D-09: on a phone the theme switch no longer floats over the page; it sits at the end of it. */
+@media (max-width: 600px) {
+    #adminThemeSwitcher {
+        position: static;
+        width: fit-content;
+        margin: 8px auto 24px;
+    }
+}

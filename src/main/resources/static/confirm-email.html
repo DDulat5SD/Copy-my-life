@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Confirm the new sign-in email of your CopyMyLife account.">
+  <title>Confirm your email — CopyMyLife</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="forgot-password.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body data-mobile-page="confirm-email">
+<main class="auth-card">
+  <section class="auth-form">
+    <a href="main.html" class="logo">
+      <img src="img/brand/logo-128.png" alt="CopyMyLife logo" class="logo-icon">
+      <span class="logo-text">CopyMyLife</span>
+    </a>
+
+    <div class="form-content">
+      <h1 class="title">Confirm your<br>new email</h1>
+      <p class="subtitle" id="confirmSubtitle">
+        Confirm that this is the new sign-in email of your CopyMyLife account.
+      </p>
+
+      <form class="form" id="confirmEmailForm" novalidate>
+        <button type="submit" class="btn-primary" id="confirmEmailButton">Confirm my new email</button>
+      </form>
+
+      <div id="confirmMessage" class="form-message" role="status" hidden></div>
+
+      <a href="login.html" class="back-link">Back to sign in</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  // SEC-03: the link from the confirmation email. Nothing changes until the button is pressed, so
+  // a mail scanner opening the link cannot confirm the change on its own.
+  (function () {
+    const token = new URLSearchParams(location.search).get("token") || "";
+    const form = document.getElementById("confirmEmailForm");
+    const button = document.getElementById("confirmEmailButton");
+    const message = document.getElementById("confirmMessage");
+
+    function show(kind, text) {
+      message.className = "form-message " + kind;
+      message.textContent = text;
+      message.hidden = false;
+    }
+
+    if (!token) {
+      form.hidden = true;
+      show("error", "This link is incomplete. Open the link from your email again, or ask for a new one from your profile.");
+      return;
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = "Confirming...";
+
+      try {
+        const response = await fetch("/auth/confirm-email-change", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({token: token})
+        });
+        const result = await response.json().catch(function () { return {}; });
+
+        if (response.ok) {
+          // Every session ended with the change; the next sign-in uses the new email.
+          try {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+          } catch (error) {
+          }
+          form.hidden = true;
+          show("success", result.message || "Your sign-in email was changed. Please sign in again with your new email.");
+          return;
+        }
+
+        show("error", result.message || "This link could not be used. Please try again.");
+      } catch (error) {
+        show("error", "Connection failed. Please check your internet and try again.");
+      }
+
+      button.disabled = false;
+      button.textContent = "Confirm my new email";
+    });
+  })();
+</script>
+</body>
+</html>

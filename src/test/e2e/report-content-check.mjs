@@ -344,23 +344,21 @@ async function routineChecks(client) {
     });
     await page.evaluate(`__t.close()`);
 
-    // A comment, from its ··· menu; the other menu items are still there.
-    await page.evaluate(`document.querySelector('.comment[data-id="${fx.comment}"] .comment__more').click()`);
+    // A comment, from its Flag action next to the time ("3 days ago · Add Friend · Flag", since
+    // b300673 replaced the ··· menu); the author's profile and Add Friend are still offered.
     results.menus.viewProfile = await page.evaluate(`(() => {
-        const menu = document.querySelector('.comment[data-id="${fx.comment}"] .comment-user-menu');
-        const button = menu.querySelector(".comment-view-profile");
-        return menu.classList.contains("open") && __t.visible(button) && Number(button.dataset.userId) === ${fx.authorId};
+        const link = document.querySelector('.comment[data-id="${fx.comment}"] .comment__author-link');
+        return __t.visible(link) && link.getAttribute("href") === "user-profile.html?id=${fx.authorId}";
     })()`);
     results.menus.addFriend = await page.evaluate(`__t.visible(document.querySelector('.comment[data-id="${fx.comment}"] .comment-add-friend'))`);
-    await page.evaluate(`document.querySelector('.comment[data-id="${fx.comment}"] .comment-report-user').click()`);
-    results.menus.menuClosed = await page.evaluate(`!document.querySelector('.comment[data-id="${fx.comment}"] .comment-user-menu').classList.contains("open")`);
+    await page.evaluate(`document.querySelector('.comment[data-id="${fx.comment}"] .comment-flag').click()`);
     await remember(page, "routineComment", "COMMENT", "reportedCommentId", fx.comment, "HARASSMENT", "Rude comment", "Report comment");
 
-    await page.evaluate(`document.querySelector('.comment[data-id="${fx.reply}"] .comment-report-user').click()`);
+    await page.evaluate(`document.querySelector('.comment[data-id="${fx.reply}"] .comment-flag').click()`);
     await remember(page, "routineReply", "COMMENT", "reportedCommentId", fx.reply, "OTHER", "A reply that " + fx.hostile, "Report comment");
 
     results.menus.ownCommentHasNoReport = await page.evaluate(
-        `!!document.querySelector('.comment[data-id="${fx.readerComment}"]') && !document.querySelector('.comment[data-id="${fx.readerComment}"] .comment-report-user')`);
+        `!!document.querySelector('.comment[data-id="${fx.readerComment}"]') && !document.querySelector('.comment[data-id="${fx.readerComment}"] .comment-flag')`);
     results.menus.likeStillWorks = await page.evaluate(`(async () => {
         const before = __t.text(document.getElementById("likesCount"));
         document.getElementById("likeBtn").click();

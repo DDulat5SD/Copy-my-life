@@ -18,6 +18,7 @@ import com.copymylife.copymylife.dto.ProfileUpdateRequest;
 import com.copymylife.copymylife.dto.UserSearchResponse;
 import com.copymylife.copymylife.dto.UserProfileResponse;
 import com.copymylife.copymylife.service.CreatorStatsService;
+import com.copymylife.copymylife.service.EmailChangeService;
 import com.copymylife.copymylife.service.FileUploadService;
 import com.copymylife.copymylife.service.FriendshipService;
 import com.copymylife.copymylife.dto.UserPublicRoutineResponse;
@@ -27,6 +28,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -39,15 +41,17 @@ public class UserController {
     private final UserFollowService userFollowService;
     private final FileUploadService fileUploadService;
     private final CreatorStatsService creatorStatsService;
+    private final EmailChangeService emailChangeService;
 
 
-    public UserController(UserService userService, FriendshipService friendshipService, RoutineService routineService, UserFollowService userFollowService, FileUploadService fileUploadService, CreatorStatsService creatorStatsService) {
+    public UserController(UserService userService, FriendshipService friendshipService, RoutineService routineService, UserFollowService userFollowService, FileUploadService fileUploadService, CreatorStatsService creatorStatsService, EmailChangeService emailChangeService) {
         this.userService = userService;
         this.friendshipService = friendshipService;
         this.routineService = routineService;
         this.userFollowService = userFollowService;
         this.fileUploadService = fileUploadService;
         this.creatorStatsService = creatorStatsService;
+        this.emailChangeService = emailChangeService;
     }
 
     @GetMapping
@@ -167,11 +171,8 @@ public class UserController {
 
         Optional<UserResponse> targetUser = userService.getUserById(id);
 
-        if (!targetUser.isPresent()) {
-            return ResponseEntity.notFound().build();
-        }
-
-        if (!targetUser.get().getEmail().equals(currentEmail)) {
+        // A missing account answers like someone else's, so account ids cannot be probed (SEC-04).
+        if (!targetUser.isPresent() || !targetUser.get().getEmail().equals(currentEmail)) {
             return ResponseEntity.status(403).build();
         }
 
@@ -179,22 +180,42 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponse> updateUser(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request, Authentication authentication){
+    public ResponseEntity<?> updateUser(@PathVariable Long id, @Valid @RequestBody UserUpdateRequest request, Authentication authentication){
         String currentEmail = authentication.getName();
         Optional<UserResponse> targetUser  =  userService.getUserById(id);
 
-        if (!targetUser.isPresent()){
-            return ResponseEntity.status(404).build();
-        } else if (!targetUser.get().getEmail().equals(currentEmail)) {
+        if (!targetUser.isPresent() || !targetUser.get().getEmail().equals(currentEmail)) {
             return ResponseEntity.status(403).build();
         }
-        Optional<UserResponse> updatedUser = userService.updateUser(id, request);
 
-        if (updatedUser.isPresent()) {
-            return ResponseEntity.ok(updatedUser.get());
+        // SEC-03: a different email is never switched here. It needs the current password and is
+        // only used once the new address confirms it; the request is checked before the name changes.
+        boolean newEmail = !request.getEmail().trim().equalsIgnoreCase(currentEmail);
+        if (newEmail) {
+            emailChangeService.request(currentEmail, request.getEmail(), request.getCurrentPassword());
         }
 
-        return ResponseEntity.notFound().build();
+        Optional<UserResponse> updatedUser = userService.updateUser(id, request);
+
+        if (updatedUser.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        if (newEmail) {
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body(Map.of(
+                    "message", EmailChangeService.REQUESTED_ANSWER,
+                    "user", updatedUser.get()));
+        }
+
+        return ResponseEntity.ok(updatedUser.get());
+    }
+
+    // SEC-03: starts an email change for the signed-in member (see EmailChangeService).
+    @PostMapping("/me/email-change")
+    public ResponseEntity<Map<String, String>> requestEmailChange(@RequestBody(required = false) Map<String, String> body, Authentication authentication) {
+        Map<String, String> fields = body == null ? Map.of() : body;
+        emailChangeService.request(authentication.getName(), fields.get("newEmail"), fields.get("currentPassword"));
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(Map.of("message", EmailChangeService.REQUESTED_ANSWER));
     }
 
     @DeleteMapping("/{id}")
@@ -204,10 +225,7 @@ public class UserController {
 
         Optional<UserResponse> targetUser = userService.getUserById(id);
 
-        if (!targetUser.isPresent()) {
-            return ResponseEntity.notFound().build();
-        }
-        else if (!targetUser.get().getEmail().equals(currentEmail)) {
+        if (!targetUser.isPresent() || !targetUser.get().getEmail().equals(currentEmail)) {
             return ResponseEntity.status(403).build();
         }
 
