@@ -1,0 +1,1 @@
+[["G-20", "US-07-AC2", "after 10 completed activities (one after another) the status is upgraded to the next level", "level 2 Builder", "(completed 10, before {'level': 1, 'name': 'Starter', 'completedActivities': 0, 'l, after {'level': 2, 'name': 'Builder', 'completedActivities': 10, 'levelStartsAt': 10, 'nextLevel': 3, 'nextName': 'C)", "PASS"]]

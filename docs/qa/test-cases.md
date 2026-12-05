@@ -2,7 +2,7 @@
 
 **Environment:** production, https://copymylife-production.up.railway.app. The 48 cases below were run on commit `1fbd518` (Railway deployment `c131c959`). After the sign-in fix was deployed (merge `a69a8e2`, deployment `042aefdc`, 2026-12-05) TC-10 and 21 read-only checks (TC-149 to TC-169) were run again; they are marked with their own commit.
 **Date:** 2026-12-05. **Tester:** project member with Claude Code assistance (scripted HTTP calls and Chrome).
-**Basis:** no Week 10 manual table exists in either repository, so these cases are built from the 13 Must-have stories of `docs/SRS.md` (US-01, 02, 03, 04, 06, 08, 09, 13, 15, 17, 20, 23, 27), with a normal case and at least one edge case for each, plus Rewards, Shop and Admin access. If the team has the original Week 10 table, map its IDs and rerun any missing rows.
+**Basis:** no Week 10 manual table exists in either *repository*; the team's original Week 10 evidence is a 15-case PDF kept outside Git (found on 2026-12-05, see [week10-original-test-cases.md](week10-original-test-cases.md); its IDs `TC-01` to `TC-15` are a different table and are not the cases below). These cases are built from the 13 Must-have stories of `docs/SRS.md` (US-01, 02, 03, 04, 06, 08, 09, 13, 15, 17, 20, 23, 27), with a normal case and at least one edge case for each, plus Rewards, Shop and Admin access. If the team has the original Week 10 table, map its IDs and rerun any missing rows.
 
 **Method and limits.** Only read-only and guest-level requests were made on production. Nothing was created, changed or deleted in production: validation failures create no data, and the duplicate check used the seeded system address `explore@copymylife.local`. Every case that needs a signed-in member is **BLOCKED on production**, because no production QA account has been provided; none is reported as passed on production. The same signed-in cases were run on **staging** (below).
 
@@ -209,6 +209,43 @@ Run on **production** on 2026-12-05 after the sign-in fix was deployed (commit `
 
 Static files: the deployed `login.html` contains the fix and all 94 static files equal `main` of this repository (0 differences). The whole application source of production (`a69a8e2`) equals this repository except the 12 intentional files (10 Halloween images, `.gitignore`, `ai/README.md`).
 
+## Week 14 final: staging checks that close acceptance-criteria gaps (TC-170 to TC-197)
+
+Run on **staging** on 2026-12-05 against `main` (application code of `c927eb8`, then docs-only redeploys), with throwaway `@invalid.test` accounts: scripts `evidence/staging-gap-tests.py` and `evidence/staging-status-level.py`, results `evidence/staging-gap-results.json` and `evidence/staging-status-level-results.json`, plus three Chrome checks. They close coverage gaps of the acceptance criteria listed in [coverage-gap-closure.md](coverage-gap-closure.md). **A staging PASS is not a production PASS**: production is not tested for these cases and they are BLOCKED there (no production QA account).
+
+| ID | Criterion | Script ID | What was checked | Expected | Actual on staging | Staging | Production |
+|---|---|---|---|---|---|---|---|
+| TC-170 | US-06-AC2 | G-01 | a public routine with no activities opens for a visitor (habitCount 0) | 200, habitCount 0 | (200, 0) | PASS | BLOCKED (no production QA account) |
+| TC-171 | US-06-AC2 | G-01b | its activity list is empty, not an error | 200 [] | (200, []) | PASS | BLOCKED (no production QA account) |
+| TC-172 | US-12-AC1 | G-02 | creator statistics show followers and copies per public routine | followers>=1 and a routine with copies>=1 | (200, "{'followersCount': 1, 'totalCopies': 1, 'totalPublicRoutines': 2, 'routines': [{'routineId': 72, 'title': 'QA gap stats routine', 'copiesCount' | PASS | BLOCKED (no production QA account) |
+| TC-173 | US-11-AC1 | G-03 | the higher-rated routine ranks above the lower-rated one | rank one before rank two or both listed in that order | (200, [0, 3], 4) | PASS | BLOCKED (no production QA account) |
+| TC-174 | US-11-AC4 | G-04 | new ratings change a routine's average (and so its ranking input) | average above the earlier 2.0 | (200, "{'averageRating': 5.0, 'ratingCount': 3, 'userRating': 5}") | PASS | BLOCKED (no production QA account) |
+| TC-175 | US-19-AC1 | G-05 | valid changes are saved in B's own copy | 200 with a new routine id | (200, 77) | PASS | BLOCKED (no production QA account) |
+| TC-176 | US-19-AC1 | G-05b | the source routine is unchanged | start times still 11:01 and 11:03 | [{'description': 'd', 'durationMinutes': 1, 'endTime': '11:02', 'endsNextDay': False, 'habitId': 119, 'id': 115, 'notes' | PASS | BLOCKED (no production QA account) |
+| TC-177 | US-19-AC2 | G-06 | overlapping activities are refused with a reason | 400 with a message | (400, '{\'activity\': 2, \'message\': \'Activity 2 "G step 2": Overlaps with "G step 1" (06:00 – 06:05) on Mon. Two timed ') | PASS | BLOCKED (no production QA account) |
+| TC-178 | US-26-AC1 | G-07 | a member with the same interests is recommended | status OK and B in the list | (200, "{'status': 'OK', 'message': None, 'weights': {'schedule': 25, 'interests': 15, 'semantic': 60}, 'mat") | PASS | BLOCKED (no production QA account) |
+| TC-179 | US-26-AC2 | G-08 | each recommendation carries what is needed to open the profile | id/name fields | (200, True) | PASS | BLOCKED (no production QA account) |
+| TC-180 | US-26-AC3 | G-09 | after B changes interests the recommendations are recomputed | result differs from before | (200, True) | PASS | BLOCKED (no production QA account) |
+| TC-181 | US-27-AC2 | G-10 | an event on the selected day shows the routine's details | title of the routine in the event | (200, "[{'id': 5, 'routineId': 78, 'title': 'QA gap calendar routine', 'category': 'Morning', 'durationMinutes': 1, 'day': '202") | PASS | BLOCKED (no production QA account) |
+| TC-182 | US-27-AC3 | G-11 | editing moves the event and deleting removes it from the calendar | 14:00 shown, then gone | (True, True) | PASS | BLOCKED (no production QA account) |
+| TC-183 | US-31-AC1 | G-12 | a post with a photo is published | 200 | (200, "{'id': 5, 'text': 'gap photo post', 'imageUrl': '/posts/5/image', 'isP") | PASS | BLOCKED (no production QA account) |
+| TC-184 | US-31-AC1 | G-12b | the photo is served to another signed-in member | 200 | (200, '<70 bytes>') | PASS | BLOCKED (no production QA account) |
+| TC-185 | US-32-AC4 | G-13 | B comments on the post | 200 | (200, "{'id': 1, 'postId': 5, 'text': 'gap comment', 'ownedByMe': True, 'auth") | PASS | BLOCKED (no production QA account) |
+| TC-186 | US-32-AC4 | G-13b | the comment appears under the post | contains the text | (200, "[{'id': 1, 'postId': 5, 'text': 'gap comment', 'ownedByMe': False, 'authorId': 3") | PASS | BLOCKED (no production QA account) |
+| TC-187 | US-39-AC2 | G-14 | private posts, routines and lists of A are not shown to B on A's profile | none of the three private items listed | (200, 200, 200, False, False, False) | PASS | BLOCKED (no production QA account) |
+| TC-188 | US-41-AC2 | G-15 | a Halloween routine opens for a visitor and lists its timed activities | 200 and 1+ activities | (200, 200, 7) | PASS | BLOCKED (no production QA account) |
+| TC-189 | US-33-AC2 | G-16 | a task over 200 characters is refused | 400 | (400, "{'message': 'A task can be at most 200 characters'}") | PASS | BLOCKED (no production QA account) |
+| TC-190 | US-33-AC2 | G-17 | the 101st task is refused (limit 100 per list) | 400 'at most 100' | (200, 400, "{'message': 'A list can hold at most 100 tasks'}") | PASS | BLOCKED (no production QA account) |
+| TC-191 | US-36-AC3 | G-18 | a habit that is used in a routine cannot be deleted | 4xx with a reason | (200, 409, "{'message': 'Remove habit from routines first'}") | PASS | BLOCKED (no production QA account) |
+| TC-192 | US-07-AC3 | G-19 | a member with too few completed tasks stays at the first level and sees what the next level needs | Starter and a next-level requirement | (200, "{'level': 1, 'name': 'Starter', 'completedActivities': 0, 'levelStartsAt': 0, 'nextLevel': 2, 'nextName': 'Builder', 'nextLevelAt'") | PASS | BLOCKED (no production QA account) |
+| TC-193 | US-07-AC2 | G-20 | after 10 completed activities (one after another) the status is upgraded to the next level | level 2 Builder | (completed 10, before {'level': 1, 'name': 'Starter', 'completedActivities': 0, 'l, after {'level': 2, 'name': 'Builder', 'completedActivities': 10, 'levelStartsAt': 10, 'nextLevel': 3, 'nextName': 'C) | PASS | BLOCKED (no production QA account) |
+| TC-194 | US-02-AC4 | G-21 | after repeated failed sign-ins the server answers 429 | 401 x10 then 429 | [401, 401, 401, 401, 401, 401, 401, 401, 401, 401, 429, 429] | PASS | BLOCKED (no production QA account) |
+| TC-195 | US-06-AC2 | U-01 | a routine without activities, opened by a visitor in Chrome, shows an empty state | a sentence saying there are no habits | page title 'QA empty routine UI'; text 'This routine doesn't have any habits yet.' (owner view shows '0 habits' and an 'Edit habits' action without that sentence) | PASS | BLOCKED (no production QA account) |
+| TC-196 | US-43-AC1 | U-02 | the free themes apply to the whole site and are remembered after a reload (Chrome) | data-theme dark / autumn / original with different backgrounds | dark rgb(15,17,27); autumn rgb(250,243,233); original rgb(245,247,251); the choice stored in the browser and applied on reload (set through the stored preference the switch writes, not by clicking the switch) | PASS | BLOCKED (no production QA account) |
+| TC-197 | US-45-AC2 | U-03 | a signed-in user sees the create-routine card on the home page (Chrome) | a 'Create routine' control | 2 'Create routine' controls on main.html for a signed-in member; header shows the member name | PASS | BLOCKED (no production QA account) |
+
+Findings worth knowing: only one routine run can be active at a time (so the status-level test runs ten completions one after another); a member cannot like their own routine; the visitor's empty-routine page has an explicit sentence while the owner's page shows `0 habits` and an `Edit habits` action only.
+
 ## Counts (48 cases, production table)
 
 | Result | Count |
@@ -251,4 +288,5 @@ To close the 13 production rows: provide a dedicated production QA account in a 
 | Production, Week 14 read-only checks (21, GET only, `042aefdc`) | 21 | 0 | 0 | 0 |
 | Staging, Week 13 signed-in suite (`c927eb8`) | 47 | 0 | 0 | 0 |
 | Staging, Week 14 stories (100 checks, `c927eb8`) | 100 | 0 | 0 | 0 |
-| Production, Week 14 signed-in story cases (TC-49 to TC-148 on production) | 0 | 0 | all (no QA account) | 0 |
+| Staging, Week 14 gap-closing checks (28, TC-170 to TC-197, `main`) | 28 | 0 | 0 | 0 |
+| Production, Week 14 signed-in story cases (TC-49 to TC-197 on production) | 0 | 0 | all (no QA account) | 0 |

@@ -21,7 +21,7 @@ unchanged by this week's work except where noted.
 
 ## 2. Final QA results
 
-**Basis.** No Week 10 manual QA test cases exist in this repository or the original application
+**Basis (as written on 2026-11-21; corrected on 2026-12-05: a 15-case Week 10 PDF exists outside Git, see [qa/week10-original-test-cases.md](qa/week10-original-test-cases.md)).** No Week 10 manual QA test cases exist in this repository or the original application
 repository, so the cases below follow the SRS acceptance criteria. They complement the automated
 regression suite (about 1,000 tests), which last ran in full on GitHub Actions for pull request #5
 ([run 44877455405](https://github.com/DDulat5SD/Copy-my-life/actions/runs/44877455405), success, no
