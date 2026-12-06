@@ -23,6 +23,7 @@ REQUIRED = [
     "docs/audit/REPO_AUDIT_2026-12-06.md", "docs/audit/DATABASE_SAFETY_2026-12-06.md", "docs/audit/SECURITY_PRIVACY_2026-12-06.md",
     ".github/workflows/release.yml", ".github/workflows/pr-checks.yml", ".github/scripts/check_test_reports.py",
     "db/manual/schema_protections_verify.sql",
+    "archive/README.md", "CONTRIBUTING.md", ".github/pull_request_template.md",
 ]
 
 
