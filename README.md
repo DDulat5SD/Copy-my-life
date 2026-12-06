@@ -82,7 +82,7 @@ Taken on 2026-12-05. The first two are the production site as a visitor (no acco
 | `docs/` | requirements, architecture, database, operations, security, QA evidence, releases, defense (index: [docs/README.md](docs/README.md)) |
 | `scripts/` | helper scripts: `generate_dark_theme.py`, `generate_api_reference.py` |
 | `.github/` | `workflows/pr-checks.yml` (checks on every pull request, [docs/operations/CI.md](docs/operations/CI.md)), `workflows/release.yml` (tag-based release) and helper scripts |
-| `*.html`, `*.css`, `static/` (repository root) | earlier frontend prototypes, kept for reference and **not** served (see [docs/INTEGRATION.md](docs/INTEGRATION.md)) |
+| `archive/` | earlier frontend prototypes (moved out of the repository root on 2026-12-06), kept for history and grading; **not** built, served or tested ([archive/README.md](archive/README.md)) |
 
 ## Requirements
 
@@ -271,5 +271,4 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
   could not be redistributed); the pages show letter placeholders.
 - **Performance and usability targets** in the SRS (page load times, first-routine time) have not
   been measured formally.
-- **Legacy frontend prototypes** remain in the repository root and `static/`; they are not served
-  and are listed in [docs/INTEGRATION.md](docs/INTEGRATION.md) for a team decision.
+- **Legacy frontend prototypes** are kept in [`archive/legacy-frontend-prototypes/`](archive/README.md) (moved from the repository root on 2026-12-06); they are not served. Deleting them for good is a team decision.

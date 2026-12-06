@@ -1,5 +1,7 @@
 # Integration of the full application
 
+> **Status note (2026-12-06):** historical document, original text kept. The "decision pending" about the legacy frontend files below was taken: they were moved with `git mv` (history preserved) to [`archive/legacy-frontend-prototypes/`](../archive/README.md), root files to `root/` and the root-level `static/` folder to `static/`. Wherever this page says "repository root" or "`static/`" for those files, read the archive folder. Nothing was deleted.
+
 This branch (`integration/full-application`) brings the complete, working CopyMyLife
 application into the team repository while keeping the team's existing documents and history.
 

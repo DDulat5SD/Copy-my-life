@@ -101,7 +101,7 @@ image build reuses its package and model layers; only the code layer is new.
 ## Before a production deployment
 
 1. A fresh production backup made by the owner (pg_dump custom format) into
-   `C:\Users\ASUS\CopyMyLife-backups\copymylife-before-ai-assistant-<date>.dump`; then locally:
+   `<private-backups-folder>/copymylife-before-ai-assistant-<date>.dump`; then locally:
    SHA-256 noted, `pg_restore --list` readable, restored into a `*_test` database on the throwaway
    cluster, row counts recorded, and the new jar started on it to confirm the startup DDL is
    exactly the four items above with no row changed (as already rehearsed on the US-26 backup).

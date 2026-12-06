@@ -1,5 +1,7 @@
 # Repository, database and documentation audit, 2026-12-06
 
+> **Status update 2026-12-06 (final cleanup, branch `cleanup/repository-structure-2026-12-06`).** The report below is kept as written. Since then: **F-03** (Rewards script order) fixed and **F-04/F-10** documented by the [database safety audit](DATABASE_SAFETY_2026-12-06.md); **F-12** partly addressed by the pull-request checks workflow ([CI.md](../operations/CI.md); no dependency scanning yet, reviews still the owner's setting); **F-13** documented by the [security audit](SECURITY_PRIVACY_2026-12-06.md) and [DATA_RETENTION.md](../security/DATA_RETENTION.md) (no policy published); **F-14** `SECURITY.md`, `CONTRIBUTING.md` and a pull request template added (`LICENSE` and `CODEOWNERS` still open); **F-17** the 22 legacy prototype files moved to [`archive/`](../../archive/README.md) with `git mv`; **F-18** machine-specific paths removed from the four documents (the QA evidence scripts keep theirs on purpose). Other findings are unchanged.
+
 Scope: the whole team repository (`DDulat5SD/Copy-my-life`, branch `main` at `f10516b`) compared with the production source repository (`Elsico12/CopyMyLife` `main`, `a69a8e2`, read through `git ls-tree`, no change made there). Method and results of the checks are in [VALIDATION_2026-12-06.md](VALIDATION_2026-12-06.md). **No SQL was run against production or staging, nothing was deployed, no application behaviour was changed, and no credential was read or written.** Database facts come from an isolated local PostgreSQL 18.
 
 ## How much was actually inspected

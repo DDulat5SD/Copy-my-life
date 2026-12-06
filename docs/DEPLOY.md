@@ -44,8 +44,7 @@ each other.
 | Database | `Postgres` | `Postgres-oBp5` | Railway PostgreSQL template | image `postgres-ssl:18` |
 
 The frontend has no service of its own: Spring Boot serves the HTML, CSS and JavaScript in
-`src/main/resources/static`. The files in the repository root and in `static/` are earlier
-prototypes and are not deployed (see [INTEGRATION.md](INTEGRATION.md)).
+`src/main/resources/static`. The earlier prototypes in [`archive/`](../archive/README.md) (before 2026-12-06: the repository root and `static/`) are not deployed (see [INTEGRATION.md](INTEGRATION.md)).
 
 ## Environment variables
 

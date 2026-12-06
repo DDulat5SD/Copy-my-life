@@ -11,7 +11,7 @@
 ## What a human must do (about 15 minutes)
 1. **Choose a QA identity that is not a real member:** name `QA Week14 Tester`, an e-mail address **controlled by the project owner** (a plus-alias or a spare mailbox). Never use a teammate's or a real user's details.
 2. **Register once on the production sign-up page** (https://copymylife-production.up.railway.app/signin.html) with a strong password. Registration needs no e-mail confirmation.
-3. **Save the credentials outside the repository**, for example `C:\\Users\\ASUS\\CopyMyLife-audits\\week14\\production-qa.env`:
+3. **Save the credentials outside the repository**, for example `<private-folder>/production-qa.env`:
    ```
    BASE=https://copymylife-production.up.railway.app
    EMAIL=<the QA e-mail>
