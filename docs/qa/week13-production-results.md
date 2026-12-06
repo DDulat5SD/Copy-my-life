@@ -1,5 +1,7 @@
 # Week 13 test summary
 
+> **Status update 2026-12-06.** The first table below is the result of the **first** production pass of 2026-12-05 (13 cases BLOCKED for lack of a QA account) and is kept unchanged as history. The later sections of this file and [test-cases.md](test-cases.md) record how those cases were closed: the **current** result of the 48-case production table is **43 PASS, 5 PASS on staging only, 0 BLOCKED, 0 failing** (TC-10's first failure is kept as history).
+
 Date: 2026-12-05. Full table and evidence: [test-cases.md](test-cases.md), `docs/qa/evidence/`.
 
 ## Production (https://copymylife-production.up.railway.app, commit `1fbd518`, deployment `c131c959`)

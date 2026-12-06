@@ -66,6 +66,7 @@ service and per environment.
 | `AI_MATCHING_URL` | `http://${{<ai>.RAILWAY_PRIVATE_DOMAIN}}:${{<ai>.PORT}}` |
 | `AI_MATCHING_TOKEN` | the same value as `CML_AI_TOKEN` on that environment's AI service |
 | `AI_MATCHING_TIMEOUT_SECONDS` | `30` |
+| `APP_REWARDS_ENABLED`, `APP_REWARDS_ADMIN_GRANTS_ENABLED` | production: `true`, `true`; staging: unset (Rewards off). Admin grants need `db/manual/rewards_admin.sql` to have run first |
 
 **AI service** (`copymylife-ai`, `copymylife-ai-staging`): `CML_AI_TOKEN` (random, 64 hex characters,
 generate with `openssl rand -hex 32`) and `PORT=8080`. The Docker image already sets
@@ -103,15 +104,20 @@ repository, but creates no deployment trigger, so nothing redeploys automaticall
   A few constraints Hibernate cannot express are created by startup classes in
   `src/main/java/.../config` (`ReportConstraints`, `RoutineCopyConstraints`, `FriendshipPairIndex`).
   Built-in routines and the category list are seeded on startup.
-- `db/manual/*.sql` are the hand-written versions of those changes. On a database created by the
-  current application they are redundant except **one**:
+- `db/manual/*.sql` are the hand-written versions of those changes. **Most** are redundant on a
+  database created by the current application, but **not all**: a fresh Hibernate-built database lacks
+  the unique e-mail index, the partial index on equipped Shop items and the append-only triggers on
+  `admin_reward_actions` (checked 2026-12-06), and an older database keeps a narrow
+  `reward_transactions_type_check` until the scripts widen it. The full list, order, prerequisites and
+  hazards are in [database/MANUAL_SQL_SCRIPTS.md](database/MANUAL_SQL_SCRIPTS.md); the first is:
 
   ```sql
   -- db/manual/users_email_unique.sql: case-insensitive unique e-mail (blocks duplicate sign-ups that race)
   CREATE UNIQUE INDEX IF NOT EXISTS users_email_lower_uq ON users (lower(email));
   ```
 
-  Production has it. A new database (staging) needs it applied once, after the first start.
+  Production has it. A new database (staging) needs it applied once, after the first start, **and** the
+  Rewards scripts described in the catalogue above.
   Check first that no two users share an e-mail ignoring case, or the index cannot be built.
 - Never point a staging service at the production database, and never restore production data into
   staging.

@@ -2,6 +2,8 @@
 
 Generated on 2026-12-05 from the **actual PostgreSQL schema** of the production backup taken before the QA2 release (`copymylife-before-qa2-20261205.dump`, restored into an isolated database), and cross-checked against the 40 JPA entities in `src/main/java/com/copymylife/copymylife/model` (40 entities, 40 tables). It replaces nothing: the original [CopyMyLife ERD.png](CopyMyLife%20ERD.png) is left untouched as the Milestone 1 diagram and is **outdated** (see the comparison below). Foreign keys come from the database constraints; columns and types are the live ones.
 
+> **Source-of-truth note (2026-12-06).** The tables and columns below were compared with a schema created from scratch by the current code on an isolated local PostgreSQL: **40 tables, 284 columns, identical**. What the diagram does not show: check constraints, triggers and partial or expression indexes, some of which exist only if a script from `db/manual` was run (see [database/DATABASE_GUIDE.md](database/DATABASE_GUIDE.md) and [database/MANUAL_SQL_SCRIPTS.md](database/MANUAL_SQL_SCRIPTS.md)). When the entities change, update this file; when this file and the entity classes disagree, the entity classes are right.
+
 ## Entity-relationship diagram
 
 ```mermaid
