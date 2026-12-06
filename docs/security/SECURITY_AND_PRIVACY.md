@@ -2,6 +2,8 @@
 
 Written 2026-12-06 from the source of `main` (commit `f10516b`) and from checks against a **local test instance** (response headers, status codes of unauthenticated requests). No production system was attacked or probed beyond what earlier QA runs recorded in [test-cases.md](../qa/test-cases.md).
 
+> **Update 2026-12-06 (security and privacy audit, branch `audit/security-privacy-2026-12-06`).** This page is kept as written the same day from `f10516b`; the later audit **confirmed** the controls below on a local instance (120 probes, see [the audit](../audit/SECURITY_PRIVACY_2026-12-06.md)), **fixed** two small weaknesses (sign-in timing, a reset link blocking account deletion) and **added**: [THREAT_MODEL.md](THREAT_MODEL.md), [ACCOUNT_DELETION.md](ACCOUNT_DELETION.md) (what deletion really does, tested design), [DATA_RETENTION.md](DATA_RETENTION.md), [../../SECURITY.md](../../SECURITY.md) and [../operations/INCIDENT_RESPONSE.md](../operations/INCIDENT_RESPONSE.md). Where this page says "not reviewed" or "no `SECURITY.md`", read those documents. Production still runs a build without the two fixes until the owner deploys them.
+
 ## What this document is not
 - **Not a penetration test.** No external penetration test, no automated vulnerability scan (SAST/DAST/dependency scanner) and no threat-model workshop is recorded anywhere in the repository. There is no Dependabot or CodeQL configuration in `.github/`.
 - **Not legal advice and not a compliance statement.** The project makes no claim of GDPR, Kazakhstan personal-data law or any other compliance. There is no published privacy policy or terms of service in the repository (finding S1).
@@ -42,7 +44,7 @@ Written 2026-12-06 from the source of `main` (commit `f10516b`) and from checks 
 
 - **Stored:** name, e-mail, BCrypt hash, profile fields, avatar and post images (files), routines, completion and streak history, comments, reports (including reporter and reviewer ids), Rewards ledger, rate-limit counters (memory only, lost on restart), revoked-token fingerprints until their expiry. No payment data exists (Points are virtual; there is no real-money flow).
 - **Third parties:** Mailjet receives the recipient address and the e-mail text for password-reset and e-mail-change messages. Railway hosts everything. The AI service is first-party and stateless.
-- **Deletion:** a member can delete their account **only when no blocking rows exist** (the database refuses otherwise and the member is told "Nothing was deleted"). In practice any member with routines cannot self-delete. There is **no documented retention period, no erasure procedure and no data-export function** (finding S2). Test accounts created during QA stay on production (listed in [production-qa-runbook.md](../qa/production-qa-runbook.md)).
+- **Deletion (see [ACCOUNT_DELETION.md](ACCOUNT_DELETION.md) for the verified detail; uploaded files are never removed and replaced photos stay public):** a member can delete their account **only when no blocking rows exist** (the database refuses otherwise and the member is told "Nothing was deleted"). In practice any member with routines cannot self-delete. There is **no documented retention period, no erasure procedure and no data-export function** (finding S2). Test accounts created during QA stay on production (listed in [production-qa-runbook.md](../qa/production-qa-runbook.md)).
 - **Reports** keep a link to content even if it is deleted (`SET NULL`), and the admin audit table has no foreign keys by design.
 
 ## 4. Logging and sensitive data
@@ -66,6 +68,13 @@ Secrets exist only as Railway variables and the owner's local files; `.env` is g
 | S7 | No penetration test, no recorded security review by anyone outside the team | Medium | State this honestly in the defense; schedule a review if the product is promoted |
 | S8 | Administrator accounts are created by editing the database; no 2FA; no admin sign-in lockout beyond the shared rate limits | Low | Document who holds ADMIN; consider 2FA later |
 | S9 | Unauthenticated access answers 403, not 401 (except the admin Rewards API) | Info | Clients must treat 403 as "sign in again" |
+| SP-01 | Account deletion works for almost no active member; files never removed (verified 2026-12-06) | Medium | [ACCOUNT_DELETION.md](ACCOUNT_DELETION.md): tested tombstone design and plan |
+| SP-02 | Replaced or cleared photos stay publicly reachable at their old address | Medium (privacy) | file cleanup in the same plan; needs approval |
+| SP-05 | Administrator moderation (ban, hide, delete) and reads of e-mails are not recorded | Medium / Low | an append-only admin log; schema change, needs approval |
+| SP-06 | Sign-in timing revealed registered addresses (**fixed**); sign-up still answers 409 for an existing address; e-mail not verified at sign-up | Low | see the audit |
+| SP-07 | An unused reset link blocked account deletion; expired links were never purged (**fixed**) | Low | done, tested |
+| SP-08 | Deleting the account does not ask for the password | Low | proposed (D6) |
+| SP-12 | Google Fonts and hot-linked images disclose visitors' IP addresses to third parties | Low (privacy) | disclose or self-host |
 
 ## 7. Reporting a vulnerability
-There is no `SECURITY.md`. Until one exists: report privately to the project owner (Project Manager), do not open a public issue with exploit details, and never include real member data.
+See [../../SECURITY.md](../../SECURITY.md) (added 2026-12-06; its contact line must be filled in by the owner). Report privately, do not open a public issue with exploit details, and never include real member data. Handling inside the team: [../operations/INCIDENT_RESPONSE.md](../operations/INCIDENT_RESPONSE.md).
