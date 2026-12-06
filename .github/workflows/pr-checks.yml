@@ -132,7 +132,14 @@ jobs:
       # Maven passes when tests switch themselves off (missing database or browser), so check the reports.
       - name: Check that every selected test class really ran
         if: ${{ !cancelled() }}
-        run: python3 .github/scripts/check_test_reports.py target/surefire-reports src/test/java --only $(echo "$PR_TEST_CLASSES" | tr -d ' ' | tr ',' ' ')
+        run: |
+          # The script takes one --only option per class (action="append"), not one option followed by a list.
+          args=()
+          for class in $(echo "$PR_TEST_CLASSES" | tr -d ' ' | tr ',' ' '); do
+            args+=(--only "$class")
+          done
+          echo "Checking $(( ${#args[@]} / 2 )) test classes"
+          python3 .github/scripts/check_test_reports.py target/surefire-reports src/test/java "${args[@]}"
 
       - name: Upload test reports
         if: ${{ failure() }}

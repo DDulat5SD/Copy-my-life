@@ -2,7 +2,7 @@
 
 Added 2026-12-06 with `.github/workflows/pr-checks.yml`. This page says what runs on every pull request, what it deliberately does **not** do, how to reproduce a failure on your computer, and what is still unverified.
 
-> **Status of this workflow:** it passed `actionlint` and the project's own policy check (`scripts/check_workflow_policy.py`) on a developer machine, and every command in it was run locally against PostgreSQL 18. It has **not yet been run by GitHub Actions**: the first run happens on the pull request that adds it. Treat the timings below as estimates until then, and record the first real run in the table at the end.
+> **Status of this workflow:** the first GitHub run (section 7) proved the Java tests pass on a runner and found one workflow bug, now fixed and awaiting a rerun. Before that it passed `actionlint` and the project's own policy check (`scripts/check_workflow_policy.py`) on a developer machine, and every command in it was run locally against PostgreSQL 18. Treat the timings below as estimates until the results are recorded in the table at the end.
 
 ## 1. What runs, and when
 Trigger: `pull_request` with the types `opened`, `synchronize`, `reopened`, `ready_for_review`. Draft pull requests run nothing until they are marked ready.
@@ -80,4 +80,4 @@ Recommended for `main`: require the check **PR checks passed**, require one revi
 ## 7. First real run
 | Date | Pull request | Result by job | Duration | Notes |
 |---|---|---|---|---|
-| *(pending)* | the one that adds this workflow | | | to be filled in from the Actions tab |
+| 2026-12-06 | [#28](https://github.com/DDulat5SD/Copy-my-life/pull/28), run 47625637151 | Backend: all **229 tests passed on GitHub** (0 failures, 0 errors, 0 skipped, BUILD SUCCESS); the step "Check that every selected test class really ran" **failed** because the script takes one `--only` per class and the workflow passed one `--only` followed by a list (argument error, not a test failure). Other jobs: not recorded here | not recorded | fixed in the next commit: one `--only` per class; verified locally against the real reports (17 classes, 229 tests) and by a negative test. A rerun is pending |
