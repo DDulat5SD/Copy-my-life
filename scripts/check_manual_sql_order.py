@@ -38,7 +38,7 @@ def psql(args, db, sql=None, file=None, single=True):
         cmd += (["--single-transaction"] if single else []) + ["-f", file]
     if sql:
         cmd += ["-c", sql]
-    env = dict(os.environ, PGCLIENTENCODING="UTF8", LC_MESSAGES="C")
+    env = dict(os.environ, PGCLIENTENCODING="UTF8", LC_MESSAGES="C", PGOPTIONS="-c lc_messages=C")
     r = subprocess.run(cmd, capture_output=True, text=True, env=env, encoding="utf-8", errors="replace")
     return r.returncode, r.stdout.strip(), r.stderr.strip()
 
