@@ -32,7 +32,7 @@ No Critical or High vulnerability was found in the code that can be reproduced l
 What was **checked and found sound** is listed in section 3; those are not findings.
 
 ## 3. Verification performed (local instance, synthetic accounts)
-Run with `scripts/security_probe.py` against a local jar built from the commit just **before** the fixes of this branch (`905875c`). Result: **120 PASS, 0 FAIL, 13 INFO** (the INFO lines are facts recorded as findings: sign-up 409, sign-in timing, deletion behaviour, legacy reset path, CSP report-only). The probe was **not rerun against the fixed jar** because memory was short; the two fixes are covered by their own tests (section 3.7).
+Run with `scripts/security_probe.py` against local jars: first the build from just **before** the fixes (`905875c`), then the **fixed** build (`80cb46e`). Both: **120 PASS, 0 FAIL, 13 INFO** (the INFO lines are facts recorded as findings: sign-up 409, sign-in timing, deletion behaviour, legacy reset path, CSP report-only). Before/after the fix: sign-in timing for an unknown against a known address **16 ms / 64 ms before, 78 ms / 78 ms after**; deleting an account with an unused reset link answered **409 before, 204 after**.
 
 ### 3.1 Authentication and sessions
 Weak, over-long (73 bytes and above) and malformed passwords are refused with 400; a `role` field in the sign-up body is ignored (stored role `USER`); sign-in with unknown or wrong credentials gives the **same 401 and body**; SQL-injection style input is refused; ten wrong passwords for one address end in 429 and the lock also stops the right password for that address; 12 sign-ups from one public address end in 429 and a spoofed left-hand `X-Forwarded-For` entry does not escape the limit; forgot-password answers identically for known and unknown addresses and is limited per address.
@@ -60,20 +60,21 @@ See SP-01, SP-02, SP-07 and [ACCOUNT_DELETION.md](../security/ACCOUNT_DELETION.m
 | Check | Result |
 |---|---|
 | New Java tests `LoginTimingUnitTest` (4) and `AccountDeletionSecurityRegressionTest` (5) | RED on the previous code (3 failures: unknown-address timing, reset link blocking deletion, expired links kept), GREEN on this branch (9 of 9) |
-| Full backend suite (`./mvnw verify`, isolated `*_test` database, export of commit `80cb46e`, which contains both code fixes) | **INCOMPLETE, not a PASS.** The run was started in the background and, after the system reported low memory, was left running unattended. When this line was written 46 of 77 test classes had finished with 0 failures and 0 errors; the run had not completed, so no total is claimed. The previous full run (database safety branch, commit `905875c`, same code apart from the two fixes) was 1,211 tests, 0 failures, 0 errors, 2 skipped; that is **not** evidence for the fixes |
-| `scripts/security_probe.py` against the jar from before the fixes (`905875c`) | 120 PASS, 0 FAIL, 13 INFO. **Not rerun on the fixed jar.** |
-| `scripts/check_account_anonymization_design.py` (local instance on the pre-fix jar; the design is SQL, independent of the Java fixes) | 24 PASS, 0 FAIL |
+| Full backend suite (`./mvnw verify`, isolated `*_test` database, export of commit `80cb46e`, which contains both code fixes) | **BUILD SUCCESS in 57 min 32 s: 1,220 tests, 0 failures, 0 errors, 2 skipped** (`LifestyleMatchingAiIntegrationTest`, needs the live AI service, allowed by the report check). `check_test_reports.py`: every test class ran. 1,220 = the 1,211 of the previous audit + the 9 new tests. An earlier version of this report said INCOMPLETE because the run was unattended for a while; it did finish |
+| `scripts/security_probe.py` against the **fixed** jar (export of `80cb46e`, local port, isolated database) | **120 PASS, 0 FAIL, 13 INFO**. The same probe on the jar from before the fixes (`905875c`) also gave 120 / 0 / 13 |
+| `scripts/check_account_anonymization_design.py` (fixed jar; the design is SQL, independent of the Java fixes) | 24 PASS, 0 FAIL |
 | Existing security classes (JWT integrity, upload security, private routine access, privacy settings, frontend escaping, stored-XSS browser test, safe-DOM contract, account identity, image-URL validation) | included in the full suite |
 | Documentation links (`python scripts/check_links.py`) | 379 relative links, 0 broken |
 | Secret scan of every added line against `origin/main` (assignments of long secrets, connection strings with passwords, private keys, JWTs, AWS, GitHub and Slack tokens) | 0 hits. The only credential-like strings are the synthetic test passwords `Probe-Pass-123!` and `Audit#12345` used for throwaway local accounts, as in the existing tests |
 
-### 3.8 Which changes are tested, and which await full regression
-| Change | Tested | Awaiting |
+### 3.8 Which changes are tested
+| Change | Tested | Result |
 |---|---|---|
-| Constant-cost sign-in (`UserService.login`) | `LoginTimingUnitTest`, 4 of 4, RED before and GREEN after; the timing gap itself (16 ms against 64 ms) was measured only **before** the fix | full suite; a timing re-measurement on the fixed jar |
-| Reset links removed with the account; expired links purged | `AccountDeletionSecurityRegressionTest`, 5 of 5 on an isolated database, 2 RED before | full suite |
-| Probe, design SQL, design harness, documents | executed as described above | nothing (not part of the application) |
-**Do not treat the two code fixes as fully regression-tested until the full suite has completed on this branch.** They touch sign-in, account deletion and the reset flow, so the existing authentication, privacy and account tests are the ones that matter most; run them first if the full suite cannot be repeated (`AccountIdentityRegressionTest`, `AuthProfilePrivacyRegressionTest`, `JwtTokenIntegrityRegressionTest`, `PrivacySettingsRegressionTest`).
+| Constant-cost sign-in (`UserService.login`) | `LoginTimingUnitTest` 4 of 4 (RED before, GREEN after); live timing 16/64 ms before, 78/78 ms after; full suite | **tested, passing** |
+| Reset links removed with the account; expired links purged | `AccountDeletionSecurityRegressionTest` 5 of 5 (2 RED before); live probe 409 before, 204 after; full suite | **tested, passing** |
+| Existing authentication and privacy classes after the change | `AccountIdentityRegressionTest` 20 of 20, `AuthProfilePrivacyRegressionTest` 35 of 35 (focused run, 64 of 64 with the two new classes); the whole suite 1,220 of 1,220 (2 allowed skips) | **passing** |
+| Probe, design SQL, harness, documents | executed as described | not part of the application |
+A second focused run of eight further classes was started while the full suite held 95 of the cluster's 100 database connections, and five of them could not connect ("Unable to determine Dialect without JDBC metadata"). That is an environment limit, not a code failure; those classes (`JwtTokenIntegrityRegressionTest`, `PrivacySettingsRegressionTest`, `WebsiteRemediationRegressionTest`, `ProfileSectionsRegressionTest`, `SearchAndFilterRegressionTest`) passed in the full suite.
 
 **Not run:** anything against production or staging; the admin UI by hand; mail flows end to end (no mailbox); the AI service tests; load or denial-of-service tests; dependency scanning (no scanner is installed here).
 

@@ -399,7 +399,7 @@ def main():
     r2 = http("POST", "/auth/forgot-password", json_body={"email": R["email"]}, xff=fresh_ip())
     check(r.status == r2.status == 200 and r.body == r2.body, "forgot-password answers identically for unknown and known addresses")
     n = psql(f"SELECT count(*) FROM password_reset_token WHERE expires_at < now()")
-    info(f"expired reset rows currently stored: {n} (nothing deletes unused expired rows)")
+    info(f"expired reset rows currently stored: {n} (before the 2026-12-06 fix nothing deleted unused expired rows)")
 
     # ------------------------------------------------------------------ e-mail change
     section("e-mail change")
@@ -425,7 +425,7 @@ def main():
     D2 = register("del2")
     psql(f"INSERT INTO password_reset_token(token, user_id, expires_at) VALUES ('{hashlib.sha256(b'x').hexdigest()}', {D2['id']}, now() + interval '1 hour')")
     r = http("DELETE", f"/users/{D2['id']}", token=D2["token"])
-    info(f"an account with one unused password-reset row: DELETE answers {r.status} (a member who asked for a reset cannot delete the account)")
+    info(f"an account with one unused password-reset row: DELETE answers {r.status} (before the 2026-12-06 fix this answered 409: a member with an unused reset link could not delete the account)")
     D3 = register("del3")
     body, ct = multipart({"title": "r", "description": "d", "category": "Fitness", "durationMinutes": "5", "isPublic": "true"}, {})
     http("POST", "/routines", token=D3["token"], data=body, ctype=ct, headers={"Idempotency-Key": uuid.uuid4().hex})
