@@ -45,7 +45,7 @@ This maps evidence to the columns of the requirements document. **It does not st
 | Area | Evidence found in this repository |
 |---|---|
 | Production | Working public URL, main flow stable. Production and staging are separate Railway services; secrets are environment variables (`.env.example`; the secret scan finds none in the repository). A tag-triggered release workflow exists, but production currently deploys from the production repository's `main` ([DEPLOY.md](DEPLOY.md)). A rollback procedure is documented; **no rollback test is recorded** here. |
-| Testing | Manual table with results on production (above). 1,210 automated tests against a real PostgreSQL and Chrome-driven checks. **No CI on pull requests** (it was removed); no load or end-to-end timing results are recorded. |
+| Testing | Manual table with results on production (above). 1,210 automated tests against a real PostgreSQL and Chrome-driven checks. **No CI on pull requests until 2026-12-06**, when a pull-request workflow with a focused test subset was added ([operations/CI.md](operations/CI.md); its first GitHub run is pending); no load or end-to-end timing results are recorded. |
 | Open issues | One issue ever (#12, `Minor`, closed by PR #13). No Critical or Major issue exists. |
 | Documentation | README with setup and screenshots; [SRS.md](SRS.md) with a status for every story; [ERD_CURRENT.md](ERD_CURRENT.md); architecture section in the README. **No separate API reference and no decision records were found.** |
 

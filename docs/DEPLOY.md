@@ -124,7 +124,7 @@ repository, but creates no deployment trigger, so nothing redeploys automaticall
 
 ## Testing
 
-There is **no CI on pull requests or pushes**: the full suite is long, so it runs only for a
+Since 2026-12-06 every pull request runs a **focused subset** of the tests and the documentation checks (`.github/workflows/pr-checks.yml`, see [operations/CI.md](operations/CI.md)); it uses no secret, never deploys and never touches staging or production. There is still **no CI on pushes**, and the **full suite** (about an hour) runs only for a
 production release (see below) and, when wanted, locally (see the README's *Running tests*).
 
 The release workflow runs the same tests the project's CI used to run:

@@ -57,6 +57,7 @@ Project overview, local installation and test commands: [../README.md](../README
 |---|---|
 | [DEPLOY.md](DEPLOY.md) | current; read its status note (production deploys from a separate repository today) |
 | [operations/OPERATIONS.md](operations/OPERATIONS.md) | current; health checks, monitoring gaps, incident steps, rollback |
+| [operations/CI.md](operations/CI.md) | current; pull-request checks, troubleshooting, limits (workflow not yet run on GitHub) |
 
 ## 5. Security and privacy
 | Document | Status |

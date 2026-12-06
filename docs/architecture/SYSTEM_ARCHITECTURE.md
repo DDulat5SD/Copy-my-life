@@ -21,7 +21,7 @@ flowchart LR
 | AI service | `ai/` (Python 3.13) | Optional. Sentence-embedding model only (`/match`, `/similar`). Never touches the database. |
 | E-mail | Mailjet HTTP API (`EmailService`) | Used for password-reset and e-mail-change messages. `spring.mail.*` (SMTP) is configured and required at startup but **not used to send**. |
 | Uploads | Directory `app.upload-dir` (`uploads`), a volume at `/app/uploads` on Railway | Avatars and post images; served by `UploadServingFilter`, post images only through `GET /posts/{id}/image`. |
-| CI/CD | `.github/workflows/release.yml` | Runs only for tags `vMAJOR.MINOR.PATCH`. There is **no** CI on pull requests. |
+| CI/CD | `.github/workflows/pr-checks.yml`, `.github/workflows/release.yml` | `pr-checks.yml` (added 2026-12-06, tests only, no secrets, no deploy) runs a focused subset of tests and consistency checks on every pull request, see [CI.md](../operations/CI.md); `release.yml` runs only for tags `vMAJOR.MINOR.PATCH`. Before 2026-12-06 there was no CI on pull requests. |
 
 ## 2. Request lifecycle
 1. Every request passes the Spring Security chain (`SecurityConfig`): stateless (no session, no CSRF cookie), security headers, then `JwtAuthenticationFilter`.

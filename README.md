@@ -81,7 +81,7 @@ Taken on 2026-12-05. The first two are the production site as a visitor (no acco
 | `db/manual/` | hand-written SQL for the schema changes the application also makes itself |
 | `docs/` | requirements, architecture, database, operations, security, QA evidence, releases, defense (index: [docs/README.md](docs/README.md)) |
 | `scripts/` | helper scripts: `generate_dark_theme.py`, `generate_api_reference.py` |
-| `.github/` | the tag-based release workflow and its helper scripts |
+| `.github/` | `workflows/pr-checks.yml` (checks on every pull request, [docs/operations/CI.md](docs/operations/CI.md)), `workflows/release.yml` (tag-based release) and helper scripts |
 | `*.html`, `*.css`, `static/` (repository root) | earlier frontend prototypes, kept for reference and **not** served (see [docs/INTEGRATION.md](docs/INTEGRATION.md)) |
 
 ## Requirements
@@ -186,6 +186,8 @@ for the AI service, set the same value as `AI_MATCHING_TOKEN` for the backend.
 | Full backend suite (integration + browser) | see below | a separate `*_test` database, Node.js 22+, Chrome |
 | AI service | `cd ai && env -u CML_AI_TOKEN .venv/Scripts/python -m pytest tests` | the model from step 6; run without `CML_AI_TOKEN` set (the tests send no token), e.g. in a shell where `.env` is not loaded |
 
+**On pull requests:** GitHub Actions (`.github/workflows/pr-checks.yml`) runs a focused subset of 229 security, authentication and database tests, the database script and integrity checks, the AI tests when `ai/` changes, and the documentation checks; the full suite below runs at release time and locally. What runs, estimated times and troubleshooting: [docs/operations/CI.md](docs/operations/CI.md). Run the documentation checks yourself with `python scripts/check_links.py`, `python scripts/check_required_docs.py` and `python scripts/generate_api_reference.py --check`.
+
 The integration tests switch themselves off unless `TEST_DB_URL` points at a **local** database whose
 name ends in `_test`, so they can never touch a real database:
 
@@ -242,7 +244,7 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - **Requirements:** [Software Requirements Specification](docs/SRS.md) (implementation status of every user story), [Traceability table](docs/Traceability_Table.md), [Feature inventory](docs/FEATURE_INVENTORY.md), [user flow and Figma link](docs/UserFlowAndFigma), [case status page: project-derived Charter](docs/CHARTER.md) (the original Milestone 2 Charter and tier are not available)
 - **Architecture and API:** [System architecture](docs/architecture/SYSTEM_ARCHITECTURE.md), [API reference](docs/architecture/API_REFERENCE.md), [configuration and environment variables](docs/architecture/CONFIGURATION.md), [AI service](ai/README.md), [how the application was integrated](docs/INTEGRATION.md)
 - **Database:** [Database guide](docs/database/DATABASE_GUIDE.md), [current ERD](docs/ERD_CURRENT.md) (the [original ERD image](docs/CopyMyLife%20ERD.png) is outdated), [manual SQL scripts](docs/database/MANUAL_SQL_SCRIPTS.md), [backup and recovery](docs/database/BACKUP_AND_RECOVERY.md), [migration strategy (proposal)](docs/database/MIGRATION_STRATEGY.md)
-- **Operations and security:** [Deployment, releases and rollback](docs/DEPLOY.md), [operations, health and incidents](docs/operations/OPERATIONS.md), [security and privacy](docs/security/SECURITY_AND_PRIVACY.md), [security policy and reporting](SECURITY.md)
+- **Operations and security:** [Deployment, releases and rollback](docs/DEPLOY.md), [operations, health and incidents](docs/operations/OPERATIONS.md), [security and privacy](docs/security/SECURITY_AND_PRIVACY.md), [security policy and reporting](SECURITY.md), [pull-request checks (CI)](docs/operations/CI.md)
 - **Quality assurance:** [Running tests](#running-tests), the [test table (328 cases)](docs/qa/test-cases.md), [Week 13 production summary](docs/qa/week13-production-results.md), [issue review and known limitations](docs/qa/week13-issue-review.md), [coverage-gap closure](docs/qa/coverage-gap-closure.md), [production QA runbook](docs/qa/production-qa-runbook.md), [original Week 10 test evidence](docs/qa/week10-original-test-cases.md), the per-story notes in `docs/us-*.md`, the tests run by the [release workflow](.github/workflows/release.yml)
 - **Releases:** [v0.9.2-beta notes](docs/releases/v0.9-beta.md), [0.9.0 beta notes (historical, 2026-11-21)](docs/RELEASE_NOTES.md), [Week 13 final QA (historical)](docs/WEEK13_RELEASE.md), [baseline synchronisation (historical)](docs/BASELINE_SYNC.md)
 - **Milestone 3 defense and submission:** [demo script](docs/defense/MVP3_DEMO_SCRIPT.md), [QA evidence and prepared answers](docs/defense/MVP3_QA.md), [submission information](docs/defense/MVP3_SUBMISSION.md), [live-demo checklist](docs/defense/LIVE_DEMO_CHECKLIST.md)
