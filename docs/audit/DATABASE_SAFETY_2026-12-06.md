@@ -88,9 +88,9 @@ Application-level checks (account deletion refused with 409, concurrent purchase
 | T3 | `check_schema_integrity.py` | **43 PASS, 0 FAIL** |
 | T4 | `check_backup_restore.py` | **18 PASS, 0 FAIL** |
 | T5 | `schema_protections_verify.sql`: bare schema / after scripts / after simulated narrowing | P1 to P3 `MISSING` / all `PASS` / P4 `MISSING`, as designed |
-| T6 | Full backend suite (`./mvnw verify`, isolated `*_test` database, export of the branch) | SUITE_RESULT |
-| T7 | Documentation links (`python scripts/check_links.py`) | LINKS_RESULT |
-| T8 | Secret scan of new and changed files | SECRET_RESULT |
+| T6 | Full backend suite (`./mvnw verify`, isolated `*_test` database, export of the branch) | **BUILD SUCCESS in 57 min 46 s: 1,211 tests, 0 failures, 0 errors, 2 skipped** (`LifestyleMatchingAiIntegrationTest`, needs the live AI service; allowed by the report check). Includes `RewardsPurchaseConcurrencyRegressionTest` and the account-deletion and admin-grant tests |
+| T7 | Documentation links (`python scripts/check_links.py`) | 313 relative links, 0 broken |
+| T8 | Secret scan of new and changed files | pattern scan of the staged diff (password/secret/token assignments, connection strings with passwords, private keys, JWT, cloud and GitHub tokens): 0 hits |
 
 **Not run / not possible:** any check against production or staging; a restore of a real dump; Railway backup features; the uploads volume; point-in-time recovery; performance measurements for DB-07.
 
