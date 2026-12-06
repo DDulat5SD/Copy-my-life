@@ -80,6 +80,7 @@ public class PasswordResetService {
 
         User user = account.get();
 
+        passwordResetTokenRepository.deleteExpired(LocalDateTime.now());
         passwordResetTokenRepository.deleteByUser(user);
 
         String token = UUID.randomUUID().toString();

@@ -18,6 +18,7 @@ Project overview, local installation and test commands: [../README.md](../README
 | what is protected and what is not | [security/SECURITY_AND_PRIVACY.md](security/SECURITY_AND_PRIVACY.md) |
 | what was tested and what passed | [qa/test-cases.md](qa/test-cases.md), [CHARTER.md](CHARTER.md) |
 | how to prepare the Milestone 3 defense | [defense/MVP3_SUBMISSION.md](defense/MVP3_SUBMISSION.md) |
+| what is protected, how to report a vulnerability, what to do in an incident | [security/THREAT_MODEL.md](security/THREAT_MODEL.md), [../SECURITY.md](../SECURITY.md), [operations/INCIDENT_RESPONSE.md](operations/INCIDENT_RESPONSE.md) |
 | what the last repository audit found | [audit/REPO_AUDIT_2026-12-06.md](audit/REPO_AUDIT_2026-12-06.md) |
 | how to back up and restore the database, and what the database safety audit found | [database/BACKUP_AND_RECOVERY.md](database/BACKUP_AND_RECOVERY.md), [audit/DATABASE_SAFETY_2026-12-06.md](audit/DATABASE_SAFETY_2026-12-06.md) |
 
@@ -60,7 +61,12 @@ Project overview, local installation and test commands: [../README.md](../README
 ## 5. Security and privacy
 | Document | Status |
 |---|---|
-| [security/SECURITY_AND_PRIVACY.md](security/SECURITY_AND_PRIVACY.md) | current; technical, **not** a compliance statement or a penetration test |
+| [security/SECURITY_AND_PRIVACY.md](security/SECURITY_AND_PRIVACY.md) | current; technical, **not** a compliance statement or a penetration test; update note 2026-12-06 |
+| [security/THREAT_MODEL.md](security/THREAT_MODEL.md) | current (2026-12-06); assets, actors, threats, status |
+| [security/ACCOUNT_DELETION.md](security/ACCOUNT_DELETION.md) | current; verified behaviour plus a tested design that is **not implemented** |
+| [security/DATA_RETENTION.md](security/DATA_RETENTION.md) | current inventory; the retention schedule is a **proposal** |
+| [../SECURITY.md](../SECURITY.md) | responsible-disclosure policy; contact line to be filled in by the owner |
+| [operations/INCIDENT_RESPONSE.md](operations/INCIDENT_RESPONSE.md) | guidance, never rehearsed |
 
 ## 6. Quality assurance and test evidence
 | Document | Status |
@@ -97,6 +103,7 @@ These four files were deleted by commit `f10516b` ("Delete docs/defense director
 |---|---|
 | [audit/REPO_AUDIT_2026-12-06.md](audit/REPO_AUDIT_2026-12-06.md) | findings with severity, evidence and action |
 | [audit/VALIDATION_2026-12-06.md](audit/VALIDATION_2026-12-06.md) | what was run and what it returned |
+| [audit/SECURITY_PRIVACY_2026-12-06.md](audit/SECURITY_PRIVACY_2026-12-06.md) | security and privacy audit: findings SP-01 to SP-14, verification, fixes, proposals |
 | [audit/DATABASE_SAFETY_2026-12-06.md](audit/DATABASE_SAFETY_2026-12-06.md) | database safety audit: findings DB-01 to DB-11, the SQL ordering defect (reproduced and fixed), integrity probes, backup drill |
 
 ## 10. Other files in `docs/`

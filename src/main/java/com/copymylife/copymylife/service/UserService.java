@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -35,6 +36,9 @@ public class UserService {
     private final PasswordEncoder passwordEncoder;
     private final JdbcTemplate jdbcTemplate;
     private final CosmeticsService cosmeticsService;
+    // A real BCrypt hash nobody can match. Signing in with an unknown address still checks the
+    // password against it, so the answer takes as long as for a known address (SEC audit 2026-12-06).
+    private final String unknownAccountHash;
 
     public UserService (UserRepository userRepository, PasswordEncoder passwordEncoder, JdbcTemplate jdbcTemplate,
                         CosmeticsService cosmeticsService) {
@@ -42,6 +46,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
         this.jdbcTemplate = jdbcTemplate;
         this.cosmeticsService = cosmeticsService;
+        this.unknownAccountHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 
     private String normalizeEmail(String email) {
@@ -121,6 +126,9 @@ public class UserService {
     @Transactional
     public void deleteById(long id){
         jdbcTemplate.update("delete from email_change_requests where user_id = ?", id);
+        // An unused reset link only stores a hash and is worthless once the account is gone; it must
+        // not be what stops the member from deleting the account.
+        jdbcTemplate.update("delete from password_reset_token where user_id = ?", id);
         try {
             userRepository.deleteById(id);
             userRepository.flush();
@@ -171,6 +179,9 @@ public class UserService {
             if (passwordCorrect && !existUser.isBanned()) {
                 return Optional.of(existUser);
             }
+        } else {
+            // Same work as for a known address, so response time does not tell which addresses have accounts.
+            passwordEncoder.matches(loginRequest.getPassword(), unknownAccountHash);
         }
         return Optional.empty();
 
