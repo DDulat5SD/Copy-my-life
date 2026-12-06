@@ -19,6 +19,7 @@ Project overview, local installation and test commands: [../README.md](../README
 | what was tested and what passed | [qa/test-cases.md](qa/test-cases.md), [CHARTER.md](CHARTER.md) |
 | how to prepare the Milestone 3 defense | [defense/MVP3_SUBMISSION.md](defense/MVP3_SUBMISSION.md) |
 | what the last repository audit found | [audit/REPO_AUDIT_2026-12-06.md](audit/REPO_AUDIT_2026-12-06.md) |
+| how to back up and restore the database, and what the database safety audit found | [database/BACKUP_AND_RECOVERY.md](database/BACKUP_AND_RECOVERY.md), [audit/DATABASE_SAFETY_2026-12-06.md](audit/DATABASE_SAFETY_2026-12-06.md) |
 
 ## 1. Requirements and scope
 | Document | Status | Note |
@@ -45,9 +46,9 @@ Project overview, local installation and test commands: [../README.md](../README
 | [database/DATABASE_GUIDE.md](database/DATABASE_GUIDE.md) | current; source-of-truth rules, constraints, deletion, findings |
 | [ERD_CURRENT.md](ERD_CURRENT.md) | current; Mermaid ERD of 40 tables, verified against a fresh schema |
 | [CopyMyLife ERD.png](CopyMyLife%20ERD.png) | **outdated** (13 of 40 tables); Milestone 1 snapshot kept for the course |
-| [database/MANUAL_SQL_SCRIPTS.md](database/MANUAL_SQL_SCRIPTS.md) | current; catalogue of `../db/manual/*.sql` (29 files) |
-| [database/BACKUP_AND_RECOVERY.md](database/BACKUP_AND_RECOVERY.md) | current; separates verified facts from unknowns |
-| [database/MIGRATION_STRATEGY.md](database/MIGRATION_STRATEGY.md) | **proposal**, not adopted |
+| [database/MANUAL_SQL_SCRIPTS.md](database/MANUAL_SQL_SCRIPTS.md) | current; catalogue of `../db/manual/*.sql` (30 files); ordering hazard fixed 2026-12-06 |
+| [database/BACKUP_AND_RECOVERY.md](database/BACKUP_AND_RECOVERY.md) | current; verified facts, unknowns and a tested backup/restore runbook (a proposal, not a policy) |
+| [database/MIGRATION_STRATEGY.md](database/MIGRATION_STRATEGY.md) | **proposal**, not adopted; baselining, manual-SQL handling and guard rails detailed 2026-12-06 |
 | [database/reference/schema-generated-fresh-db.sql](database/reference/schema-generated-fresh-db.sql) | reference only, **do not run** against an existing database |
 
 ## 4. Deployment and operations
@@ -96,6 +97,7 @@ These four files were deleted by commit `f10516b` ("Delete docs/defense director
 |---|---|
 | [audit/REPO_AUDIT_2026-12-06.md](audit/REPO_AUDIT_2026-12-06.md) | findings with severity, evidence and action |
 | [audit/VALIDATION_2026-12-06.md](audit/VALIDATION_2026-12-06.md) | what was run and what it returned |
+| [audit/DATABASE_SAFETY_2026-12-06.md](audit/DATABASE_SAFETY_2026-12-06.md) | database safety audit: findings DB-01 to DB-11, the SQL ordering defect (reproduced and fixed), integrity probes, backup drill |
 
 ## 10. Other files in `docs/`
 `images/` holds the three screenshots used by the README (taken 2026-12-05).

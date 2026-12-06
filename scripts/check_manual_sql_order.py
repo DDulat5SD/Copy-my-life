@@ -73,7 +73,7 @@ def insert_each_type(db, label):
     check(rc == 0, f"{label}: all nine ledger types can be inserted" + ("" if rc == 0 else f" ({err.splitlines()[-1] if err else ''})"))
 
 
-def scenario(n, title, legacy, sequence_after):
+def scenario(n, title, legacy, sequence_after, verify=False):
     db = f"cml_sqlorder_{n}_test"
     print(f"\n== {title} ({db})")
     psql(None, "postgres", sql=f"DROP DATABASE IF EXISTS {db}")
@@ -96,6 +96,10 @@ def scenario(n, title, legacy, sequence_after):
         final = allowed(db)
         check(final == ALL_TYPES, f"{title}: final check allows all nine types (has {len(final)})")
         insert_each_type(db, title)
+        if verify:
+            rc, out, err = psql(None, db, file=os.path.join(MANUAL, "schema_protections_verify.sql"), single=False)
+            missing = [line for line in out.splitlines() if "MISSING" in line]
+            check(rc == 0 and not missing, "schema_protections_verify.sql reports every protection PASS" + (f" ({missing[0][:60]})" if missing else ""))
     finally:
         psql(None, "postgres", sql=f"DROP DATABASE IF EXISTS {db}")
 
@@ -127,7 +131,7 @@ def main():
               ("rewards_admin", ALL_TYPES), ("rewards_items", ALL_TYPES)])
     # 3. Every apply script, twice, in order: nothing may fail on the second run.
     seq = non_verify_scripts()
-    scenario(3, "all apply scripts twice, in order", False, [(n, None) for n in seq] + [(n, None) for n in seq])
+    scenario(3, "all apply scripts twice, in order", False, [(n, None) for n in seq] + [(n, None) for n in seq], verify=True)
 
     print()
     if failures:

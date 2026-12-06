@@ -64,6 +64,28 @@ Naming quirks to know: the table `password_reset_token` is singular (no `@Table`
 
 Whether production has each of these is recorded in the project owner's release notes, not in this repository. Confirm with the read-only checks `rewards_verify.sql`, `rewards_admin_verify.sql`, `rewards_shop_v2_verify.sql` and `email_change_requests_verify.sql` (SELECT only) before relying on them. The earlier statement in `DEPLOY.md` and the README that `users_email_unique.sql` is the only script still needed on an existing database was **incomplete**; see [the audit report](../audit/REPO_AUDIT_2026-12-06.md).
 
+### 4.1 Verified behaviour (database-safety audit, 2026-12-06)
+`python scripts/check_schema_integrity.py` builds a throwaway local database from [reference/schema-generated-fresh-db.sql](reference/schema-generated-fresh-db.sql), applies `users_email_unique.sql`, `rewards_items.sql` and `rewards_admin.sql`, and tries to break each rule below with synthetic rows (each probe in a rolled-back transaction; the three race probes use two real sessions). **43 of 43 pass.** "Needs script" marks a rule a Hibernate-only database does **not** have.
+
+| Rule | Mechanism | Needs script |
+|---|---|---|
+| One account per e-mail ignoring case | `users_email_lower_uq`; the second of two simultaneous sign-ups is rejected | yes (`users_email_unique.sql`) |
+| One ledger row per (member, idempotency key); the same key for different members is fine; also under a two-session race | `uk_reward_transactions_user_key` | no |
+| Ledger accepts exactly the nine types and rejects an unknown one | `reward_transactions_type_check` | fresh: no; existing: yes (and see section 8, D7) |
+| Points never negative, Freezes 0 to 2 | `ck_reward_accounts_points`, `ck_reward_accounts_freezes` | no |
+| One equipped item per cosmetic slot (also under a race); one owned row per member and item | `ux_user_reward_items_equipped_slot`, `uk_user_reward_items_user_item` | the slot index: yes (`rewards_items.sql`) |
+| Admin audit trail cannot be changed: UPDATE, DELETE and TRUNCATE refused; request key unique; reason at least 5 characters; amounts match the action type | triggers `trg_admin_reward_actions_no_change` / `_no_truncate`, `uk_admin_reward_actions_request`, `ck_admin_reward_actions_*` | the triggers: yes (`rewards_admin.sql`) |
+| No self-follow; no duplicate follow; follows in both directions allowed | `ck_user_follows_not_self`, `uk_user_follows_pair` | no |
+| One friendship per unordered pair; unknown status rejected | `uk_friendships_pair` (startup class), `friendships_status_check` | startup class |
+| A routine, post, post comment and routine comment need an existing owner or parent; a routine cannot copy itself | foreign keys, `chk_routines_copied_from_not_self` | no |
+| A report has exactly one target of its own type | `chk_reports_target` | startup class |
+| Soft deletion: `routines.deleted` is NOT NULL and the row stays after being set | column | no |
+| Deleting a member **with a routine** is refused by the database; deleting one with only cascading rows (Rewards account, ledger, owned items) removes them; the admin audit trail is untouched | 18 `NO ACTION` foreign keys to `users` vs the cascading ones | no |
+
+The read-only `db/manual/schema_protections_verify.sql` reports `PASS` or `MISSING` for the six items marked "yes" or "startup class", so an owner can check a real environment without writing SQL.
+
+**Not verified here:** concurrent purchases at application level are covered by the Java test `RewardsPurchaseConcurrencyRegressionTest` family in the full suite (see [the audit](../audit/DATABASE_SAFETY_2026-12-06.md) for the run); the SQL probes show only that the database backstops hold.
+
 ## 5. Deletion, cascade and soft deletion
 
 Of the 68 foreign keys: **29 `ON DELETE CASCADE`**, **4 `ON DELETE SET NULL`**, **35 no action** (the database refuses the delete).
@@ -101,10 +123,16 @@ Of the 68 foreign keys: **29 `ON DELETE CASCADE`**, **4 `ON DELETE SET NULL`**, 
 | D3 | Account deletion is refused for any member with routines; no erasure policy. | Medium | Define a retention and erasure policy before promising deletion to members. |
 | D4 | `admin_reward_actions` has no FKs (by design) and no scheduled retention rule. | Low | Keep; document in privacy notes. |
 | D5 | Hibernate-generated constraint names are hashes. | Low | Reference constraints by column in scripts, as the existing ones do. |
-| D6 | Production schema cannot be re-verified from the repository. | Info | Re-run a read-only schema comparison against a fresh backup before each release that touches entities. |
+| D6 | Production schema cannot be re-verified from the repository. | Info | Re-run a read-only schema comparison against a fresh backup before each release that touches entities, and run `db/manual/schema_protections_verify.sql` (SELECT only) on each environment. |
+| D7 | **`rewards_items.sql` re-run after `rewards_admin.sql` narrowed the ledger check to five types and made every admin grant fail.** Reproduced 2026-12-06 on PostgreSQL 18. | High | **Fixed in the scripts** (guarded replacement) with a regression check, `scripts/check_manual_sql_order.py`; nothing applied to production or staging. See [MANUAL_SQL_SCRIPTS.md](MANUAL_SQL_SCRIPTS.md) Hazards. |
+| D8 | 18 foreign keys to `users` are `NO ACTION` (calendar events, e-mail change requests, friendships (2), habit completions, habits, liked and saved routines, password reset tokens, reports (3), routine comments, completions, ratings, routines, saved habits, site ratings). Any such row blocks `DELETE FROM users`; the other 19 cascade. | Medium | Part of D3: decide the erasure policy first (anonymise, or delete in dependency order inside one reviewed transaction), then write it as a script; do not change the keys without that decision. |
+| D9 | 31 foreign-key columns have no index that starts with them (for example `routines.user_id`, `routine_comments.routine_id`, `routine_completions.user_id`, `habits.routine_id`, `calendar_events.user_id`). Measured on the fresh schema 2026-12-06 with `pg_constraint` against `pg_index`. | Low now (small tables), Medium as data grows | Not changed. If listings slow down, add the indexes with additive `CREATE INDEX IF NOT EXISTS` scripts, and verify with `EXPLAIN` on a restored copy first. |
+| D10 | `users.role` is free text (`varchar(255)`) with no `CHECK`; other enum columns have one. | Low | Not changed; the application writes only known values. A check would need a script, because Hibernate never adds one to an existing table. |
+| D11 | Backup policy, RPO and RTO unknown; restore of a real dump never timed. | High (unverified) | See the runbook in [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md); the owner answers the four questions there. |
 
 ## 9. How to regenerate the reference schema (isolated database only)
 1. Create an empty database whose name ends in `_test` on a **local** PostgreSQL (never production, never staging).
 2. Start the backend once against it with test-only environment values (README step 3), wait for `Started CopyMyLifeApplication`, stop it.
 3. `pg_dump --schema-only --no-owner <db>` and remove the `\restrict` lines.
 4. Compare table and column names with [ERD_CURRENT.md](../ERD_CURRENT.md); update the ERD if they differ.
+5. Run the three local checks against a **local** superuser connection and expect all to pass: `python scripts/check_manual_sql_order.py ...` (82 checks), `python scripts/check_schema_integrity.py ...` (43 probes), `python scripts/check_backup_restore.py ...` (18 checks). Each creates and drops its own `cml_*_test` databases and refuses a non-local host.
