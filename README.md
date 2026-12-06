@@ -256,6 +256,7 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - Beknur Kurishbayev — Frontend Developer
 - Daulet Akhmetzhanuly — UI/UX Designer
 - Dulat Daniyar — Project Manager and Frontend Developer
+- Bahir Suleman - 	QA Tester
 
 ## Known limitations
 
