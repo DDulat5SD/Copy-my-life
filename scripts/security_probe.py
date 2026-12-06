@@ -13,6 +13,7 @@ import base64
 import hashlib
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -103,12 +104,9 @@ def psql(sql):
     return r.stdout.strip()
 
 
-_ip = [0]
-
-
 def fresh_ip():
-    _ip[0] += 1
-    return f"198.51.{100 + _ip[0] // 250}.{_ip[0] % 250 + 1}"  # documentation range: counted as a distinct public client
+    # A random address from a public-looking range: the per-address limits count it as its own client.
+    return f"198.{random.randint(20, 250)}.{random.randint(0, 250)}.{random.randint(1, 250)}"
 
 
 def register(tag, xff=None):
