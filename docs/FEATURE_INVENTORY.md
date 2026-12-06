@@ -6,7 +6,7 @@ Date: 2026-12-05. Built from the code of this repository's `main` (`c927eb8`) an
 
 - 31 HTML pages (`src/main/resources/static`): `Explore.html`, `admin-categories.html`, `admin-comments.html`, `admin-dashboard.html`, `admin-habit-view.html`, `admin-habits.html`, `admin-login.html`, `admin-posts.html`, `admin-profile.html`, `admin-reports.html`, `admin-rewards.html`, `admin-routine-view.html`, `admin-routines.html`, `admin-users.html`, `community.html`, `confirm-email.html`, `forgot-password.html`, `halloween-routine.html`, `index.html`, `login.html`, `main.html`, `onboarding.html`, `posts.html`, `profile.html`, `reset-password.html`, `routine-run.html`, `routine.html`, `signin.html`, `todo-lists.html`, `top-routines.html`, `user-profile.html`.
 - 38 controller classes (210 endpoint mappings) in `controller/`, their services in `service/`, 40 JPA entities in `model/` (40 tables in the live schema, see [ERD_CURRENT.md](ERD_CURRENT.md)), the security rules in `config/SecurityConfig`, the scheduled job and the seeders.
-- 76 automated test classes (1,210 tests, 2 skipped live-AI) and 38 browser-check scripts in `src/test/e2e`.
+- 79 automated test classes (1,220 tests on 2026-12-06, 2 skipped live-AI) and 38 browser-check scripts in `src/test/e2e`.
 - Commits and merged pull requests since the SRS was last revised (PRs #4 to #14).
 
 ## Background tasks, notifications and administration
