@@ -22,6 +22,8 @@
 --                                 their idempotency key is "PURCHASE:" + the request's
 --                                 Idempotency-Key. FREEZE_USED rows record automatic Freezes.
 --
+-- Order-safe: step 1 only ever widens the check; see the DO block at the end.
+--
 -- Rollback: the previous release ignores the new table, column and index, so going back needs
 -- no database step. Do not narrow the type check again while PURCHASE or FREEZE_USED rows exist.
 -- To remove the shop for good (only after going back; this loses every owned item):
@@ -45,6 +47,20 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_user_reward_items_equipped_slot
 
 ALTER TABLE reward_transactions ADD COLUMN IF NOT EXISTS item_code VARCHAR(40);
 
-ALTER TABLE reward_transactions DROP CONSTRAINT IF EXISTS reward_transactions_type_check;
-ALTER TABLE reward_transactions ADD CONSTRAINT reward_transactions_type_check
-    CHECK (type IN ('CHECK_IN', 'ROUTINE_80', 'ROUTINE_100', 'PURCHASE', 'FREEZE_USED'));
+-- Widen the type check only when it does not yet allow PURCHASE and FREEZE_USED. A check that
+-- is already wider (the administrator types from rewards_admin.sql, or a fresh Hibernate schema)
+-- is left alone, so running this script again later never narrows it (audit 2026-12-06, F-03).
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'reward_transactions_type_check'
+          AND conrelid = 'reward_transactions'::regclass
+          AND pg_get_constraintdef(oid) LIKE '%PURCHASE%'
+          AND pg_get_constraintdef(oid) LIKE '%FREEZE_USED%') THEN
+        ALTER TABLE reward_transactions DROP CONSTRAINT IF EXISTS reward_transactions_type_check;
+        ALTER TABLE reward_transactions ADD CONSTRAINT reward_transactions_type_check
+            CHECK (type IN ('CHECK_IN', 'ROUTINE_80', 'ROUTINE_100', 'PURCHASE', 'FREEZE_USED'));
+    END IF;
+END
+$$;

@@ -61,10 +61,24 @@ CREATE INDEX IF NOT EXISTS idx_reward_transactions_created ON reward_transaction
 CREATE INDEX IF NOT EXISTS idx_reward_transactions_local_date ON reward_transactions (local_date);
 
 -- 1. The ledger accepts the four administrator types (and still every earlier one).
-ALTER TABLE reward_transactions DROP CONSTRAINT IF EXISTS reward_transactions_type_check;
-ALTER TABLE reward_transactions ADD CONSTRAINT reward_transactions_type_check
-    CHECK (type IN ('CHECK_IN', 'ROUTINE_80', 'ROUTINE_100', 'PURCHASE', 'FREEZE_USED',
-                    'ADMIN_GRANT', 'ADMIN_CORRECTION', 'ADMIN_GIFT', 'ADMIN_GIFT_REVOKE'));
+-- Replaced only when one of the four administrator types is missing, so a second run changes nothing.
+DO $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'reward_transactions_type_check'
+          AND conrelid = 'reward_transactions'::regclass
+          AND pg_get_constraintdef(oid) LIKE '%ADMIN_GRANT%'
+          AND pg_get_constraintdef(oid) LIKE '%ADMIN_CORRECTION%'
+          AND pg_get_constraintdef(oid) LIKE '%ADMIN_GIFT_REVOKE%'
+          AND pg_get_constraintdef(oid) LIKE '%ADMIN_GIFT%') THEN
+        ALTER TABLE reward_transactions DROP CONSTRAINT IF EXISTS reward_transactions_type_check;
+        ALTER TABLE reward_transactions ADD CONSTRAINT reward_transactions_type_check
+            CHECK (type IN ('CHECK_IN', 'ROUTINE_80', 'ROUTINE_100', 'PURCHASE', 'FREEZE_USED',
+                            'ADMIN_GRANT', 'ADMIN_CORRECTION', 'ADMIN_GIFT', 'ADMIN_GIFT_REVOKE'));
+    END IF;
+END
+$$;
 
 -- 2. Append-only.
 CREATE OR REPLACE FUNCTION admin_reward_actions_append_only() RETURNS trigger

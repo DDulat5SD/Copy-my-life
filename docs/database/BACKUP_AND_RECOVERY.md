@@ -1,6 +1,6 @@
 # Backup and recovery
 
-Status date: **2026-12-06**. This document separates **what is verified**, **what is unknown** and **a recommended procedure**. It does not claim that an automated backup policy exists.
+Status date: **2026-12-06** (runbook in sections 5 to 10 added the same day by the database-safety audit). This document separates **what is verified**, **what is unknown** and **a recommended procedure**. It does not claim that an automated backup policy exists.
 
 ## 1. What is verified
 
@@ -46,3 +46,87 @@ The project owner must check these in the Railway dashboard and record the answe
 | Is the uploads volume backed up? | Project owner | **unknown** |
 | Where are the manual dumps kept, who can open them, and for how long? | Project owner | local to the owner's computer (not in Git); retention **unknown** |
 | Has a full restore into a fresh service been timed? | Project owner | **no record** |
+
+---
+
+# Runbook (added 2026-12-06, database-safety audit)
+
+Sections 1 to 4 above are the facts and the decision tree. Sections 5 to 10 are the commands. **Everything below was rehearsed only on a synthetic local database** (see section 8); no production data was copied and nothing was run against Railway. It is a **proposal for the owner to adopt**, not a policy that exists: this repository does not show that Railway backups are enabled, and none is claimed.
+
+## 5. Taking a backup
+Run from a machine with PostgreSQL 18 client tools (the `pg_dump` major version must be at least the server's). Get the connection details from the Railway dashboard at run time; do not type them into a file, a chat or a commit. Prefer the environment (`PGHOST`, `PGPORT`, `PGUSER`, `PGDATABASE`, `PGPASSWORD`) over a command-line URL so the password does not land in shell history.
+
+```
+pg_dump -Fc --no-owner --no-privileges -f copymylife-before-<change>-<yyyymmdd>.dump
+sha256sum copymylife-before-<change>-<yyyymmdd>.dump        # PowerShell: Get-FileHash -Algorithm SHA256 <file>
+```
+- `-Fc` (custom format) is compressed, can be listed and restored selectively; keep it as the standard format. A plain-SQL dump (`pg_dump` with no `-F`) is also restorable with `psql -v ON_ERROR_STOP=1 --single-transaction` and was tested.
+- `--no-owner --no-privileges` lets the dump restore under any local role.
+- `pg_dump` takes a consistent snapshot without blocking readers or writers; it does not include roles or other databases (not needed here).
+- Keep the file **outside the repository**, in a folder only the owner can read. It contains member data: personal data and password hashes.
+
+## 6. Validating a backup (every time; a dump nobody has opened is not a backup)
+1. The size is plausible and non-zero; the SHA-256 is recorded next to the file name.
+2. `pg_restore --list <dump>` succeeds and shows `TABLE DATA` entries (it reads the archive's table of contents; a damaged archive fails here or at the next step).
+3. Restore into a **new, empty, local database whose name ends in `_test`** (section 7) and run the checks below. A backup that has never been restored has not been tested.
+
+## 7. Restoring into a new isolated database
+```
+createdb copymylife_restore_test                       # use the ICU locale from the README if the dump needs it
+pg_restore --no-owner --no-privileges --exit-on-error -d copymylife_restore_test <dump>
+```
+- **Never** restore over the database that serves traffic, and never into staging (it must not hold member data).
+- `--exit-on-error` stops at the first problem instead of leaving a half-restored database. For a plain dump use `psql -v ON_ERROR_STOP=1 --single-transaction -f <file> -d copymylife_restore_test`.
+- Then run these **consistency checks** against the restored copy (all read-only):
+  1. Row counts per table match the figures noted when the dump was taken (`SELECT count(*)` per table; `scripts/check_backup_restore.py` shows a scripted version for the synthetic drill).
+  2. `psql -f db/manual/schema_protections_verify.sql -d copymylife_restore_test`: every row `PASS`. A restore of an older dump may legitimately show `MISSING`; that tells you which scripts in [MANUAL_SQL_SCRIPTS.md](MANUAL_SQL_SCRIPTS.md) to run before use.
+  3. `rewards_verify.sql` and `rewards_admin_verify.sql`: read the expected result written above each query.
+  4. Referential check: no orphans, for example `SELECT count(*) FROM routines r LEFT JOIN users u ON u.id = r.user_id WHERE u.id IS NULL` returns 0 (the foreign keys already guarantee this; a non-zero result means the restore was incomplete).
+  5. Start the backend of the release you intend to deploy against the restored copy, with test-only variables, and read the log for schema errors.
+  6. Sequences continue past the highest id (the drill inserted a row after restoring and got the next id).
+
+## 8. What was actually tested (2026-12-06, synthetic data, PostgreSQL 18 on 127.0.0.1)
+`python scripts/check_backup_restore.py --host 127.0.0.1 --port <p> --user <superuser> --bin <postgres bin folder>` builds a throwaway database from the reference schema plus the hand-written scripts and a handful of made-up rows, then:
+
+| Step | Result |
+|---|---|
+| `pg_dump -Fc` of the source | succeeded (about 125 KB, under a second) |
+| `pg_restore --list` | reads the archive, shows table data |
+| `pg_restore --exit-on-error` into a new database | succeeded in about 0.4 s |
+| Row counts of every table, source vs restore | identical |
+| Structure signature (columns, constraints, indexes, triggers, sequences) | identical |
+| Restored database refuses: update of the audit trail, case-variant e-mail, second equipped item in a slot | yes, all three |
+| Identity sequences after restore | continue (next id correct) |
+| Plain-SQL dump restored with `ON_ERROR_STOP` in one transaction | identical to the source |
+| A deliberately damaged archive | refused by `pg_restore` |
+
+All 18 checks of the script passed. **Not tested:** restore time or size of the real production database (unknown), Railway's own backup or snapshot features, point-in-time recovery, the uploads volume, any real dump.
+
+## 9. Policy proposals for the owner to decide
+**Uploaded files (outside PostgreSQL).** Profile photos and post images are files on the volume mounted at `/app/uploads`; a database dump does not contain them and a restored database may name files that are gone. Proposal: copy the volume's contents (Railway CLI or a one-off job) whenever a database dump is taken for a release and name both with the same date; accept that images uploaded after the last copy are lost; record whether Railway snapshots the volume (unknown today).
+
+**Retention (suggestion; adjust to what the owner can store safely).** Before every release that changes the schema: keep that dump until the release has run one week without incident. In addition: a weekly dump kept for 4 weeks, a monthly dump kept for 3 months, and one copy off the owner's laptop (an encrypted drive or private storage the owner controls). Delete dumps beyond retention: each is a copy of member data that a privacy notice would have to account for ([SECURITY_AND_PRIVACY.md](../security/SECURITY_AND_PRIVACY.md)).
+
+**Objectives (proposals, not commitments; none is measured).**
+
+| | Proposal | What it means | What must be true first |
+|---|---|---|---|
+| RPO (data you can lose) | 24 hours | at most one day of member activity | a daily dump or provider backup, confirmed running |
+| RTO (time to be back) | 4 hours | new database restored, backend repointed, smoke test done | one timed restore of a realistic-size dump, recorded in section 10 |
+
+Until a daily backup exists and a timed restore is recorded, the honest current position is: **RPO = the time since the last manual dump; RTO = unknown.**
+
+**Recovery tests.** Once per term, and after any change to this procedure: take a dump, restore it into a `_test` database, run the section 7 checks, and write the date, dump size, restore time and result in section 10. A failed drill is a finding, not an embarrassment.
+
+**Rollback decision procedure (use this order).**
+1. *Is the problem the code?* If the data is intact, redeploy the previous deployment. All schema changes so far are additive, so no database step is needed ([DEPLOY.md](../DEPLOY.md#rollback)).
+2. *Is the data wrong but the schema fine?* Stop the write path (a feature flag if one exists), restore the last good dump into a **separate** database, compare, and repair only the affected rows with a reviewed script. Do not overwrite production wholesale.
+3. *Is the database unusable?* Create a new PostgreSQL service, restore the latest dump, run the missing scripts (section 7, check 2), repoint `DB_URL`, deploy, smoke-test. Say openly what was lost between the dump and the incident.
+4. *Is the dump itself in doubt?* Fall back to the previous dump; never delete older dumps while the incident is open.
+5. Whatever is chosen, write down the decision, who made it and the times, and take a fresh dump of the target **before** changing it.
+
+## 10. Drill log
+| Date | Who | What | Result |
+|---|---|---|---|
+| 2026-12-06 | database-safety audit (Claude Code, for the project owner) | synthetic database, `scripts/check_backup_restore.py` | 18 of 18 checks passed; no production or staging involved |
+| *(owner)* | | first restore of a real dump into a `_test` database, timed | **not done** |

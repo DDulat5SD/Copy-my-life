@@ -4,6 +4,8 @@ Generated on 2026-12-05 from the **actual PostgreSQL schema** of the production 
 
 > **Source-of-truth note (2026-12-06).** The tables and columns below were compared with a schema created from scratch by the current code on an isolated local PostgreSQL: **40 tables, 284 columns, identical**. What the diagram does not show: check constraints, triggers and partial or expression indexes, some of which exist only if a script from `db/manual` was run (see [database/DATABASE_GUIDE.md](database/DATABASE_GUIDE.md) and [database/MANUAL_SQL_SCRIPTS.md](database/MANUAL_SQL_SCRIPTS.md)). When the entities change, update this file; when this file and the entity classes disagree, the entity classes are right.
 
+> **Database-safety audit (2026-12-06).** Re-checked against the reference schema: no table or column changed. The diagram still omits triggers, partial and expression indexes and `CHECK` constraints; [database/DATABASE_GUIDE.md](database/DATABASE_GUIDE.md) section 4.1 lists the verified rules and `db/manual/schema_protections_verify.sql` checks the ones a Hibernate-only database lacks.
+
 ## Entity-relationship diagram
 
 ```mermaid
