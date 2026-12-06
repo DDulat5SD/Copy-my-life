@@ -75,7 +75,7 @@ Columns: *Team repo* = present in this repository; *Production source* = present
 
 ## Not committed anywhere
 
-The production working directory (`C:\Users\ASUS\IdeaProjects\CopyMyLife`) holds uncommitted local files: a modification of `ExploreRoutineSeeder.java`, `AdminPasswordGenerator.java`, `Explore back.html` and a backup stylesheet. They are not part of any commit, are not deployed and are not documented as features.
+The owner's local checkout of the production source repository (`Elsico12/CopyMyLife`) holds uncommitted local files: a modification of `ExploreRoutineSeeder.java`, `AdminPasswordGenerator.java`, `Explore back.html` and a backup stylesheet. They are not part of any commit, are not deployed and are not documented as features.
 
 ## Uncertain or unverified
 

@@ -18,8 +18,7 @@ activations per batch) and its vector is cached in memory by its text.
 
 The model files are **not** in Git. Point `CML_AI_MODEL_DIR` at a folder holding
 `onnx/model_quint8_avx2.onnx` and `tokenizer.json` (default: `ai/models/multilingual-minilm`,
-ignored by Git). On the development PC they are in
-`C:\Users\ASUS\IdeaProjects\CopyMyLife-AI\models\multilingual-minilm`.
+ignored by Git). Download them with `python download_model.py <folder>` (the files and their SHA-256 are pinned in `model-manifest.json`); keep the folder outside Git.
 
 ## Score
 
