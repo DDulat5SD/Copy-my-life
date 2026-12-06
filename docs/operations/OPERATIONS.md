@@ -51,6 +51,9 @@ Read-only production smoke test used by QA: [production-readonly-checks.py](../q
 
 Release history: `v0.9.0` (2026-11-21, the only run of the release workflow), `v0.9.1-beta` (unpublished tag), **`v0.9.2-beta`** (published pre-release, commit `c927eb8`). Notes: [RELEASE_NOTES.md](../RELEASE_NOTES.md) (historical) and [releases/v0.9-beta.md](../releases/v0.9-beta.md).
 
+### Pull-request checks (added 2026-12-06)
+`.github/workflows/pr-checks.yml` runs on every pull request (not on pushes or tags): a focused test subset, database script and integrity checks on throwaway PostgreSQL 18 databases, the AI tests when `ai/` changes, and documentation consistency checks. It uses **no secrets**, never contacts staging or production and never deploys; the release path above is unchanged. What it runs, how long it takes, how to reproduce a failure and its limits: [CI.md](CI.md). Not yet run on GitHub at the time of writing.
+
 ## 6. Rollback
 
 | Scope | How | Database step |

@@ -64,7 +64,7 @@ Secrets exist only as Railway variables and the owner's local files; `.env` is g
 | S3 | CSP is report-only and allows inline scripts | Medium | Remove inline scripts, then enforce with nonces |
 | S4 | JWT is kept in `localStorage` (readable by injected script); no refresh/rotation | Medium | Keep XSS defences strict; consider httpOnly cookies with CSRF protection in a later design |
 | S5 | Rate limits are per instance and in memory | Low | Fine for one instance; move to a shared store before scaling out |
-| S6 | No dependency or secret scanning in CI; no CI on pull requests | Medium | Enable Dependabot alerts and secret scanning on the repository (settings, no code change) |
+| S6 | No dependency or secret scanning in CI (a pull-request workflow with a small credential-pattern check and focused security tests exists since 2026-12-06, see [../operations/CI.md](../operations/CI.md); it is not a scanner) | Medium | Enable Dependabot alerts and secret scanning on the repository (settings, no code change) |
 | S7 | No penetration test, no recorded security review by anyone outside the team | Medium | State this honestly in the defense; schedule a review if the product is promoted |
 | S8 | Administrator accounts are created by editing the database; no 2FA; no admin sign-in lockout beyond the shared rate limits | Low | Document who holds ADMIN; consider 2FA later |
 | S9 | Unauthenticated access answers 403, not 401 (except the admin Rewards API) | Info | Clients must treat 403 as "sign in again" |

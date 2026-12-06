@@ -8,7 +8,8 @@ at least one test and no skipped tests, unless it is explicitly allowed to skip.
 
 Usage:
     python check_test_reports.py <reports-dir> <test-source-dir>
-        [--allow-skip SimpleClassName ...] [--only SimpleClassName ...]
+        [--allow-skip SimpleClassName] [--only SimpleClassName]
+    (repeat the option once per class: --only A --only B)
 
 --only checks just the named classes, for a job that runs a subset of the suite.
 """
