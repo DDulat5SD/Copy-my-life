@@ -347,9 +347,6 @@ As an administrator, I want to ban and unban members and list all accounts so th
 - **US-46-AC2** Given a banned author, when others browse, then that author's routines are not shown.
 - **US-46-AC3** Given a non-administrator, when they call the ban API, then it is refused.
 
-**US-47. Publish Video Posts**  
-As a user, I want to publish a video post up to 50 MB so that I can show my day in motion.
-- **US-47-AC1** Given a video up to 50 MB, when the user publishes it, then it uploads in under 10 seconds and plays in the post.
 
 ---
 
@@ -441,7 +438,7 @@ As a user, I want to publish a video post up to 50 MB so that I can show my day 
 | US-44 | Administrator Rewards Management | Privacy & Moderation | - | Not prioritised (added Week 14) | Done |
 | US-45 | Home Page with Starter Routines and Site Statistics | Discovery | - | Not prioritised (added Week 14) | Done |
 | US-46 | Ban and Unban Members | Privacy & Moderation | - | Not prioritised (added Week 14) | Done |
-| US-47 | Publish Video Posts | Content Sharing | - | Not prioritised (added Week 14) | Deferred |
+
 
 
 **Won't have (this version):** direct messaging, live streaming, paid content or subscriptions, advertising, native iOS/Android apps.
@@ -508,11 +505,10 @@ locally as described in the README. Test classes are under
 | US-44 Administrator Rewards Management | Done | `/admin-api/rewards/*` (`AdminRewardController`, `AdminRewardService`, entity `AdminRewardAction`); page `admin-rewards.html`; switched on only by `app.rewards.admin.grants.enabled`. Tests: `AdminRewardsRegressionTest`, `AdminRewardsGrantsOffRegressionTest`, `AdminRewardsSwitchedOffRegressionTest`; browser check `admin-rewards-check.mjs`. |
 | US-45 Home Page with Starter Routines and Site Statistics | Done | `main.html`, `index.html`, `GET /site-stats` (rating, routines, users, creators), `GET /routines/built-in` (43 built-in routines). Tests: `OnboardingProfileHomeRegressionTest` (home shows the create card and three built-in routines), `AdminContentManagementRegressionTest`. |
 | US-46 Ban and Unban Members | Done | `GET /admin-api/users`, `PUT /admin-api/users/{id}/ban` and `/unban` (`AdminUserController`); a banned user cannot sign in (`UserService`) and the routines of banned authors are hidden (`RoutineAccessService`). Tests: `AdminContentManagementRegressionTest`, `BannedAuthorRoutineVisibilityRegressionTest`, `AuthProfilePrivacyRegressionTest`. |
-| US-47 Publish Video Posts | Deferred | Not implemented. Posts accept images up to 5 MB only (`PostService`); NFR-03 (video up to 50 MB) is not met.. Tests: None. |
 
 ### Release scope
 
-- **User stories:** 47 in total. Original 28: 28 Done (13 of 13 Must, 9 of 9 Should, 6 of 6 Could). Added in Week 14: 17 Done, 1 Partial (US-41, cover images), 1 Deferred (US-47, video posts). **No Must-have requirement is unfinished.**
+- **User stories:** 46 in total. Original 28: 28 Done (13 of 13 Must, 9 of 9 Should, 6 of 6 Could). Added in Week 14: 17 Done, 1 Partial (US-41, cover images). **No Must-have requirement is unfinished.**
 - **Outside the user stories:**
   - *Video posts* (mentioned in 1.2 and NFR-03) are not supported: posts take images up to 5 MB (now US-47, Deferred).
   - *NFR-01, NFR-02, NFR-06* (load times, search time, first-routine time) have not been measured formally.
@@ -529,7 +525,6 @@ The team confirmed (2026-12-05) that it **does not have the original Milestone 2
 |---|---|
 | US-01 to US-28 | **Documented SRS scope.** They were written in the SRS before the implementation and are implemented as documented. Their membership in the instructor-approved Milestone 2 scope is *not verified*. |
 | US-29 to US-46 | **Additional features implemented outside the documented SRS.** No evidence of instructor approval exists. They are documented for completeness and are not claimed as Milestone 2 or Milestone 3 graded scope. The code freeze (from 2026-12-05) means they were not added after it; their dates are in the Git history. |
-| US-47 | **Documented but never implemented** (video posts: 1.2 and NFR-03). Deferred. |
 
 ## 9. Known documentation and evidence gaps
 
