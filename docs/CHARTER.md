@@ -9,12 +9,14 @@ CopyMyLife is a web platform on which people explore, copy and track daily routi
 | Scope | Stories | Criteria | With a manual test | With production evidence | Final result |
 |---|---|---|---|---|---|
 | **Original SRS scope** (US-01 to US-28) | 28 | 82 | 73 | 29 | All implemented as documented (all Done); 9 criteria are covered by automated tests only |
-| **Added after the SRS** (US-29 to US-47, Week 14 audit; **not claimed as agreed scope**) | 19 | 58 | 48 | 14 | 17 Done, US-41 Partial, US-47 Deferred (video posts not implemented) |
-| **Total** | 47 | 140 | 121 | 43 | 45 Done, 1 Partial, 1 Deferred |
+| **Added after the SRS** (US-29 to US-46, Week 14 audit; **not claimed as agreed scope**) | 18 | 57 | 48 | 14 | 17 Done, US-41 Partial |
+| **Total** | 46 | 139 | 121 | 43 | 45 Done, 1 Partial; 13 of 13 Must-have stories Done |
+
+US-47 (video posts) is a historical, out-of-scope entry: never built, not counted in this table.
 
 Per-story results are in the appendix; per-criterion results (every `US-nn-ACm` with its test cases and evidence) are in [Traceability_Table.md](Traceability_Table.md). A criterion's **production** evidence is a result on the production site (read-only checks or dedicated QA accounts); staging and automated results are counted separately.
 
-## Criteria without a manual test (19) and criteria not met
+## Criteria without a manual test (18) and criteria not met
 - **US-02-AC5**: needs an administrator ban
 - **US-03-AC2**: browser Cancel action; automated only
 - **US-04-AC2**: needs a state with no public routines
@@ -33,7 +35,6 @@ Per-story results are in the appendix; per-criterion results (every `US-nn-ACm` 
 - **US-44-AC2**: needs an administrator account
 - **US-46-AC1**: needs an administrator ban
 - **US-46-AC2**: needs a banned author; automated only
-- **US-47-AC1**: NOT IMPLEMENTED (video posts, Deferred)
 
 ## Test results behind these numbers
 - **Production** (deployment `042aefdc`, commit `a69a8e2`, 2026-12-05): 48-case table 43 PASS, 5 PASS on staging only, 0 BLOCKED, 0 current FAIL (TC-10, a Minor sign-in message bug, failed at the first run and is kept as history; fixed by PR #13, Issue #12). 21 of 21 read-only checks PASS. Dedicated QA accounts passed 125 further steps (TC-198 to TC-328), including follow, like, comment, copy, visibility and one Shop purchase. Only QA accounts and their own synthetic data were used.
@@ -50,7 +51,7 @@ This maps evidence to the columns of the requirements document. **It does not st
 | Documentation | README with setup and screenshots; [SRS.md](SRS.md) with a status for every story; [ERD_CURRENT.md](ERD_CURRENT.md); architecture section in the README. **No separate API reference and no decision records were found.** |
 
 ## Known limitations (stated honestly)
-Video posts are not implemented (US-47, Deferred); Halloween cover images were removed (US-41, Partial); mail flows and administrator functions were not run end to end; the 19 criteria above have no manual test; the pull-request history shows no recorded reviews (0 on 21 PRs); Chrome only; Rewards are off on staging.
+Video posts are not implemented (US-47, historical and out of scope); Halloween cover images were removed (US-41, Partial); mail flows and administrator functions were not run end to end; the 18 criteria above have no manual test; the pull-request history shows no recorded reviews (0 on 21 PRs); Chrome only; Rewards are off on staging.
 
 ## Appendix: per-story result
 | Story | Title | SRS status | Criteria | With manual test | With production evidence | Result |
@@ -101,4 +102,4 @@ Video posts are not implemented (US-47, Deferred); Halloween cover images were r
 | US-44 | Administrator Rewards Management | Done | 3 | 1 | 1 | Delivered; no manual test for AC1, AC2 |
 | US-45 | Home Page with Starter Routines and Site Statistics | Done | 2 | 2 | 1 | Delivered |
 | US-46 | Ban and Unban Members | Done | 3 | 1 | 0 | Delivered; no manual test for AC1, AC2 |
-| US-47 | Publish Video Posts | Deferred | 1 | 0 | 0 | **Not delivered (deferred)**; no manual test for AC1 |
+| US-47 | Publish Video Posts | Out of scope (historical) | - | - | - | Not counted; never built |

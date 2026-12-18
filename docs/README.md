@@ -42,7 +42,7 @@ Project overview, local installation and test commands: [../README.md](../README
 ## 1. Requirements and SRS
 | Document | Status | Note |
 |---|---|---|
-| [SRS.md](SRS.md) | current (course-required) | 47 stories (45 Done, 1 Partial, 1 Deferred), 140 acceptance criteria |
+| [SRS.md](SRS.md) | current (course-required) | 46 stories (45 Done, 1 Partial), 139 acceptance criteria, 13 of 13 Must-have Done; US-47 is historical and out of scope |
 | [Traceability_Table.md](Traceability_Table.md) | current (course-required) | story -> criterion -> test case matrix; **generated**, do not hand-edit counts |
 | [CHARTER.md](CHARTER.md) | current (course-required) | **project-derived** status page. The original Milestone 2 Charter and tier are not available to the team; no tier or instructor approval is claimed |
 | [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md) | current (Week 14) | every implemented feature, its story and where it runs |
@@ -92,7 +92,7 @@ Project overview, local installation and test commands: [../README.md](../README
 | Document | Status |
 |---|---|
 | [qa/test-cases.md](qa/test-cases.md) | current; 328 cases, production and staging kept separate |
-| [qa/coverage-gap-closure.md](qa/coverage-gap-closure.md) | current; 121 of 140 criteria have a manual test; the 19 gaps and why |
+| [qa/coverage-gap-closure.md](qa/coverage-gap-closure.md) | current; 121 of 139 release-scope criteria have a manual test; the 18 gaps and why (historical document: it still lists out-of-scope US-47) |
 | [qa/production-qa-runbook.md](qa/production-qa-runbook.md) | current status block on top; the body is the historical how-to |
 | [qa/week13-production-results.md](qa/week13-production-results.md) | historical summary with dated updates |
 | [qa/week13-issue-review.md](qa/week13-issue-review.md) | current; issues, labels, known limitations |

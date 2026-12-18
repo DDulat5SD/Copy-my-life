@@ -3,7 +3,7 @@
 **Course:** SOE 205 Capstone Project  
 **Team size:** 4 (UI/UX Designer, Frontend Developer 1, Frontend Developer 2, Backend Developer)
 
-> **Revision, Week 14 (2026-12-05):** this audit checked every user story against the code of this repository (`main` at `c927eb8`), added the stories US-29 to US-47 for functionality that was implemented but undocumented (or documented but not implemented), numbered every acceptance criterion (`US-nn-ACm`), and recorded implementation status separately from QA status. The original 28 stories keep their IDs and text; criteria added later are marked. See [Traceability_Table.md](Traceability_Table.md), [qa/test-cases.md](qa/test-cases.md) and [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md).
+> **Revision, Week 14 (2026-12-05):** this audit checked every user story against the code of this repository (`main` at `c927eb8`), added the stories US-29 to US-46 for functionality that was implemented but undocumented (US-47, video posts, is recorded only as a historical entry: documented but never built, out of scope and not counted), numbered every acceptance criterion (`US-nn-ACm`), and recorded implementation status separately from QA status. The original 28 stories keep their IDs and text; criteria added later are marked. See [Traceability_Table.md](Traceability_Table.md), [qa/test-cases.md](qa/test-cases.md) and [FEATURE_INVENTORY.md](FEATURE_INVENTORY.md).
 
 ---
 
@@ -234,7 +234,7 @@ As an administrator, I want to create, edit, hide, and remove public profiles, c
 
 ### Epic 8: Functionality added after the original SRS (Week 14 audit)
 
-These stories describe functionality that exists in the code but had no user story, plus one documented feature that was never built (US-47). They are **not** presented as part of the original instructor-approved Milestone 2 scope (see section 8). Their IDs continue after US-28 and no existing ID was changed.
+These stories describe functionality that exists in the code but had no user story, (US-47, video posts, a documented feature that was never built, is kept only as a historical, out-of-scope entry and is not part of the release scope). They are **not** presented as part of the original instructor-approved Milestone 2 scope (see section 8). Their IDs continue after US-28 and no existing ID was changed.
 
 **US-29. Reset a Forgotten Password**  
 As a registered user, I want to reset my password by e-mail when I forget it so that I can regain access to my account.
@@ -382,7 +382,7 @@ As an administrator, I want to ban and unban members and list all accounts so th
 
 ### Current status
 - **Completed for Milestone 1:** SRS, ERD, traceability table, GitHub setup, and initial UI/UX prototype.
-- **Implementation status (Week 14 audit):** 47 user stories: 45 Done, 1 Partial (US-41), 1 Deferred (US-47); see [7. Implementation Status](#7-implementation-status). Implementation status is kept separate from QA execution status, which is in [Traceability_Table.md](Traceability_Table.md).
+- **Implementation status (Week 14 audit):** 46 user stories with 139 acceptance criteria: 45 Done, 1 Partial (US-41); 13 of 13 Must-have stories Done (US-47, video posts, is historical and out of scope, not counted); see [7. Implementation Status](#7-implementation-status). Implementation status is kept separate from QA execution status, which is in [Traceability_Table.md](Traceability_Table.md).
 - **Deployment:** the application runs on Railway in separate production and staging environments.
 - **Known gaps:** video posts (NFR-03) and the formal measurement of the performance and usability targets; see [Release scope](#release-scope).
 
@@ -443,7 +443,7 @@ As an administrator, I want to ban and unban members and list all accounts so th
 
 **Won't have (this version):** direct messaging, live streaming, paid content or subscriptions, advertising, native iOS/Android apps.
 
-**Summary:** 13 Must · 9 Should · 6 Could · 5 Won't features among the original 28 stories. The 19 stories added in Week 14 (US-29 to US-47) were never prioritised by the team and are listed as such.
+**Summary:** 13 Must · 9 Should · 6 Could · 5 Won't features among the original 28 stories. The 18 stories added in Week 14 (US-29 to US-46) were never prioritised by the team and are listed as such.
 
 ---
 
@@ -508,9 +508,9 @@ locally as described in the README. Test classes are under
 
 ### Release scope
 
-- **User stories:** 46 in total. Original 28: 28 Done (13 of 13 Must, 9 of 9 Should, 6 of 6 Could). Added in Week 14: 17 Done, 1 Partial (US-41, cover images). **No Must-have requirement is unfinished.**
+- **User stories:** 46 in total with 139 acceptance criteria (45 Done, 1 Partial). Original 28: 28 Done (13 of 13 Must, 9 of 9 Should, 6 of 6 Could). Added in Week 14: 17 Done, 1 Partial (US-41, cover images). **No Must-have requirement is unfinished.**
 - **Outside the user stories:**
-  - *Video posts* (mentioned in 1.2 and NFR-03) are not supported: posts take images up to 5 MB (now US-47, Deferred).
+  - *Video posts* (mentioned in 1.2 and NFR-03) are not supported: posts take images up to 5 MB (historical US-47, out of scope and not counted in the 46 stories).
   - *NFR-01, NFR-02, NFR-06* (load times, search time, first-routine time) have not been measured formally.
   - *E-mail* is used only for password reset.
 - **Won't have:** unchanged (direct messaging, live streaming, paid content, advertising, native apps).

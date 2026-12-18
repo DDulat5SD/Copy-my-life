@@ -17,7 +17,7 @@ Date: 2026-12-05. Built from the code of this repository's `main` (`c927eb8`) an
 
 ## Implemented but outside the original SRS (found in this audit)
 
-US-29 to US-46 below were missing from the SRS and are now documented. US-47 (video posts) is the opposite case: documented, never implemented.
+US-29 to US-46 below were missing from the SRS and are now documented. US-47 (video posts) is the opposite case: documented, never implemented; it is kept as a historical, out-of-scope entry and is not counted in the 46 release-scope stories (139 acceptance criteria; 45 Done, 1 Partial: US-41; 13 of 13 Must-have Done).
 
 ## Feature table
 
@@ -71,7 +71,7 @@ Columns: *Team repo* = present in this repository; *Production source* = present
 | US-44 | Administrator Rewards Management | Done | `/admin-api/rewards/*` (`AdminRewardController`, `AdminRewardService`, entity `AdminRewardAction`); page `admin-rewards.html`; switched on only by `app.rewards.admin.gran... | Yes (`c927eb8`) | Yes (`1fbd518`) | live commit `a69a8e2` (deployment `042aefdc`); static files match; read-only checks and the QA-account run PASS where listed | deployed but switched off (flags unset); 1/1 checks PASS; admin refused as guest. Rewards are on in production (flags `true`, read from the variable names only) |
 | US-45 | Home Page with Starter Routines and Site Statistics | Done | `main.html`, `index.html`, `GET /site-stats` (rating, routines, users, creators), `GET /routines/built-in` (43 built-in routines) | Yes (`c927eb8`) | Yes (`1fbd518`) | live commit `a69a8e2` (deployment `042aefdc`); static files match; read-only checks and the QA-account run PASS where listed | 2/2 checks PASS |
 | US-46 | Ban and Unban Members | Done | `GET /admin-api/users`, `PUT /admin-api/users/{id}/ban` and `/unban` (`AdminUserController`); a banned user cannot sign in (`UserService`) and the routines of banned auth... | Yes (`c927eb8`) | Yes (`1fbd518`) | live commit `a69a8e2` (deployment `042aefdc`); static files match; read-only checks and the QA-account run PASS where listed | 1/1 checks PASS; admin refused as guest |
-| US-47 | Publish Video Posts | Deferred | Not implemented. Posts accept images up to 5 MB only (`PostService`); NFR-03 (video up to 50 MB) is not met. | No (not implemented) | No (not implemented) | No (not implemented) | No (not implemented) |
+| US-47 | Publish Video Posts (historical, out of scope) | Out of scope | Not implemented. Posts accept images up to 5 MB only (`PostService`); NFR-03 (video up to 50 MB) is not met. | No (not implemented) | No (not implemented) | No (not implemented) | No (not implemented) |
 
 ## Not committed anywhere
 
@@ -79,7 +79,7 @@ The owner's local checkout of the production source repository (`Elsico12/CopyMy
 
 ## Uncertain or unverified
 
-- Signed-in behaviour on production: all 140 acceptance criteria are *deployed* there. Verified live: guest and read-only checks (TC-149 to TC-169) and, with a dedicated QA account, sign-in, profile, routine and activities, tracking, calendar, own comment, private post, to-do list, library habit and reminders (TC-198 to TC-233), plus public/private visibility, copy of a QA-owned routine and read-only Rewards (TC-234 to TC-256), and follow, like, comment, reply and removal between two QA accounts (TC-257 to TC-296). **Not** verified on production: interaction with real members (by design), mail flows, administrator functions, further Rewards operations (the Shop purchase itself was verified once: Streak Freeze, 400 Points, same-key replay harmless).
+- Signed-in behaviour on production: all 139 release-scope acceptance criteria are *deployed* there. Verified live: guest and read-only checks (TC-149 to TC-169) and, with a dedicated QA account, sign-in, profile, routine and activities, tracking, calendar, own comment, private post, to-do list, library habit and reminders (TC-198 to TC-233), plus public/private visibility, copy of a QA-owned routine and read-only Rewards (TC-234 to TC-256), and follow, like, comment, reply and removal between two QA accounts (TC-257 to TC-296). **Not** verified on production: interaction with real members (by design), mail flows, administrator functions, further Rewards operations (the Shop purchase itself was verified once: Streak Freeze, 400 Points, same-key replay harmless).
 - Rewards, Shop and administrator functions on staging (flags off, no admin account).
 - Mail-dependent flows (password reset, e-mail change confirmation) end to end.
 - The Figma file (no access) and the original Milestone 2 Charter (the team does not have it; `CHARTER.md` is project-derived).
