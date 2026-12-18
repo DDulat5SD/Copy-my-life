@@ -273,3 +273,8 @@ Deployment, the release process and rollback are described in [docs/DEPLOY.md](d
 - **Performance and usability targets** in the SRS (page load times, first-routine time) have not
   been measured formally.
 - **Legacy frontend prototypes** are kept in [`archive/legacy-frontend-prototypes/`](archive/README.md) (moved from the repository root on 2026-12-06); they are not served. Deleting them for good is a team decision.
+
+## SOE 205 Defense Demo Account
+
+- Email: demo@example.com
+- Password: Provided privately through Moodle.
